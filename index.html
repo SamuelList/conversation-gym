@@ -198,7 +198,7 @@
       }
     }
 
-    /* Sticky Top Header — airy at 390px & 430px */
+    /* Sticky Top Header — 5 controls airy at 390px & 430px */
     #app-header {
       position: sticky;
       top: 0;
@@ -206,8 +206,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: calc(10px + var(--safe-top)) 12px 10px 12px;
+      gap: 5px;
+      padding: calc(10px + var(--safe-top)) 10px 10px 10px;
       background: rgba(12, 13, 16, 0.88);
       backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -217,7 +217,7 @@
     .header-left, .header-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .header-left { min-width: 0; }
     .header-right { flex-shrink: 0; }
@@ -225,8 +225,8 @@
     .week-badge-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 0 9px;
+      gap: 3px;
+      padding: 0 8px;
       min-height: 44px;
       border-radius: var(--r-inner);
       background: var(--surface-1);
@@ -234,7 +234,7 @@
       box-shadow: var(--inset-top);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -247,14 +247,14 @@
     .streak-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 0 8px;
+      gap: 3px;
+      padding: 0 7px;
       min-height: 44px;
       border-radius: var(--r-inner);
       background: var(--surface-1);
       border: 1px solid var(--hairline);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--ink-2);
       white-space: nowrap;
@@ -291,13 +291,13 @@
     .pocket-cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 0 11px;
+      gap: 4px;
+      padding: 0 9px;
       min-height: 44px;
       border-radius: var(--r-inner);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.005em;
       white-space: nowrap;
@@ -1278,6 +1278,170 @@
       text-align: right;
     }
 
+    /* Guided Workout CTA & Stepper */
+    .workout-cta-card {
+      background: var(--surface-1);
+      border: 1px solid var(--accent-hairline);
+      border-radius: var(--r-card);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--inset-top);
+    }
+    .step-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .step-dot {
+      width: 18px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      transition: background-color 180ms var(--ease);
+    }
+    .step-dot.done { background: var(--ok); }
+    .step-dot.active { background: var(--accent); }
+
+    .guided-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-inner);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-hairline);
+      margin-bottom: 12px;
+    }
+
+    /* Bad vs Good Dialogue Comparison */
+    .compare-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compare-bad {
+      background: var(--err-soft);
+      border: 1px solid var(--err-hairline);
+      border-radius: var(--r-inner);
+      padding: 10px 12px;
+    }
+    .compare-good {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-hairline);
+      border-radius: var(--r-inner);
+      padding: 10px 12px;
+    }
+    .compare-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .compare-bad .compare-tag { color: var(--err-text); }
+    .compare-good .compare-tag { color: var(--ok-text); }
+    .compare-line {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* Collapsible How-To + Example Drawer inside Drills */
+    .howto-drawer {
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-inner);
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .howto-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      min-height: 44px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .howto-trigger:hover { background: var(--surface-3); }
+    .howto-body {
+      display: none;
+      padding: 12px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-1);
+    }
+    .howto-drawer.open .howto-body { display: block; }
+    .howto-drawer.open .accordion-chevron { transform: rotate(180deg); }
+
+    /* Welcome Walkthrough */
+    .welcome-step-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .welcome-step-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      transition: background-color 180ms var(--ease);
+    }
+    .welcome-step-seg.active { background: var(--accent); }
+    .welcome-step-seg.done { background: var(--ok); }
+    .welcome-card {
+      background: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--inset-top);
+    }
+
+    /* Plain-English Glossary Rows */
+    .glossary-item {
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-inner);
+      background: var(--surface-1);
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+    .glossary-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      min-height: 46px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .glossary-trigger:hover { background: var(--surface-2); }
+    .glossary-body {
+      display: none;
+      padding: 0 12px 12px 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .glossary-item.open .glossary-body {
+      display: block;
+      padding-top: 10px;
+    }
+    .glossary-item.open .accordion-chevron { transform: rotate(180deg); }
+
     /* Respect reduced motion preferences strictly */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1304,19 +1468,26 @@
     <header id="app-header">
       <div class="header-left">
         <button id="btn-week-switcher" type="button" class="week-badge-btn" aria-label="Switch active week">
-          <span id="header-week-text" class="tabular">W01 / 12</span>
-          <svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span id="header-week-text" class="tabular">W1/12</span>
+          <svg class="ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
         <div id="streak-badge" class="streak-pill" title="Current training streak">
-          <svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3c.5 3.5 4 5.5 4 9.5a4 4 0 1 1-8 0c0-1.9.9-3.6 2-5 .3 1.4 1.2 2.2 2 2.2C12 7.5 11.4 5 12 3z"></path>
           </svg>
           <span id="header-streak-count" class="tabular">0</span>
         </div>
       </div>
       <div class="header-right">
+        <button id="btn-help-open" type="button" class="icon-btn" aria-label="Open guide and glossary" title="Guide and Glossary">
+          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
         <button id="btn-sound-toggle" type="button" class="icon-btn" aria-label="Toggle audio chimes" title="Toggle audio chimes">
           <svg id="sound-icon-on" class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1424,6 +1595,26 @@
         </button>
       </div>
       <div id="week-switcher-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- iOS Slide-Up Bottom Sheet: Welcome Guide & Plain-English Glossary -->
+  <div id="help-modal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Guide and Glossary">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap" aria-hidden="true"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div style="font-size:15.5px;font-weight:600;letter-spacing:-0.01em;">Guide &amp; Glossary</div>
+          <div class="text-xs text-muted">No books required — plain English only</div>
+        </div>
+        <button id="btn-close-help" type="button" class="icon-btn" aria-label="Close guide and glossary">
+          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="help-modal-body" class="sheet-body"></div>
     </div>
   </div>
 
@@ -2484,7 +2675,8 @@ function createDefaultState() {
     },
     fillerHistory: [],
     fieldLogs: [],
-    warmupLastSeen: {}
+    warmupLastSeen: {},
+    onboardingSeen: false
   };
 }
 
@@ -2548,6 +2740,12 @@ function normalizeState(raw) {
 
   if (raw.warmupLastSeen && typeof raw.warmupLastSeen === 'object') {
     def.warmupLastSeen = raw.warmupLastSeen;
+  }
+
+  if (typeof raw.onboardingSeen === 'boolean') {
+    def.onboardingSeen = raw.onboardingSeen;
+  } else {
+    def.onboardingSeen = (def.fieldLogs.length > 0 || def.streak.best > 0);
   }
 
   return def;
@@ -2702,6 +2900,11 @@ const Store = (function () {
     return state;
   }
 
+  function markOnboardingSeen() {
+    state.onboardingSeen = true;
+    save();
+  }
+
   return {
     getState,
     save,
@@ -2715,7 +2918,8 @@ const Store = (function () {
     deleteFieldLog,
     exportJson,
     importJson,
-    resetAll
+    resetAll,
+    markOnboardingSeen
   };
 })();
 
@@ -3095,7 +3299,7 @@ function cleanupActiveRunners(opts) {
 
 
 /* =====================================================================
-   PART 3: PRECISION INSTRUMENTS, UI RENDERERS & APP BOOTSTRAP
+   PART 3: BEGINNER-FRIENDLY GUIDES, PRECISION INSTRUMENTS & UI
    ===================================================================== */
 const Icons = (function () {
   function svg(paths, size, strokeWidth) {
@@ -3120,9 +3324,11 @@ const Icons = (function () {
     xCircle: function (s) { return svg('<circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>', s); },
     circle: function (s) { return svg('<circle cx="12" cy="12" r="8"></circle>', s); },
     alert: function (s) { return svg('<circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>', s); },
+    bookOpen: function (s) { return svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>', s); },
     star: function (s) { return svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>', s); },
     trophy: function (s) { return svg('<path d="M6 9H4a2 2 0 0 1-2-2V5h4"></path><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"></path><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"></path><line x1="12" y1="16" x2="12" y2="20"></line><line x1="8" y1="20" x2="16" y2="20"></line>', s); },
     arrowRight: function (s) { return svg('<line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>', s); },
+    arrowLeft: function (s) { return svg('<line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline>', s); },
     compassConnect: function (s) { return svg('<circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle>', s); },
     compassSavor: function (s) { return svg('<circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line>', s); },
     compassProtect: function (s) { return svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>', s); },
@@ -3130,11 +3336,224 @@ const Icons = (function () {
   };
 })();
 
+/* ---------- Plain-English Guides for Complete Beginners ---------- */
+const WEEK_PLAIN_GUIDE = {
+  1: {
+    plainTitle: 'Pick Your Chat Goal & 2 Backup Topics',
+    plainRule: 'Before walking into a chat, spend 30 seconds picking one goal (bond, have fun, set a boundary, or solve something) and loading 2–3 easy topics so you never hit awkward silence.',
+    whyItWorks: 'Thinking for 30 seconds beforehand takes the panic out of starting conversations and gives you a smooth escape hatch when a topic runs dry.',
+    badExample: 'Them: “Yeah, work’s been busy.”\nYou: “Yeah, same… crazy weather though.” (awkward silence)',
+    goodExample: 'Them: “Yeah, work’s been busy.”\nYou: “Switching gears — what are you actually excited about outside work lately?”'
+  },
+  2: {
+    plainTitle: 'Ask Follow-Up Questions (Not About Yourself)',
+    plainRule: 'When someone finishes a story, ask one open question about what they just said — do not hijack the mic to tell your own story or tack on “or…” choices.',
+    whyItWorks: 'People immediately like and trust listeners who stay curious about their story instead of waiting for their own turn to talk.',
+    badExample: 'Them: “I adopted a rescue dog Saturday!”\nYou: “Nice! Anyway, I cleaned my garage all weekend.”',
+    goodExample: 'Them: “I adopted a rescue dog Saturday!”\nYou: “No way — what made you pick that exact dog?”'
+  },
+  3: {
+    plainTitle: 'Bring Lightness & Playful Energy',
+    plainRule: 'You do not need to tell jokes — just spot tiny funny details, call back something said earlier, or give a warm, specific compliment.',
+    whyItWorks: 'Small shared laughs and callbacks relax the whole room and turn flat small talk into a conversation people remember.',
+    badExample: 'Them: “That parking meter ate my last dollar.”\nYou: “Ugh, that sucks. Anyway, back to the budget…”',
+    goodExample: 'Them: “That parking meter ate my last dollar.”\nYou: “That machine clearly has a personal grudge against your Tuesday — what’s next on its hit list?”'
+  },
+  4: {
+    plainTitle: 'Show You’re Listening & Leave Warmly',
+    plainRule: 'React out loud while people talk (“Oh really?”, “No way!”) instead of nodding silently, and wrap up with a warm last question before stepping away.',
+    whyItWorks: 'Visible reactions make people feel heard, and a graceful exit leaves a great final impression instead of an abrupt walk-off.',
+    badExample: 'You: “Okay, cool, gotta go grab food. Bye.”',
+    goodExample: 'You: “I’m heading to grab food in a minute, but one last question about that trip — what spot surprised you most?”'
+  },
+  5: {
+    plainTitle: 'Spot What Kind of Chat They Want',
+    plainRule: 'Pause before answering: do they want Practical advice (Helped), Emotional support (Hugged), or Social bonding (Heard)? Match that need first.',
+    whyItWorks: 'Most frustrating conversations happen when one person gives advice while the other just wants empathy.',
+    badExample: 'Them: “I’m exhausted, my team dumps extra work on me.”\nYou: “You should just tell your boss no tomorrow.”',
+    goodExample: 'Them: “I’m exhausted, my team dumps extra work on me.”\nYou: “That sounds draining — do you want to vent for a minute or brainstorm pushback ideas?”'
+  },
+  6: {
+    plainTitle: 'Match Their Vibe & Repeat It Back',
+    plainRule: 'Match their mood and energy level, summarize their main point in one sentence of your own words, and ask “Did I get that right?”',
+    whyItWorks: 'Checking your understanding stops misunderstandings cold and instantly lowers defensiveness.',
+    badExample: 'Them: “I’m worried this launch is rushing past quality.”\nYou: “We’ll be fine, stop stressing.”',
+    goodExample: 'Them: “I’m worried this launch is rushing past quality.”\nYou: “So it sounds like you’re worried we’re trading speed for trust. Did I get that right?”'
+  },
+  7: {
+    plainTitle: 'Trade Boring Facts for Real Questions',
+    plainRule: 'After two minutes of small talk, swap one “where/what” fact question for a question about what they value, enjoy, or learned.',
+    whyItWorks: 'Questions about feelings and memories trigger real stories instead of two-word autopilot answers.',
+    badExample: 'You: “Where do you live?”\nThem: “East side.” (dead end)',
+    goodExample: 'You: “What do you actually like about your neighborhood?”\nThem: “Oh, there’s a tiny bakery on the corner and…”'
+  },
+  8: {
+    plainTitle: 'Disagree Calmly (Even Over Text)',
+    plainRule: 'When tension rises, cut blaming words like “because,” “always,” and “never.” Acknowledge their point, name one shared goal, and soften your view with “maybe.” Over text, add a warm greeting.',
+    whyItWorks: 'Softening blame keeps the other person’s guard down so you can actually solve the problem together.',
+    badExample: 'You: “You ALWAYS miss the deadline because you never check Slack.”',
+    goodExample: 'You: “Hey, thanks for juggling a lot. We both want smooth handoffs — maybe we could do a quick check-in by 3pm?”'
+  },
+  9: {
+    plainTitle: 'Calm Your Nerves Before Speaking',
+    plainRule: 'When put on the spot, run your short calm-down routine: breathe out twice as long as you breathe in (3s in / 6s out), say “I am excited,” and start 10% slower.',
+    whyItWorks: 'Long exhales physically slow your heart rate, and aiming for “clear” instead of “perfect” stops you from freezing.',
+    badExample: 'You: “Uh, sorry, I’m super nervous, let me try to explain this perfectly…”',
+    goodExample: 'You: (3s in, 6s out) “Great question — let me start with the short version first.”'
+  },
+  10: {
+    plainTitle: 'Give Clear 3-Beat Answers (No Rambling)',
+    plainRule: 'Put your main point first, then follow 3 simple beats: What (your point) → So What (why it matters) → Now What (next step or question).',
+    whyItWorks: 'Listeners immediately follow where you are going instead of tuning out during a long backstory.',
+    badExample: 'You: “Well, back in March we talked to two vendors and there was an email thread…”',
+    goodExample: 'You: “Bottom line: I’d pause the test for a month. That frees up 12 hours a week for onboarding. Should we wrap it Friday?”'
+  },
+  11: {
+    plainTitle: 'Handle High-Stakes Chats & Stop Saying “Um”',
+    plainRule: 'Use simple templates for pitches, feedback, and apologies (zero excuses). To kill “um,” finish sentences slightly out of breath so you naturally inhale instead.',
+    whyItWorks: 'You physically cannot say “um” while breathing in, and simple templates keep you composed under pressure.',
+    badExample: 'You: “Sorry I missed it, um, it’s just because I was slammed — hope you can forgive me.”',
+    goodExample: 'You: “I missed my section and know that kept you up late. I’m handling the follow-up today and adding a 48-hour reminder.”'
+  },
+  12: {
+    plainTitle: 'Put All 3 Habits Together Live',
+    plainRule: 'Before one important conversation each day, combine: (1) an open follow-up, (2) matching their mood & repeating back their point, and (3) a calm, clear 3-beat reply.',
+    whyItWorks: 'Practicing one light cue from each month builds real-time fluency without making you sound robotic.',
+    badExample: 'Trying to remember 12 rules at once and freezing up.',
+    goodExample: 'One breath → match their vibe → ask one curious question → answer in 3 clear beats.'
+  }
+};
+
+const DRILL_GUIDES = {
+  A: {
+    title: '60s Speak Without Rambling',
+    shortTab: 'Speak Clearly',
+    subtitle: 'Practice answering out loud in 3 clear beats without trailing off or saying “um.”',
+    steps: [
+      'Read the prompt below and glance at the 3-step cue card.',
+      'Tap Start timer and speak your answer out loud (tap Record voice to hear playback).',
+      'Tap +1 filler whenever you catch “um” or “like,” then tap Save rep.'
+    ],
+    badExample: '“Um, well, last week there were like a few things with the redesign, and maybe we could…” (wanders with no point)',
+    goodExample: '“Bottom line: we’re on track for Friday. Only checkout copy is left, so engineering isn’t blocked. I’ll share the link by 2pm.”'
+  },
+  B: {
+    title: 'Read the Room (Advice vs. Empathy)',
+    shortTab: 'Read the Room',
+    subtitle: 'Spot whether someone wants advice (Helped), empathy (Hugged), or bonding (Heard), then match their mood and energy.',
+    steps: [
+      'Read the quote out loud and picture how they sound.',
+      'Pick the Mode (Practical, Emotional, or Social) and tap the matching Mood × Energy box.',
+      'Tap Check answer to see the mismatched reply and a better response.'
+    ],
+    badExample: 'Them: “I feel like an impostor every time I speak up.”\nYou: “Just negotiate 15% higher next time!” (wrong mode)',
+    goodExample: 'Them: “I feel like an impostor every time I speak up.”\nYou: “That hangover feeling is exhausting. Did I get that right?” (matched empathy)'
+  },
+  C: {
+    title: 'Turn Boring Questions Into Great Ones',
+    shortTab: 'Better Questions',
+    subtitle: 'Swap dead-end small talk for open questions people enjoy answering — and spot 4 common question traps.',
+    steps: [
+      'In “Better Questions,” rewrite the boring question into one about feelings or memories.',
+      'Check the live hint chips, then reveal 3 pro upgrades to compare.',
+      'Switch to “Trap Spotter” to practice catching common conversation mistakes.'
+    ],
+    badExample: '“Do you have any hobbies?” → invites a flat “Not really, just Netflix.”',
+    goodExample: '“If you could learn anything, what would it be?” → invites a real story.'
+  },
+  D: {
+    title: 'Disagree & Text Without Starting a Fight',
+    shortTab: 'Calm Conflict',
+    subtitle: 'Write a calm reply to a tense comment or text. The live scorer flags fighting words and rewards warm framing.',
+    steps: [
+      'Read the tense remark or text message.',
+      'Type a calm response in your own words — watch the live score update as you type.',
+      'Eliminate flagged words (“because/always/never”), then compare with the Gold reply.'
+    ],
+    badExample: '“You ALWAYS miss deadlines because you never read Slack!” (score drops to 0)',
+    goodExample: '“Hey, thanks for flagging this! We both want smooth launches — maybe we can sync tomorrow?” (score hits 100)'
+  },
+  E: {
+    title: 'Quick-Thinking Improv Warmups',
+    shortTab: 'Quick Thinking',
+    subtitle: 'Short out-loud games that silence perfectionism and teach you to recover smoothly when put on the spot.',
+    steps: [
+      'Wrong name (20s): shout the WRONG word for each picture to stop overthinking.',
+      'New choice (45s): speak nonstop and pivot instantly whenever the chime hits.',
+      'Gauntlet: chain all 3 book skills in one rapid-fire scenario.'
+    ],
+    badExample: 'Freezing silently for 5 seconds hunting for the “perfect” clever answer.',
+    goodExample: 'Saying the first simple, honest thought and smoothly pivoting if needed.'
+  }
+};
+
+const GLOSSARY_TERMS = [
+  { term: 'Conversational Compass', week: 'W1', definition: 'A quick goal check before you speak: do you want to Connect (bond), Savor (have fun), Protect (set a boundary), or Advance (solve something)?' },
+  { term: '3-Topic Pocket', week: 'W1', definition: '2 or 3 easy backup topics you jot down beforehand so you never get stuck in awkward silence.' },
+  { term: 'Switch-Topic Radar', week: 'W1', definition: 'Three warning signs a topic is dying — long silences, polite chuckles, or repeating points — signaling it is time to pivot.' },
+  { term: 'Topic Pyramid', week: 'W1', definition: 'Moving a chat smoothly upward from Small Talk (weather/facts) to Tailored Talk (interests) to Deep Talk (values/feelings).' },
+  { term: 'Boomerasking', week: 'W2', definition: 'Asking someone a question only as an excuse to answer it yourself and steal the spotlight back.' },
+  { term: 'Candidate Answers', week: 'W2', definition: 'Accidentally narrowing an open question by tacking on preset choices like “was it X, Y, or Z?”' },
+  { term: 'Gotcha Questions & ZQs', week: 'W2', definition: 'Gotchas trap people into admitting blame, while ZQs (Zero Questions) leave the other person doing all the talking.' },
+  { term: 'Call-Backs & Seinfeld Strategy', week: 'W3', definition: 'Playfully referencing an earlier detail (call-back) or zooming in on a tiny everyday quirk to lift the mood without telling jokes.' },
+  { term: 'White Flag Exit', week: 'W4', definition: 'Signaling you are wrapping up warmly with one last curious question before stepping away.' },
+  { term: '3 Conversation Modes (Helped / Hugged / Heard)', week: 'W5', definition: 'Every chat is secretly Practical (wants advice/Helped), Emotional (wants empathy/Hugged), or Social (wants belonging/Heard).' },
+  { term: 'Mood × Energy Matching', week: 'W6', definition: 'Tuning your voice intensity to match whether someone feels positive/negative and high/low energy.' },
+  { term: 'Looping for Understanding', week: 'W6', definition: 'Three steps proving you listened: (1) ask a question, (2) summarize their point in your own words, and (3) ask “Did I get that right?”' },
+  { term: 'Deep Questions', week: 'W7', definition: 'Swapping dry fact questions (“Where are you from?”) for questions about feelings, judgments, or favorite memories.' },
+  { term: 'Receptiveness Recipe', week: 'W8', definition: 'De-escalating disagreement by acknowledging their view, flagging shared goals, softening with “maybe,” and dropping “because/always/never.”' },
+  { term: 'Pre-Chat Calm Plan (AMP) & 2:1 Breathing', week: 'W9', definition: 'A 3–5 step personal anti-nerves routine (like breathing in 3s and out 6s) used right before high-pressure moments.' },
+  { term: 'What / So What / Now What & BLUF', week: 'W10', definition: 'Put your Bottom Line Up Front (BLUF): state the point (What), why it matters (So What), and the next step (Now What).' },
+  { term: 'Landing Phrases Out of Breath', week: 'W11', definition: 'Ending sentences low and empty of air so your lungs force a silent inhale instead of saying “um” or “uh.”' }
+];
+
 function getCompassIcon(id, size) {
   if (id === 'Connect') return Icons.compassConnect(size || 15);
   if (id === 'Savor') return Icons.compassSavor(size || 15);
   if (id === 'Protect') return Icons.compassProtect(size || 15);
   return Icons.compassAdvance(size || 15);
+}
+
+/* ---------- Reusable Bad vs Good Comparison & How-To Drawer ---------- */
+function renderBadGoodBlock(badText, goodText) {
+  return '<div class="compare-box">' +
+    '<div class="compare-bad">' +
+      '<div class="compare-tag">' + Icons.xCircle(12) + '<span>Instead of</span></div>' +
+      '<div class="compare-line" style="white-space:pre-line;">' + escapeHtml(badText) + '</div>' +
+    '</div>' +
+    '<div class="compare-good">' +
+      '<div class="compare-tag">' + Icons.check(12) + '<span>Try this</span></div>' +
+      '<div class="compare-line" style="white-space:pre-line;">' + escapeHtml(goodText) + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderHowToDrawer(drillKey, showStepsInline) {
+  const g = DRILL_GUIDES[drillKey];
+  if (!g) return '';
+  const open = !!UIState.gym.openHowTo[drillKey];
+  return '<div class="howto-drawer' + (open ? ' open' : '') + '">' +
+    '<button type="button" class="howto-trigger" data-toggle-howto="' + drillKey + '">' +
+      '<span class="row" style="gap:7px;">' + Icons.bookOpen(14) + '<span>How to do this + Example</span></span>' +
+      '<span class="accordion-chevron">' + Icons.chevronDown(15) + '</span>' +
+    '</button>' +
+    '<div class="howto-body">' +
+      (!showStepsInline
+        ? '<ol class="clean-ol mb-3">' + g.steps.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') + '</ol>'
+        : '') +
+      renderBadGoodBlock(g.badExample, g.goodExample) +
+    '</div>' +
+  '</div>';
+}
+
+function bindHowToDrawer(container) {
+  container.querySelectorAll('[data-toggle-howto]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const k = btn.getAttribute('data-toggle-howto');
+      UIState.gym.openHowTo[k] = !UIState.gym.openHowTo[k];
+      btn.parentElement.classList.toggle('open', UIState.gym.openHowTo[k]);
+    });
+  });
 }
 
 /* ---------- Precision Radial SVG Chronometer ---------- */
@@ -3223,6 +3642,17 @@ function renderBreathInstrument(running, phase, secText) {
 
 const UIState = {
   activeTab: 'today',
+  help: {
+    tab: 'welcome', // welcome | glossary
+    screen: 1,      // 1 | 2 | 3
+    openTerms: {},
+    allExpanded: false
+  },
+  workout: {
+    active: false,
+    step: 1, // 1=Rule | 2=Warmup | 3=Drill | 4=Mission
+    fromGuidedGym: false
+  },
   warmup: { current: null, revealed: false, lastRatedMsg: '' },
   pocket: {
     compass: 'Connect',
@@ -3233,12 +3663,13 @@ const UIState = {
   breath: { running: false, phase: 'idle', secLeft: 0, cycles: 0 },
   gym: {
     category: 'All',
-    drill: 'A'
+    drill: 'A',
+    openHowTo: { A: false, B: false, C: false, D: false, E: false }
   },
   drillA: {
     index: 0,
     structureOverride: '',
-    phase: 'idle', // idle | buyTime | speaking | finished
+    phase: 'idle',
     remaining: 60,
     buyTimeLeft: 3,
     warned10: false,
@@ -3326,6 +3757,10 @@ function getWeekInfo(weekNum) {
   return CG_DATA.CURRICULUM.find(function (w) { return w.week === Number(weekNum); }) || CG_DATA.CURRICULUM[0];
 }
 
+function getPlainWeek(weekNum) {
+  return WEEK_PLAIN_GUIDE[Number(weekNum)] || WEEK_PLAIN_GUIDE[1];
+}
+
 function getFilteredList(arr, cat) {
   if (!cat || cat === 'All') return arr;
   const filtered = arr.filter(function (item) { return item.category === cat; });
@@ -3354,7 +3789,7 @@ function updateHeaderUI() {
   const soundBtn = document.getElementById('btn-sound-toggle');
 
   const streak = Store.getDisplayStreak();
-  if (wkEl) wkEl.textContent = 'W' + String(st.currentWeek).padStart(2, '0') + ' / 12';
+  if (wkEl) wkEl.textContent = 'W' + st.currentWeek + '/12';
   if (streakEl) streakEl.textContent = String(streak);
   if (streakBadge) streakBadge.classList.toggle('lit', streak > 0);
   if (soundOn && soundOff && soundBtn) {
@@ -3387,8 +3822,9 @@ function switchTab(tabName) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function openGymDrill(cfg) {
+function openGymDrill(cfg, fromGuided) {
   const c = cfg || {};
+  UIState.workout.fromGuidedGym = !!fromGuided;
   UIState.gym.category = c.category || 'All';
   UIState.gym.drill = c.drill || 'A';
   if (c.drill === 'A' && c.structure) {
@@ -3406,7 +3842,166 @@ function openGymDrill(cfg) {
 }
 
 /* =====================================================================
-   TAB 1: TODAY
+   HELP / FIRST-TIME 3-SCREEN WELCOME MODAL + PLAIN-ENGLISH GLOSSARY
+   ===================================================================== */
+function openHelpModal(tab, screen) {
+  UIState.help.tab = tab || 'welcome';
+  if (screen) UIState.help.screen = screen;
+  document.getElementById('help-modal').classList.add('open');
+  renderHelpModal();
+}
+
+function closeHelpModal() {
+  Store.markOnboardingSeen();
+  document.getElementById('help-modal').classList.remove('open');
+}
+
+function renderHelpModal() {
+  const body = document.getElementById('help-modal-body');
+  if (!body) return;
+  const h = UIState.help;
+
+  const switcher = '<div class="grid-2 mb-3">' +
+    '<button type="button" class="seg-pill' + (h.tab === 'welcome' ? ' accent-fill active' : '') + '" data-help-tab="welcome">Quick guide</button>' +
+    '<button type="button" class="seg-pill' + (h.tab === 'glossary' ? ' accent-fill active' : '') + '" data-help-tab="glossary">Glossary</button>' +
+  '</div>';
+
+  if (h.tab === 'welcome') {
+    const stepBar = '<div class="welcome-step-bar">' +
+      [1, 2, 3].map(function (n) {
+        return '<div class="welcome-step-seg' + (h.screen === n ? ' active' : (h.screen > n ? ' done' : '')) + '"></div>';
+      }).join('') +
+    '</div>';
+
+    let cardHtml = '';
+    if (h.screen === 1) {
+      cardHtml = [
+        '<div class="welcome-card">',
+          '<div class="micro-label mono text-accent mb-2">Screen 1 of 3</div>',
+          '<h2 style="font-size:21px;font-weight:600;letter-spacing:-0.02em;margin:0 0 10px 0;color:var(--ink);">How This Works</h2>',
+          '<p class="text-sm text-sec mb-3" style="line-height:1.55;">You do <strong style="color:var(--ink);">not</strong> need to read any of the 3 books. Each week locks onto <strong style="color:var(--ink);">ONE real-life conversation skill</strong> so you practice one small habit at a time instead of sounding scripted.</p>',
+          '<div class="stack" style="gap:8px;">',
+            '<div class="subcard"><div class="text-sm fw-600">Month 1 · Better questions &amp; warmth</div><div class="text-xs text-muted">Avoid awkward silences, ask follow-ups, and leave warmly.</div></div>',
+            '<div class="subcard"><div class="text-sm fw-600">Month 2 · Reading the room &amp; calm conflict</div><div class="text-xs text-muted">Match empathy vs. advice and disagree without fights.</div></div>',
+            '<div class="subcard"><div class="text-sm fw-600">Month 3 · Speaking clearly on the spot</div><div class="text-xs text-muted">Stay calm, skip “um,” and answer in 3 clear beats.</div></div>',
+          '</div>',
+        '</div>',
+        '<div class="grid-2">',
+          '<button id="btn-help-skip" type="button" class="btn btn-secondary">Skip</button>',
+          '<button id="btn-help-next" type="button" class="btn btn-primary"><span>Next</span>' + Icons.arrowRight(14) + '</button>',
+        '</div>'
+      ].join('');
+    } else if (h.screen === 2) {
+      cardHtml = [
+        '<div class="welcome-card">',
+          '<div class="micro-label mono text-accent mb-2">Screen 2 of 3</div>',
+          '<h2 style="font-size:21px;font-weight:600;letter-spacing:-0.02em;margin:0 0 10px 0;color:var(--ink);">Your 10-Minute Daily Flow</h2>',
+          '<p class="text-sm text-sec mb-3">Tap <strong style="color:var(--ink);">Start Today’s 10-Min Workout</strong> on the Today tab to follow these 3 simple steps in order:</p>',
+          '<div class="stack" style="gap:8px;">',
+            '<div class="subcard row" style="gap:10px;align-items:flex-start;">',
+              '<span class="check-circle" style="margin-top:2px;">1</span>',
+              '<div><div class="text-sm fw-600">Read today’s 1-minute rule</div><div class="text-xs text-muted">One plain-English habit with a realistic Bad vs. Good example.</div></div>',
+            '</div>',
+            '<div class="subcard row" style="gap:10px;align-items:flex-start;">',
+              '<span class="check-circle" style="margin-top:2px;">2</span>',
+              '<div><div class="text-sm fw-600">Do 1 out-loud drill in the Gym</div><div class="text-xs text-muted">Quick 2-min memory card + 5-min practice simulator.</div></div>',
+            '</div>',
+            '<div class="subcard row" style="gap:10px;align-items:flex-start;">',
+              '<span class="check-circle" style="margin-top:2px;">3</span>',
+              '<div><div class="text-sm fw-600">Try it once in real life &amp; log in 30s</div><div class="text-xs text-muted">Save a 1-line note in Field Log to lock in the habit.</div></div>',
+            '</div>',
+          '</div>',
+        '</div>',
+        '<div class="grid-2">',
+          '<button id="btn-help-back" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
+          '<button id="btn-help-next" type="button" class="btn btn-primary"><span>Next</span>' + Icons.arrowRight(14) + '</button>',
+        '</div>'
+      ].join('');
+    } else {
+      cardHtml = [
+        '<div class="welcome-card">',
+          '<div class="micro-label mono text-accent mb-2">Screen 3 of 3</div>',
+          '<h2 style="font-size:21px;font-weight:600;letter-spacing:-0.02em;margin:0 0 10px 0;color:var(--ink);">When You’re About to Walk Into a Chat</h2>',
+          '<p class="text-sm text-sec mb-3">Tap the orange <strong style="color:var(--accent-text);">Pocket Prep</strong> button in the top-right corner anytime before a meeting, date, dinner, or tough text.</p>',
+          '<div class="stack" style="gap:8px;">',
+            '<div class="subcard"><div class="text-sm fw-600">Instant backup topics</div><div class="text-xs text-muted">Save 3 topics or pull a ready-to-use conversation starter.</div></div>',
+            '<div class="subcard"><div class="text-sm fw-600">Calm-down breathing (3s in / 6s out)</div><div class="text-xs text-muted">Physically settles nerves in 30 seconds.</div></div>',
+            '<div class="subcard"><div class="text-sm fw-600">Plug-and-play scripts</div><div class="text-xs text-muted">Quick outlines for small talk, toasts, pitches, feedback, and apologies.</div></div>',
+          '</div>',
+        '</div>',
+        '<button id="btn-help-start-workout" type="button" class="btn btn-primary btn-block mb-2"><span>Start Today’s 10-Min Workout</span>' + Icons.arrowRight(15) + '</button>',
+        '<div class="grid-2">',
+          '<button id="btn-help-back" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
+          '<button id="btn-help-open-glossary" type="button" class="btn btn-ghost">Open glossary</button>',
+        '</div>'
+      ].join('');
+    }
+
+    body.innerHTML = switcher + stepBar + cardHtml;
+
+    const skip = document.getElementById('btn-help-skip');
+    if (skip) skip.addEventListener('click', closeHelpModal);
+    const back = document.getElementById('btn-help-back');
+    if (back) back.addEventListener('click', function () { h.screen = Math.max(1, h.screen - 1); renderHelpModal(); });
+    const next = document.getElementById('btn-help-next');
+    if (next) next.addEventListener('click', function () { h.screen = Math.min(3, h.screen + 1); renderHelpModal(); });
+    const openGl = document.getElementById('btn-help-open-glossary');
+    if (openGl) openGl.addEventListener('click', function () { h.tab = 'glossary'; renderHelpModal(); });
+    const startWo = document.getElementById('btn-help-start-workout');
+    if (startWo) {
+      startWo.addEventListener('click', function () {
+        closeHelpModal();
+        UIState.workout.active = true;
+        UIState.workout.step = 1;
+        UIState.workout.fromGuidedGym = false;
+        switchTab('today');
+      });
+    }
+  } else {
+    body.innerHTML = switcher + [
+      '<div class="row-between mb-2">',
+        '<span class="text-xs text-muted">Tap any term for a 1-sentence plain explanation</span>',
+        '<button id="btn-glossary-toggle-all" type="button" class="text-xs text-accent fw-600" style="min-height:44px;padding:0 6px;">' + (h.allExpanded ? 'Collapse all' : 'Expand all') + '</button>',
+      '</div>',
+      GLOSSARY_TERMS.map(function (item, idx) {
+        const isOpen = !!h.openTerms[idx];
+        return '<div class="glossary-item' + (isOpen ? ' open' : '') + '">' +
+          '<button type="button" class="glossary-trigger" data-glossary-idx="' + idx + '">' +
+            '<span class="row" style="gap:8px;min-width:0;">' +
+              '<span class="chip mono" style="padding:2px 6px;font-size:10.5px;">' + escapeHtml(item.week) + '</span>' +
+              '<span>' + escapeHtml(item.term) + '</span>' +
+            '</span>' +
+            '<span class="accordion-chevron">' + Icons.chevronDown(14) + '</span>' +
+          '</button>' +
+          '<div class="glossary-body">' + escapeHtml(item.definition) + '</div>' +
+        '</div>';
+      }).join('')
+    ].join('');
+
+    document.getElementById('btn-glossary-toggle-all').addEventListener('click', function () {
+      h.allExpanded = !h.allExpanded;
+      GLOSSARY_TERMS.forEach(function (_, idx) { h.openTerms[idx] = h.allExpanded; });
+      renderHelpModal();
+    });
+    body.querySelectorAll('[data-glossary-idx]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-glossary-idx'));
+        h.openTerms[idx] = !h.openTerms[idx];
+        btn.parentElement.classList.toggle('open', h.openTerms[idx]);
+      });
+    });
+  }
+
+  body.querySelectorAll('[data-help-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      h.tab = btn.getAttribute('data-help-tab');
+      renderHelpModal();
+    });
+  });
+}
+
+/* =====================================================================
+   TAB 1: TODAY (GUIDED 10-MIN WORKOUT + BROWSEABLE VIEW)
    ===================================================================== */
 function ensureWarmupCard() {
   if (!UIState.warmup.current) {
@@ -3417,22 +4012,119 @@ function ensureWarmupCard() {
 
 function formatRecDrillLabel(rec) {
   if (!rec) return 'Open Gym';
-  if (rec.drill === 'A') return '60s Speaker' + (rec.structure ? ' (' + rec.structure + ')' : '');
-  if (rec.drill === 'B') return 'Mode & Mood Matcher';
-  if (rec.drill === 'C') return rec.submode === 'traps' ? 'Trap Spotter' : 'Shallow to Deep Upgrader';
-  if (rec.drill === 'D') return 'Receptiveness Scorer';
-  if (rec.drill === 'E') {
-    if (rec.submode === 'wrongName') return 'Shout the Wrong Name';
-    if (rec.submode === 'gauntlet') return 'Full-Stack Gauntlet';
-    return 'New Choice Improv';
+  const g = DRILL_GUIDES[rec.drill];
+  return g ? g.title : 'Open Gym';
+}
+
+function renderWarmupCardInner(wCard, st) {
+  return [
+    '<div class="card" style="margin:8px 0 0 0;padding:12px;background:var(--surface-1);box-shadow:none;">',
+      '<div class="row-between mb-2">',
+        '<span class="chip mono">W' + wCard.card.week + ' · ' + escapeHtml(wCard.card.mechanic) + '</span>',
+        '<span class="text-xs mono text-muted">' + (st.skillMastery[String(wCard.card.week)] || 1) + '/5</span>',
+      '</div>',
+      '<div class="text-xs text-sec mb-1">' + escapeHtml(wCard.card.scenario) + '</div>',
+      '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.4;">' + escapeHtml(wCard.card.question) + '</div>',
+      UIState.warmup.revealed
+        ? (
+          '<div class="callout callout-ok mb-3" style="padding:10px 12px;">' +
+            '<div class="micro-label text-ok mb-1">Recommended move</div>' +
+            '<div style="font-size:13.5px;color:var(--ink);line-height:1.45;">' + escapeHtml(wCard.card.answer) + '</div>' +
+          '</div>' +
+          '<div class="text-xs text-muted mb-2" style="text-align:center;">Rate how well you remembered it — Hard cards come back sooner.</div>' +
+          '<div class="grid-3">' +
+            '<button type="button" class="btn btn-secondary" data-rate-warmup="hard" style="border-color:var(--err-hairline);color:var(--err-text);padding:0 8px;">Hard <span class="mono">-1</span></button>' +
+            '<button type="button" class="btn btn-secondary" data-rate-warmup="good" style="border-color:var(--accent-hairline);color:var(--accent-text);padding:0 8px;">Good <span class="mono">+1</span></button>' +
+            '<button type="button" class="btn btn-ok" data-rate-warmup="easy" style="padding:0 8px;">Easy <span class="mono">+2</span></button>' +
+          '</div>'
+        )
+        : '<button id="btn-warmup-reveal" type="button" class="btn btn-secondary btn-block">Reveal answer</button>',
+      UIState.warmup.lastRatedMsg ? '<div class="text-xs text-ok mt-2 mono" style="text-align:center;">' + escapeHtml(UIState.warmup.lastRatedMsg) + '</div>' : '',
+    '</div>'
+  ].join('');
+}
+
+function renderGuidedWorkoutCard(week, plain, wCard, st) {
+  const step = UIState.workout.step;
+  const dots = '<div class="step-dots" aria-label="Step ' + step + ' of 4">' +
+    [1, 2, 3, 4].map(function (n) {
+      return '<span class="step-dot' + (n === step ? ' active' : (n < step ? ' done' : '')) + '"></span>';
+    }).join('') +
+  '</div>';
+
+  let stepContent = '';
+  if (step === 1) {
+    stepContent = [
+      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 1: Learn Today’s 1 Rule</h2>',
+      '<div class="text-sm fw-600 text-accent mb-1">' + escapeHtml(plain.plainTitle) + '</div>',
+      '<p class="text-sm text-sec mb-2" style="line-height:1.5;">' + escapeHtml(plain.plainRule) + '</p>',
+      '<div class="subcard mb-3"><span class="text-xs mono text-muted">Why it works: </span><span class="text-sm" style="color:var(--ink);">' + escapeHtml(plain.whyItWorks) + '</span></div>',
+      renderBadGoodBlock(plain.badExample, plain.goodExample),
+      '<button id="btn-wo-next-2" type="button" class="btn btn-primary btn-block mt-3"><span>Next: 2-Min Memory Warmup</span>' + Icons.arrowRight(14) + '</button>'
+    ].join('');
+  } else if (step === 2) {
+    stepContent = [
+      '<div class="row-between mb-1">',
+        '<h2 style="font-size:18px;font-weight:600;margin:0;color:var(--ink);">Step 2: 2-Min Memory Warmup</h2>',
+        '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="padding:0 9px;font-size:12px;">' + Icons.refresh(13) + '<span>New</span></button>',
+      '</div>',
+      '<p class="text-xs text-muted mb-2">Rate how well you remembered it — Hard cards come back sooner.</p>',
+      renderWarmupCardInner(wCard, st),
+      '<div class="grid-2 mt-3">',
+        '<button id="btn-wo-prev" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
+        '<button id="btn-wo-next-3" type="button" class="btn btn-primary"><span>Next: 5-Min Drill</span>' + Icons.arrowRight(14) + '</button>',
+      '</div>'
+    ].join('');
+  } else if (step === 3) {
+    const dg = DRILL_GUIDES[week.recommendedDrill.drill] || DRILL_GUIDES.A;
+    stepContent = [
+      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 3: 5-Min Practice Drill</h2>',
+      '<div class="subcard mb-3">',
+        '<div class="chip chip-accent mono mb-2">Recommended for Week ' + week.week + '</div>',
+        '<div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">' + escapeHtml(dg.title) + '</div>',
+        '<div class="text-xs text-sec">' + escapeHtml(dg.subtitle) + '</div>',
+      '</div>',
+      '<p class="text-xs text-muted mb-3">A <strong>Back to Today</strong> pill will stay at the top of the Gym so you can return straight to Step 4 when finished.</p>',
+      '<button id="btn-wo-launch-drill" type="button" class="btn btn-primary btn-block mb-2"><span>Launch Practice Drill</span>' + Icons.arrowRight(14) + '</button>',
+      '<div class="grid-2">',
+        '<button id="btn-wo-prev" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
+        '<button id="btn-wo-skip-4" type="button" class="btn btn-ghost">Skip to Step 4</button>',
+      '</div>'
+    ].join('');
+  } else {
+    stepContent = [
+      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 4: Today’s Real-Life Mission</h2>',
+      '<p class="text-xs text-muted mb-2">Watch for this exact moment once in real life today:</p>',
+      '<div class="callout callout-accent mb-3">',
+        '<div class="micro-label text-accent mb-1">Your cue (If–Then Trigger)</div>',
+        '<div style="font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.45;">“' + escapeHtml(week.ifThenTrigger) + '”</div>',
+      '</div>',
+      '<div class="subcard mb-3">',
+        '<div class="micro-label mb-1">Phrase to keep handy</div>',
+        '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(week.phrases[0]) + '”</div>',
+      '</div>',
+      '<button id="btn-wo-log-rep" type="button" class="btn btn-primary btn-block mb-2"><span>Log Real-Life Rep (30s)</span>' + Icons.arrowRight(14) + '</button>',
+      '<button id="btn-wo-finish" type="button" class="btn btn-secondary btn-block">Finish workout</button>'
+    ].join('');
   }
-  return 'Open Drill Gym';
+
+  return '<div class="workout-cta-card">' +
+    '<div class="row-between mb-2">' +
+      '<div class="row" style="gap:8px;">' +
+        '<span class="chip chip-accent mono">Step ' + step + '/4</span>' +
+        dots +
+      '</div>' +
+      '<button id="btn-wo-exit" type="button" class="text-xs text-muted" style="min-height:44px;padding:0 6px;">Exit guide</button>' +
+    '</div>' +
+    stepContent +
+  '</div>';
 }
 
 function renderToday() {
   const container = document.getElementById('tab-today');
   const st = Store.getState();
   const week = getWeekInfo(st.currentWeek);
+  const plain = getPlainWeek(st.currentWeek);
   const mastery = st.skillMastery[String(week.week)] || 1;
   const checks = Store.getTodayChecks();
   const doneCount = (checks.drill ? 1 : 0) + (checks.warmup ? 1 : 0) + (checks.fieldRep ? 1 : 0);
@@ -3441,39 +4133,46 @@ function renderToday() {
   ensureWarmupCard();
   const wCard = UIState.warmup.current;
 
-  // Keep only 1 filled primary CTA on Today (first unfinished daily item)
-  const drillIsNext = !checks.drill;
-  const fieldIsNext = checks.drill && checks.warmup && !checks.fieldRep;
+  const guidedSection = UIState.workout.active
+    ? renderGuidedWorkoutCard(week, plain, wCard, st)
+    : '<div class="workout-cta-card">' +
+        '<div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">Guided 10-minute workout</div>' +
+        '<div class="text-xs text-sec mb-3">1-min rule · 2-min memory warmup · 5-min drill · real-life mission</div>' +
+        '<button id="btn-start-workout" type="button" class="btn btn-primary btn-block">' + Icons.play(14) + '<span>' + (UIState.workout.step > 1 ? 'Resume Today’s Workout (Step ' + UIState.workout.step + '/4)' : 'Start Today’s 10-Min Workout') + '</span></button>' +
+      '</div>';
 
   container.innerHTML = [
     '<div class="row-between mb-3">',
       '<div>',
         '<h1 class="page-title">Today</h1>',
-        '<p class="page-subtitle">Month ' + week.month + ' — ' + escapeHtml(week.book) + '</p>',
+        '<p class="page-subtitle">Week ' + week.week + ' of 12 · No books required</p>',
       '</div>',
       '<span class="chip mono' + (doneCount === 3 ? ' chip-ok' : '') + '">' + doneCount + '/3 done</span>',
     '</div>',
 
     '<div class="progress-track mb-4"><div class="progress-fill' + (doneCount === 3 ? ' ok' : '') + '" style="width:' + pct + '%;"></div></div>',
 
-    /* Active Micro-Skill Card */
+    guidedSection,
+
+    /* Active Weekly Skill Card (always browsable) */
     '<div class="card">',
       '<div class="row-between mb-2" style="flex-wrap:wrap;">',
-        '<span class="chip mono">Week ' + String(week.week).padStart(2, '0') + '</span>',
+        '<span class="chip mono">Week ' + week.week + ' · ' + escapeHtml(week.book) + '</span>',
         '<div class="row" style="gap:7px;">',
           renderMasteryDots(mastery),
           '<span class="text-xs mono text-ok">' + mastery + '/5</span>',
         '</div>',
       '</div>',
-      '<h2 style="font-size:19px;font-weight:600;margin:6px 0 12px 0;line-height:1.25;letter-spacing:-0.015em;color:var(--ink);">' + escapeHtml(week.title) + '</h2>',
+      '<h2 style="font-size:18.5px;font-weight:600;margin:6px 0 3px 0;line-height:1.25;letter-spacing:-0.015em;color:var(--ink);">' + escapeHtml(plain.plainTitle) + '</h2>',
+      '<div class="text-xs text-muted mb-3">Book label: ' + escapeHtml(week.title) + '</div>',
       '<ul class="mech-list">',
         week.mechanics.map(function (m) { return '<li>' + escapeHtml(m) + '</li>'; }).join(''),
       '</ul>',
       '<div class="callout callout-accent mb-3">',
-        '<div class="micro-label text-accent mb-1">If–Then trigger</div>',
+        '<div class="micro-label text-accent mb-1">Your real-life cue (If–Then trigger)</div>',
         '<div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.45;">“' + escapeHtml(week.ifThenTrigger) + '”</div>',
       '</div>',
-      '<div class="micro-label mb-2">Tap to copy phrase</div>',
+      '<div class="micro-label mb-2">Tap a phrase to copy</div>',
       '<div class="stack" style="gap:6px;">',
         week.phrases.map(function (p, i) {
           return '<button type="button" class="phrase-chip" data-copy-phrase="' + i + '">' +
@@ -3484,84 +4183,61 @@ function renderToday() {
       '</div>',
     '</div>',
 
-    /* Daily 3-Part Training */
-    '<div class="card">',
-      '<div class="row-between mb-3">',
-        '<div class="section-label" style="margin:0;">Daily session</div>',
-        '<span class="text-xs mono text-muted">~8 min</span>',
-      '</div>',
-      '<div class="stack" style="gap:8px;">',
-
-        /* 1. Active Drill */
-        '<div class="checklist-item' + (checks.drill ? ' done' : '') + '">',
-          '<div class="row-between">',
-            '<div class="row" style="gap:10px;min-width:0;">',
-              '<span class="check-circle' + (checks.drill ? ' done' : '') + '">' + (checks.drill ? Icons.check(13) : '1') + '</span>',
-              '<div style="min-width:0;">',
-                '<div style="font-weight:600;font-size:14px;">Active drill <span class="mono text-xs text-muted">5m</span></div>',
-                '<div class="text-xs text-sec">' + escapeHtml(formatRecDrillLabel(week.recommendedDrill)) + '</div>',
-              '</div>',
-            '</div>',
-            '<button id="btn-today-start-drill" type="button" class="btn ' + (drillIsNext ? 'btn-primary' : 'btn-secondary') + '" style="flex-shrink:0;padding:0 14px;font-size:13px;">' + (checks.drill ? 'Again' : 'Start') + '</button>',
-          '</div>',
-        '</div>',
-
-        /* 2. Spaced Repetition Warmup */
-        '<div class="checklist-item' + (checks.warmup ? ' done' : '') + '">',
-          '<div class="row-between mb-2">',
-            '<div class="row" style="gap:10px;min-width:0;">',
-              '<span class="check-circle' + (checks.warmup ? ' done' : '') + '">' + (checks.warmup ? Icons.check(13) : '2') + '</span>',
-              '<div style="min-width:0;">',
-                '<div style="font-weight:600;font-size:14px;">Recall warmup <span class="mono text-xs text-muted">2m</span></div>',
-                '<div class="text-xs text-sec">' + (wCard.fromPrevWeeks ? 'Leitner pick from Week ' + wCard.card.week : 'Week 1 preview (adapts Week 2+)') + '</div>',
-              '</div>',
-            '</div>',
-            '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="flex-shrink:0;padding:0 10px;font-size:12px;" aria-label="Draw another warmup card">' + Icons.refresh(13) + '<span>New</span></button>',
-          '</div>',
-          '<div class="card" style="margin:8px 0 0 0;padding:12px;background:var(--surface-1);box-shadow:none;">',
-            '<div class="row-between mb-2">',
-              '<span class="chip mono">W' + wCard.card.week + ' · ' + escapeHtml(wCard.card.mechanic) + '</span>',
-              '<span class="text-xs mono text-muted">' + (st.skillMastery[String(wCard.card.week)] || 1) + '/5</span>',
-            '</div>',
-            '<div class="text-xs text-sec mb-1">' + escapeHtml(wCard.card.scenario) + '</div>',
-            '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.4;">' + escapeHtml(wCard.card.question) + '</div>',
-            UIState.warmup.revealed
-              ? (
-                '<div class="callout callout-ok mb-3" style="padding:10px 12px;">' +
-                  '<div class="micro-label text-ok mb-1">Recommended move</div>' +
-                  '<div style="font-size:13.5px;color:var(--ink);line-height:1.45;">' + escapeHtml(wCard.card.answer) + '</div>' +
+    /* Daily Checklist (shown when not duplicating Step 2 inside Guided Workout) */
+    !UIState.workout.active
+      ? '<div class="card">' +
+          '<div class="row-between mb-3">' +
+            '<div class="section-label" style="margin:0;">Daily checklist</div>' +
+            '<span class="text-xs mono text-muted">~10 min</span>' +
+          '</div>' +
+          '<div class="stack" style="gap:8px;">' +
+            '<div class="checklist-item' + (checks.drill ? ' done' : '') + '">' +
+              '<div class="row-between">' +
+                '<div class="row" style="gap:10px;min-width:0;">' +
+                  '<span class="check-circle' + (checks.drill ? ' done' : '') + '">' + (checks.drill ? Icons.check(13) : '1') + '</span>' +
+                  '<div style="min-width:0;">' +
+                    '<div style="font-weight:600;font-size:14px;">Out-loud practice drill <span class="mono text-xs text-muted">5m</span></div>' +
+                    '<div class="text-xs text-sec">' + escapeHtml(formatRecDrillLabel(week.recommendedDrill)) + '</div>' +
+                  '</div>' +
                 '</div>' +
-                '<div class="grid-3">' +
-                  '<button type="button" class="btn btn-secondary" data-rate-warmup="hard" style="border-color:var(--err-hairline);color:var(--err-text);padding:0 8px;">Hard <span class="mono">-1</span></button>' +
-                  '<button type="button" class="btn btn-secondary" data-rate-warmup="good" style="border-color:var(--accent-hairline);color:var(--accent-text);padding:0 8px;">Good <span class="mono">+1</span></button>' +
-                  '<button type="button" class="btn btn-ok" data-rate-warmup="easy" style="padding:0 8px;">Easy <span class="mono">+2</span></button>' +
-                '</div>'
-              )
-              : '<button id="btn-warmup-reveal" type="button" class="btn btn-secondary btn-block">Reveal answer</button>',
-            UIState.warmup.lastRatedMsg ? '<div class="text-xs text-ok mt-2 mono" style="text-align:center;">' + escapeHtml(UIState.warmup.lastRatedMsg) + '</div>' : '',
-          '</div>',
-        '</div>',
+                '<button id="btn-today-start-drill" type="button" class="btn btn-secondary" style="flex-shrink:0;padding:0 13px;font-size:13px;">' + (checks.drill ? 'Again' : 'Open') + '</button>' +
+              '</div>' +
+            '</div>' +
 
-        /* 3. Real-World Field Rep */
-        '<div class="checklist-item' + (checks.fieldRep ? ' done' : '') + '">',
-          '<div class="row-between">',
-            '<div class="row" style="gap:10px;min-width:0;">',
-              '<span class="check-circle' + (checks.fieldRep ? ' done' : '') + '">' + (checks.fieldRep ? Icons.check(13) : '3') + '</span>',
-              '<div style="min-width:0;">',
-                '<div style="font-weight:600;font-size:14px;">Field rep <span class="mono text-xs text-muted">30s</span></div>',
-                '<div class="text-xs text-sec">Log 1 real conversation</div>',
-              '</div>',
-            '</div>',
-            '<button id="btn-today-log-rep" type="button" class="btn ' + (fieldIsNext ? 'btn-primary' : 'btn-secondary') + '" style="flex-shrink:0;padding:0 14px;font-size:13px;">' + (checks.fieldRep ? 'Log +' : 'Log') + '</button>',
-          '</div>',
-        '</div>',
-      '</div>',
-    '</div>',
+            '<div class="checklist-item' + (checks.warmup ? ' done' : '') + '">' +
+              '<div class="row-between mb-1">' +
+                '<div class="row" style="gap:10px;min-width:0;">' +
+                  '<span class="check-circle' + (checks.warmup ? ' done' : '') + '">' + (checks.warmup ? Icons.check(13) : '2') + '</span>' +
+                  '<div style="min-width:0;">' +
+                    '<div style="font-weight:600;font-size:14px;">Quick Memory Warmup <span class="mono text-xs text-muted">2m</span></div>' +
+                    '<div class="text-xs text-sec">Rate how well you remembered it — Hard cards come back sooner.</div>' +
+                  '</div>' +
+                '</div>' +
+                '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="flex-shrink:0;padding:0 9px;font-size:12px;">' + Icons.refresh(13) + '<span>New</span></button>' +
+              '</div>' +
+              renderWarmupCardInner(wCard, st) +
+            '</div>' +
+
+            '<div class="checklist-item' + (checks.fieldRep ? ' done' : '') + '">' +
+              '<div class="row-between">' +
+                '<div class="row" style="gap:10px;min-width:0;">' +
+                  '<span class="check-circle' + (checks.fieldRep ? ' done' : '') + '">' + (checks.fieldRep ? Icons.check(13) : '3') + '</span>' +
+                  '<div style="min-width:0;">' +
+                    '<div style="font-weight:600;font-size:14px;">Real-life conversation log <span class="mono text-xs text-muted">30s</span></div>' +
+                    '<div class="text-xs text-sec">Try today’s cue once, then jot a 1-line note</div>' +
+                  '</div>' +
+                '</div>' +
+                '<button id="btn-today-log-rep" type="button" class="btn btn-secondary" style="flex-shrink:0;padding:0 13px;font-size:13px;">' + (checks.fieldRep ? 'Log +' : 'Log') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      : '',
 
     /* Quick Week Strip */
     '<div class="card">',
       '<div class="row-between mb-2">',
-        '<div class="section-label" style="margin:0;">Weeks</div>',
+        '<div class="section-label" style="margin:0;">Jump to a week</div>',
         '<button id="btn-today-all-weeks" type="button" class="text-xs text-accent fw-600" style="min-height:44px;padding:0 6px;">All 12</button>',
       '</div>',
       '<div class="pill-scroll">',
@@ -3573,6 +4249,27 @@ function renderToday() {
     '</div>'
   ].join('');
 
+  // Bind Guided Workout buttons
+  const startWo = document.getElementById('btn-start-workout');
+  if (startWo) startWo.addEventListener('click', function () { UIState.workout.active = true; renderToday(); });
+  const exitWo = document.getElementById('btn-wo-exit');
+  if (exitWo) exitWo.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.fromGuidedGym = false; renderToday(); });
+  const woPrev = document.getElementById('btn-wo-prev');
+  if (woPrev) woPrev.addEventListener('click', function () { UIState.workout.step = Math.max(1, UIState.workout.step - 1); renderToday(); });
+  const wo2 = document.getElementById('btn-wo-next-2');
+  if (wo2) wo2.addEventListener('click', function () { UIState.workout.step = 2; renderToday(); });
+  const wo3 = document.getElementById('btn-wo-next-3');
+  if (wo3) wo3.addEventListener('click', function () { UIState.workout.step = 3; renderToday(); });
+  const woSkip4 = document.getElementById('btn-wo-skip-4');
+  if (woSkip4) woSkip4.addEventListener('click', function () { UIState.workout.step = 4; renderToday(); });
+  const woLaunch = document.getElementById('btn-wo-launch-drill');
+  if (woLaunch) woLaunch.addEventListener('click', function () { openGymDrill(week.recommendedDrill, true); });
+  const woLog = document.getElementById('btn-wo-log-rep');
+  if (woLog) woLog.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.step = 1; UIState.workout.fromGuidedGym = false; switchTab('log'); });
+  const woFin = document.getElementById('btn-wo-finish');
+  if (woFin) woFin.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.step = 1; UIState.workout.fromGuidedGym = false; showToast('Workout done for today'); renderToday(); });
+
+  // Bind Copy Phrases, Warmup & Browse controls
   container.querySelectorAll('[data-copy-phrase]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const idx = Number(btn.getAttribute('data-copy-phrase'));
@@ -3580,7 +4277,7 @@ function renderToday() {
     });
   });
   const startDrillBtn = document.getElementById('btn-today-start-drill');
-  if (startDrillBtn) startDrillBtn.addEventListener('click', function () { openGymDrill(week.recommendedDrill); });
+  if (startDrillBtn) startDrillBtn.addEventListener('click', function () { openGymDrill(week.recommendedDrill, false); });
   const logBtn = document.getElementById('btn-today-log-rep');
   if (logBtn) logBtn.addEventListener('click', function () { switchTab('log'); });
   const revealBtn = document.getElementById('btn-warmup-reveal');
@@ -3609,7 +4306,7 @@ function renderToday() {
       s.warmupLastSeen[wCard.key] = Date.now();
       Store.recordDailyCheck('warmup');
       SoundEngine.playTick();
-      UIState.warmup.lastRatedMsg = 'Week ' + wCard.card.week + ' mastery updated to ' + nextLv + '/5';
+      UIState.warmup.lastRatedMsg = 'Week ' + wCard.card.week + ' memory level: ' + nextLv + '/5';
       UIState.warmup.current = LeitnerEngine.pickCard(s.currentWeek, wCard.key);
       UIState.warmup.revealed = false;
       renderToday();
@@ -3619,6 +4316,7 @@ function renderToday() {
     btn.addEventListener('click', function () {
       const w = Number(btn.getAttribute('data-quick-week'));
       Store.setWeek(w);
+      UIState.workout.step = 1;
       UIState.warmup.current = LeitnerEngine.pickCard(w);
       UIState.warmup.revealed = false;
       UIState.warmup.lastRatedMsg = '';
@@ -3631,7 +4329,7 @@ function renderToday() {
 }
 
 /* =====================================================================
-   OVERLAY: POCKET PREP (iOS SLIDE-UP BOTTOM SHEET)
+   OVERLAY: POCKET PREP (DE-JARGONED iOS SLIDE-UP SHEET)
    ===================================================================== */
 function openPocketPrep() {
   SoundEngine.unlock();
@@ -3706,26 +4404,29 @@ function renderPocketPrep() {
   const compassObj = CG_DATA.COMPASS_QUADRANTS.find(function (c) { return c.id === UIState.pocket.compass; }) || CG_DATA.COMPASS_QUADRANTS[0];
 
   body.innerHTML = [
-    /* 1. Custom AMP + Hairline SVG 2:1 Breathing Instrument */
+    /* 1. Pre-Chat Calm Plan (AMP) + Breathing */
     '<div class="card">',
-      '<div class="row-between mb-2">',
-        '<span class="chip chip-accent mono">AMP: ' + escapeHtml(st.ampPlan.acronym) + '</span>',
-        '<button id="btn-pp-edit-amp" type="button" class="text-xs text-accent fw-600" style="min-height:44px;padding:0 6px;">Edit AMP</button>',
+      '<div class="row-between mb-1">',
+        '<span class="chip chip-accent mono">Pre-Chat Calm Plan (AMP: ' + escapeHtml(st.ampPlan.acronym) + ')</span>',
+        '<button id="btn-pp-edit-amp" type="button" class="text-xs text-accent fw-600" style="min-height:44px;padding:0 6px;">Edit</button>',
       '</div>',
+      '<div class="text-xs text-muted mb-2">Your 3-step anti-nerves routine when put on the spot.</div>',
       '<div class="row-wrap mb-3">',
         st.ampPlan.tactics.map(function (t) { return '<span class="chip">' + escapeHtml(t) + '</span>'; }).join(''),
       '</div>',
       '<div class="breath-stage">',
+        '<div class="text-xs text-muted mb-2">Longer exhales physically slow your heart rate.</div>',
         renderBreathInstrument(UIState.breath.running, UIState.breath.phase, '3.0s'),
         '<div id="breath-cycle-text" class="text-xs mono text-muted mt-2">Cycles: ' + UIState.breath.cycles + '</div>',
         '<div style="font-size:13.5px;font-weight:500;color:var(--ok-text);margin-top:6px;">Say out loud: “I am excited.”</div>',
-        '<button id="btn-pp-breath-toggle" type="button" class="btn ' + (UIState.breath.running ? 'btn-secondary' : 'btn-primary') + ' mt-3" style="min-width:196px;">' + (UIState.breath.running ? Icons.stop(14) + '<span>Stop breathing timer</span>' : Icons.play(14) + '<span>Start 3s / 6s breath</span>') + '</button>',
+        '<button id="btn-pp-breath-toggle" type="button" class="btn ' + (UIState.breath.running ? 'btn-secondary' : 'btn-primary') + ' mt-3" style="min-width:196px;">' + (UIState.breath.running ? Icons.stop(14) + '<span>Stop breathing timer</span>' : Icons.play(14) + '<span>Start calm breathing</span>') + '</button>',
       '</div>',
     '</div>',
 
-    /* 2. 2x2 Conversational Compass Crosshair Instrument */
+    /* 2. Set Your Chat Goal (Conversational Compass) */
     '<div class="card">',
-      '<div class="section-label">Conversational Compass</div>',
+      '<div class="section-label" style="margin-bottom:2px;">Set Your Chat Goal (Compass)</div>',
+      '<div class="text-xs text-muted mb-2">Pick 1 goal before walking in so you know what “good” looks like.</div>',
       '<div class="axis-grid-wrap" style="padding:0;">',
         '<div class="axis-crosshair-box">',
           '<span class="axis-crosshair-dot" aria-hidden="true"></span>',
@@ -3739,22 +4440,23 @@ function renderPocketPrep() {
       '</div>',
       '<div class="subcard text-sm text-sec mt-2">' + escapeHtml(compassObj.cue) + '</div>',
       '<div class="callout callout-accent mt-2" style="padding:10px 12px;">',
-        '<span class="text-xs mono text-accent">Mode check: </span>',
-        '<span class="text-sm"><strong>Helped</strong> (Practical), <strong>Hugged</strong> (Emotional), or <strong>Heard</strong> (Social)?</span>',
+        '<div class="micro-label text-accent mb-1">What do they need right now?</div>',
+        '<span class="text-sm"><strong>Helped</strong> (advice), <strong>Hugged</strong> (empathy), or <strong>Heard</strong> (bonding)?</span>',
       '</div>',
     '</div>',
 
-    /* 3. 3-Topic Pocket + Brooks Openers */
+    /* 3. 3 Backup Topics */
     '<div class="card">',
-      '<div class="row-between mb-2">',
-        '<div class="section-label" style="margin:0;">3-topic pocket</div>',
+      '<div class="row-between mb-1">',
+        '<div class="section-label" style="margin:0;">3 Backup Topics (3-Topic Pocket)</div>',
         '<span class="text-xs mono text-muted">auto-saved</span>',
       '</div>',
+      '<div class="text-xs text-muted mb-2">Jot 2–3 easy topics beforehand so you never freeze in silence.</div>',
       '<div class="stack mb-3" style="gap:8px;">',
         [0, 1, 2].map(function (i) {
           return '<div class="topic-row">' +
             '<span class="topic-idx">0' + (i + 1) + '</span>' +
-            '<input type="text" data-pp-topic="' + i + '" aria-label="Pocket topic ' + (i + 1) + '" value="' + escapeHtml(st.pocketTopics[i] || '') + '" placeholder="Topic ' + (i + 1) + '">' +
+            '<input type="text" data-pp-topic="' + i + '" aria-label="Backup topic ' + (i + 1) + '" value="' + escapeHtml(st.pocketTopics[i] || '') + '" placeholder="Backup topic ' + (i + 1) + '">' +
           '</div>';
         }).join(''),
       '</div>',
@@ -3764,9 +4466,9 @@ function renderPocketPrep() {
       '</div>',
       UIState.pocket.pulledOpener
         ? '<div class="callout callout-ok mt-2">' +
-            '<div class="micro-label text-ok mb-1">Brooks stranger opener</div>' +
+            '<div class="micro-label text-ok mb-1">Ready-to-use conversation starter</div>' +
             '<div style="font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:10px;">“' + escapeHtml(UIState.pocket.pulledOpener) + '”</div>' +
-            '<button id="btn-pp-slot-opener" type="button" class="btn btn-ok btn-block">Slot into pocket</button>' +
+            '<button id="btn-pp-slot-opener" type="button" class="btn btn-ok btn-block">Save into backup topics</button>' +
           '</div>'
         : '',
       UIState.pocket.showAllOpeners
@@ -3776,8 +4478,9 @@ function renderPocketPrep() {
         : '',
     '</div>',
 
-    /* 4. 6 Instant Situation Recipes */
-    '<div class="section-label">6 situation recipes</div>',
+    /* 4. 6 Plug-and-Play Scripts */
+    '<div class="section-label" style="margin-bottom:2px;">6 Plug-and-Play Scripts</div>',
+    '<div class="text-xs text-muted mb-2">Tap any situation for an instant step-by-step outline.</div>',
     CG_DATA.POCKET_RECIPES.map(function (r) {
       const open = !!UIState.pocket.openRecipes[r.id];
       return '<div class="accordion-item' + (open ? ' open' : '') + '">' +
@@ -3874,6 +4577,7 @@ function openWeekSwitcher() {
 
   body.innerHTML = CG_DATA.CURRICULUM.map(function (w) {
     const active = w.week === st.currentWeek;
+    const plain = getPlainWeek(w.week);
     const mastery = st.skillMastery[String(w.week)] || 1;
     const reps = countRepsForWeek(w.week);
     return '<button type="button" class="subcard mb-2" data-modal-week="' + w.week + '" style="width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:' + (active ? 'var(--accent-hairline)' : 'var(--hairline)') + ';background:' + (active ? 'var(--accent-soft)' : 'var(--surface-2)') + ';">' +
@@ -3882,7 +4586,7 @@ function openWeekSwitcher() {
           '<span class="chip mono' + (active ? ' chip-accent' : '') + '">W' + String(w.week).padStart(2, '0') + '</span>' +
           '<span class="text-xs text-muted">' + escapeHtml(w.book) + '</span>' +
         '</div>' +
-        '<div style="font-size:13.5px;font-weight:600;color:var(--ink);">' + escapeHtml(w.title) + '</div>' +
+        '<div style="font-size:13.5px;font-weight:600;color:var(--ink);">' + escapeHtml(plain.plainTitle) + '</div>' +
       '</div>' +
       '<div style="text-align:right;flex-shrink:0;">' +
         renderMasteryDots(mastery) +
@@ -3895,6 +4599,7 @@ function openWeekSwitcher() {
     btn.addEventListener('click', function () {
       const wk = Number(btn.getAttribute('data-modal-week'));
       Store.setWeek(wk);
+      UIState.workout.step = 1;
       UIState.warmup.current = LeitnerEngine.pickCard(wk);
       UIState.warmup.revealed = false;
       UIState.warmup.lastRatedMsg = '';
@@ -3909,25 +4614,32 @@ function openWeekSwitcher() {
 }
 
 /* =====================================================================
-   TAB 2: DRILL GYM (5 SIMULATORS)
+   TAB 2: PRACTICE GYM (DE-JARGONED 5 SIMULATORS)
    ===================================================================== */
 function renderGym() {
   const container = document.getElementById('tab-gym');
   const d = UIState.gym.drill;
   const cat = UIState.gym.category;
 
-  const drillTabs = [
-    { id: 'A', label: 'Speaker' },
-    { id: 'B', label: 'Mode & Mood' },
-    { id: 'C', label: 'Questions' },
-    { id: 'D', label: 'Receptiveness' },
-    { id: 'E', label: 'Improv' }
-  ];
+  const drillTabs = ['A', 'B', 'C', 'D', 'E'].map(function (id) {
+    return { id: id, label: DRILL_GUIDES[id].shortTab };
+  });
+
+  const guidedPill = UIState.workout.fromGuidedGym
+    ? '<div class="guided-banner">' +
+        '<div>' +
+          '<div class="micro-label text-accent mono">Guided workout · Step 3/4</div>' +
+          '<div class="text-xs text-sec">Finish 1 round, then jump to your real-life mission.</div>' +
+        '</div>' +
+        '<button id="btn-gym-back-today" type="button" class="btn btn-primary" style="padding:0 11px;font-size:12px;"><span>Back to Today</span>' + Icons.arrowRight(13) + '</button>' +
+      '</div>'
+    : '';
 
   container.innerHTML = [
+    guidedPill,
     '<div class="mb-3">',
-      '<h1 class="page-title">Drill Gym</h1>',
-      '<p class="page-subtitle">5 simulators · 80 realistic scenarios</p>',
+      '<h1 class="page-title">Practice Gym</h1>',
+      '<p class="page-subtitle">5 out-loud simulators · 80 realistic scenarios</p>',
     '</div>',
 
     '<div class="pill-scroll mb-2" role="tablist" aria-label="Scenario category filter">',
@@ -3936,7 +4648,7 @@ function renderGym() {
       }).join(''),
     '</div>',
 
-    '<div class="pill-scroll mb-3" role="tablist" aria-label="Drill simulators">',
+    '<div class="pill-scroll mb-3" role="tablist" aria-label="Practice drills">',
       drillTabs.map(function (t) {
         return '<button type="button" class="drill-tab' + (t.id === d ? ' active' : '') + '" data-gym-drill="' + t.id + '">' +
           '<span class="tab-code">' + t.id + '</span>' +
@@ -3947,6 +4659,16 @@ function renderGym() {
 
     '<div id="gym-drill-body"></div>'
   ].join('');
+
+  const backBtn = document.getElementById('btn-gym-back-today');
+  if (backBtn) {
+    backBtn.addEventListener('click', function () {
+      UIState.workout.active = true;
+      UIState.workout.step = 4;
+      UIState.workout.fromGuidedGym = false;
+      switchTab('today');
+    });
+  }
 
   container.querySelectorAll('[data-gym-cat]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -3978,7 +4700,7 @@ function renderGym() {
   else if (d === 'E') renderDrillE(body);
 }
 
-/* ---------- Drill A: 60s Impromptu Speaker + Voice Audit ---------- */
+/* ---------- Drill A: 60s Speak Without Rambling ---------- */
 function renderDrillA(body) {
   const pool = getFilteredList(CG_DATA.DRILL_A, UIState.gym.category);
   const da = UIState.drillA;
@@ -4004,6 +4726,21 @@ function renderDrillA(body) {
 
   body.innerHTML = [
     '<div class="card">',
+      '<div class="mb-2">',
+        '<h2 style="font-size:17px;font-weight:600;margin:0 0 2px 0;color:var(--ink);">' + escapeHtml(DRILL_GUIDES.A.title) + '</h2>',
+        '<div class="text-xs text-muted">' + escapeHtml(DRILL_GUIDES.A.subtitle) + '</div>',
+      '</div>',
+
+      /* Explicit 3-step How to do this drill box */
+      '<div class="subcard mb-2">',
+        '<div class="micro-label text-accent mb-1">How to do this drill</div>',
+        '<ol class="clean-ol" style="font-size:12.5px;">' +
+          DRILL_GUIDES.A.steps.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') +
+        '</ol>',
+      '</div>',
+
+      renderHowToDrawer('A', true),
+
       '<div class="row-between mb-2">',
         '<span class="chip mono">' + String(da.index + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(item.category) + '</span>',
         '<button id="btn-da-next" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Next</span></button>',
@@ -4011,9 +4748,8 @@ function renderDrillA(body) {
       '<div style="font-size:16.5px;font-weight:600;line-height:1.38;margin-bottom:4px;color:var(--ink);">' + escapeHtml(item.prompt) + '</div>',
       '<div class="text-xs text-muted mb-3">' + escapeHtml(item.context) + '</div>',
 
-      /* Structure Selector + Cue Card */
       '<div class="mb-2">',
-        '<label class="micro-label" for="da-structure-select" style="display:block;margin-bottom:5px;">Structure</label>',
+        '<label class="micro-label" for="da-structure-select" style="display:block;margin-bottom:5px;">3-beat outline to follow</label>',
         '<select id="da-structure-select">',
           Object.keys(CG_DATA.STRUCTURES).map(function (k) {
             const s = CG_DATA.STRUCTURES[k];
@@ -4029,7 +4765,6 @@ function renderDrillA(body) {
         '</div>',
       '</div>',
 
-      /* Cue Toggles */
       '<div class="grid-2 mb-3">',
         '<button id="btn-da-breath-cue" type="button" class="toggle-switch' + (da.landBreath ? ' on' : '') + '" style="justify-content:center;">',
           '<span class="toggle-knob"></span>',
@@ -4037,18 +4772,17 @@ function renderDrillA(body) {
         '</button>',
         '<button id="btn-da-brevity-toggle" type="button" class="toggle-switch' + (da.brevityMode ? ' on' : '') + '" style="justify-content:center;">',
           '<span class="toggle-knob"></span>',
-          '<span>Brevity mode</span>',
+          '<span>Shorten mode</span>',
         '</button>',
       '</div>',
 
       da.landBreath
         ? '<div class="subcard mb-3" style="padding:10px 12px;">' +
-            '<div class="row-between mb-2"><span class="text-xs text-ok fw-500">Land out of breath</span><span class="text-xs mono text-muted">Drop pitch, inhale</span></div>' +
+            '<div class="row-between mb-2"><span class="text-xs text-ok fw-500">Stop “um” — finish out of breath</span><span class="text-xs mono text-muted">Drop pitch, inhale</span></div>' +
             '<div class="breath-cadence-bar"><div class="breath-cadence-pulse"></div></div>' +
           '</div>'
         : '',
 
-      /* Brevity Challenge */
       da.brevityMode
         ? '<div class="subcard mb-3" style="border-color:var(--accent-hairline);">' +
             '<div class="row-between mb-2">' +
@@ -4064,7 +4798,6 @@ function renderDrillA(body) {
           '</div>'
         : '',
 
-      /* Precision Radial Chronometer + Recorder */
       '<div class="subcard mb-3" style="text-align:center;">',
         renderChronoSvg('da-chrono', chronoTotal, chronoRem, chronoText, chronoLabel, chronoState),
         '<div class="grid-2">',
@@ -4075,12 +4808,11 @@ function renderDrillA(body) {
         da.audioUrl ? '<audio id="da-audio-player" controls src="' + escapeHtml(da.audioUrl) + '"></audio>' : '',
       '</div>',
 
-      /* Filler-Word Audit */
       '<div class="subcard mb-3">',
         '<div class="row-between mb-2">',
           '<div>',
-            '<div class="text-sm fw-600">Filler audit</div>',
-            '<div class="text-xs text-muted">Tap during playback or live rep</div>',
+            '<div class="text-sm fw-600">Filler word counter (“um/like”)</div>',
+            '<div class="text-xs text-muted">Tap during playback or live speaking</div>',
           '</div>',
           '<div id="da-filler-count" class="mono ' + (da.fillers === 0 ? 'text-ok' : 'text-warn') + '" style="font-size:28px;font-weight:600;line-height:1;">' + da.fillers + '</div>',
         '</div>',
@@ -4091,12 +4823,14 @@ function renderDrillA(body) {
         '</div>',
       '</div>',
 
-      '<button id="btn-da-model" type="button" class="btn btn-ghost btn-block">' + (da.showModel ? 'Hide model outline' : 'Reveal model outline') + '</button>',
+      '<button id="btn-da-model" type="button" class="btn btn-ghost btn-block">' + (da.showModel ? 'Hide example answer' : 'Reveal example answer') + '</button>',
       da.showModel
-        ? '<div class="callout callout-ok mt-2"><div class="micro-label text-ok mb-1">Model outline</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink);">' + escapeHtml(item.modelOutline) + '</div></div>'
+        ? '<div class="callout callout-ok mt-2"><div class="micro-label text-ok mb-1">Example answer</div><div style="font-size:13.5px;line-height:1.5;color:var(--ink);">' + escapeHtml(item.modelOutline) + '</div></div>'
         : '',
     '</div>'
   ].join('');
+
+  bindHowToDrawer(body);
 
   document.getElementById('btn-da-next').addEventListener('click', function () {
     cleanupActiveRunners();
@@ -4243,7 +4977,7 @@ function renderDrillA(body) {
   });
 }
 
-/* ---------- Drill B: Mode-Spotter & 2x2 Hairline Mood x Energy ---------- */
+/* ---------- Drill B: Read the Room (Advice vs. Empathy) ---------- */
 function renderDrillB(body) {
   const pool = getFilteredList(CG_DATA.DRILL_B, UIState.gym.category);
   const db = UIState.drillB;
@@ -4262,6 +4996,12 @@ function renderDrillB(body) {
 
   body.innerHTML = [
     '<div class="card">',
+      '<div class="mb-2">',
+        '<h2 style="font-size:17px;font-weight:600;margin:0 0 2px 0;color:var(--ink);">' + escapeHtml(DRILL_GUIDES.B.title) + '</h2>',
+        '<div class="text-xs text-muted">' + escapeHtml(DRILL_GUIDES.B.subtitle) + '</div>',
+      '</div>',
+      renderHowToDrawer('B', false),
+
       '<div class="row-between mb-2">',
         '<span class="chip mono">' + String(db.index + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(item.category) + '</span>',
         '<span class="chip mono">Score ' + db.scoreRight + '/' + db.scoreTotal + '</span>',
@@ -4271,28 +5011,26 @@ function renderDrillB(body) {
         '<div style="font-size:15px;font-weight:500;line-height:1.45;color:var(--ink);">“' + escapeHtml(item.remark) + '”</div>',
       '</div>',
 
-      /* 1. Mode */
-      '<div class="section-label" style="margin-bottom:7px;">1. Conversation mode</div>',
+      '<div class="section-label" style="margin-bottom:7px;">1. What do they need right now?</div>',
       '<div class="grid-3 mb-3">',
         [
-          { id: 'Practical', sub: 'Helped' },
-          { id: 'Emotional', sub: 'Hugged' },
-          { id: 'Social', sub: 'Heard' }
+          { id: 'Practical', sub: 'Advice / Helped' },
+          { id: 'Emotional', sub: 'Empathy / Hugged' },
+          { id: 'Social', sub: 'Bonding / Heard' }
         ].map(function (m) {
           let cls = 'seg-pill';
           if (db.checked) {
             if (m.id === item.mode) cls += ' ok-fill active';
             else if (m.id === db.selMode) cls += ' err-fill active';
           } else if (m.id === db.selMode) cls += ' active';
-          return '<button type="button" class="' + cls + '" data-db-mode="' + m.id + '" style="flex-direction:column;min-height:56px;gap:1px;">' +
-            '<span style="font-size:13px;font-weight:600;">' + m.id + '</span>' +
-            '<span class="text-xs text-muted">' + m.sub + '</span>' +
+          return '<button type="button" class="' + cls + '" data-db-mode="' + m.id + '" style="flex-direction:column;min-height:56px;gap:1px;padding:0 4px;">' +
+            '<span style="font-size:12.5px;font-weight:600;">' + m.id + '</span>' +
+            '<span style="font-size:10.5px;color:var(--ink-muted);">' + m.sub + '</span>' +
           '</button>';
         }).join(''),
       '</div>',
 
-      /* 2. Hairline 2x2 Mood x Energy Crosshair Instrument */
-      '<div class="section-label" style="margin-bottom:2px;">2. Mood × Energy</div>',
+      '<div class="section-label" style="margin-bottom:2px;">2. Match their mood &amp; energy</div>',
       '<div class="axis-grid-wrap" style="padding:4px 0 12px 0;">',
         '<div class="axis-caption-top">High energy</div>',
         '<div class="axis-crosshair-box">',
@@ -4329,8 +5067,9 @@ function renderDrillB(body) {
               '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(item.badResponse) + '”</div>',
             '</div>',
             item.goldResponses.map(function (gr) {
+              const displayLabel = gr.label.indexOf('Loop') !== -1 ? '3-Step Empathy Loop (Ask → Summarize → “Did I get that right?”)' : gr.label;
               return '<div class="callout callout-ok mb-2" style="padding:10px 12px;">' +
-                '<div class="micro-label text-ok mb-1">' + escapeHtml(gr.label) + '</div>' +
+                '<div class="micro-label text-ok mb-1">' + escapeHtml(displayLabel) + '</div>' +
                 '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(gr.text) + '”</div>' +
               '</div>';
             }).join(''),
@@ -4338,6 +5077,8 @@ function renderDrillB(body) {
           ].join(''),
     '</div>'
   ].join('');
+
+  bindHowToDrawer(body);
 
   body.querySelectorAll('[data-db-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -4384,13 +5125,18 @@ function renderDrillB(body) {
   }
 }
 
-/* ---------- Drill C: Question Upgrader & Trap Spotter ---------- */
+/* ---------- Drill C: Turn Boring Questions Into Great Ones ---------- */
 function renderDrillC(body) {
   const dc = UIState.drillC;
   const switcher = '<div class="grid-2 mb-3">' +
-    '<button type="button" class="seg-pill' + (dc.submode === 'upgrader' ? ' accent-fill active' : '') + '" data-dc-mode="upgrader">Shallow to Deep</button>' +
-    '<button type="button" class="seg-pill' + (dc.submode === 'traps' ? ' accent-fill active' : '') + '" data-dc-mode="traps">Trap Spotter</button>' +
+    '<button type="button" class="seg-pill' + (dc.submode === 'upgrader' ? ' accent-fill active' : '') + '" data-dc-mode="upgrader">Upgrade Questions</button>' +
+    '<button type="button" class="seg-pill' + (dc.submode === 'traps' ? ' accent-fill active' : '') + '" data-dc-mode="traps">Spot the Trap</button>' +
   '</div>';
+
+  const header = '<div class="mb-2">' +
+    '<h2 style="font-size:17px;font-weight:600;margin:0 0 2px 0;color:var(--ink);">' + escapeHtml(DRILL_GUIDES.C.title) + '</h2>' +
+    '<div class="text-xs text-muted">' + escapeHtml(DRILL_GUIDES.C.subtitle) + '</div>' +
+  '</div>' + renderHowToDrawer('C', false);
 
   if (dc.submode === 'upgrader') {
     const pool = getFilteredList(CG_DATA.DRILL_C_UPGRADER, UIState.gym.category);
@@ -4398,32 +5144,30 @@ function renderDrillC(body) {
     const item = pool[dc.upIndex];
     const check = analyzeQuestionOpenness(dc.upDraft);
 
-    body.innerHTML = switcher + [
-      '<div class="card">',
-        '<div class="row-between mb-2">',
-          '<span class="chip mono' + (item.verbatim ? ' chip-accent' : '') + '">' + (item.verbatim ? 'Duhigg verbatim' : escapeHtml(item.category)) + ' · ' + (dc.upIndex + 1) + '/' + pool.length + '</span>',
-          '<button id="btn-dc-up-next" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Next</span></button>',
-        '</div>',
-        '<div class="text-xs text-muted mb-2">' + escapeHtml(item.context) + '</div>',
-        '<div class="callout callout-warn mb-3">',
-          '<div class="micro-label text-warn mb-1">Shallow question</div>',
-          '<div style="font-size:17px;font-weight:600;color:var(--ink);">“' + escapeHtml(item.shallow) + '”</div>',
-          '<div class="text-xs text-sec mt-1">' + escapeHtml(item.whyShallow) + '</div>',
-        '</div>',
-        '<label class="micro-label" for="dc-up-input" style="display:block;margin-bottom:5px;">Your deep upgrade</label>',
-        '<textarea id="dc-up-input" placeholder="Reframe around values, feelings, or experiences">' + escapeHtml(dc.upDraft) + '</textarea>',
-        '<div id="dc-up-live" class="row-wrap mt-2 mb-3">' + renderOpennessPills(check) + '</div>',
-        '<button id="btn-dc-up-reveal" type="button" class="btn btn-primary btn-block">' + (dc.upRevealed ? 'Hide pro upgrades' : 'Reveal 3 pro upgrades') + '</button>',
-        dc.upRevealed
-          ? '<div class="callout callout-ok mt-3">' +
-              '<div class="micro-label text-ok mb-2">3 pro deep upgrades</div>' +
-              '<ol class="clean-ol" style="color:var(--ink);">' +
-                item.upgrades.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join('') +
-              '</ol>' +
-            '</div>'
-          : '',
-      '</div>'
-    ].join('');
+    body.innerHTML = '<div class="card">' + header + switcher + [
+      '<div class="row-between mb-2">',
+        '<span class="chip mono' + (item.verbatim ? ' chip-accent' : '') + '">' + (item.verbatim ? 'Classic upgrade' : escapeHtml(item.category)) + ' · ' + (dc.upIndex + 1) + '/' + pool.length + '</span>',
+        '<button id="btn-dc-up-next" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Next</span></button>',
+      '</div>',
+      '<div class="text-xs text-muted mb-2">' + escapeHtml(item.context) + '</div>',
+      '<div class="callout callout-warn mb-3">',
+        '<div class="micro-label text-warn mb-1">Boring question</div>',
+        '<div style="font-size:17px;font-weight:600;color:var(--ink);">“' + escapeHtml(item.shallow) + '”</div>',
+        '<div class="text-xs text-sec mt-1">' + escapeHtml(item.whyShallow) + '</div>',
+      '</div>',
+      '<label class="micro-label" for="dc-up-input" style="display:block;margin-bottom:5px;">Rewrite it about feelings or memories</label>',
+      '<textarea id="dc-up-input" placeholder="Try starting with What or How...">' + escapeHtml(dc.upDraft) + '</textarea>',
+      '<div id="dc-up-live" class="row-wrap mt-2 mb-3">' + renderOpennessPills(check) + '</div>',
+      '<button id="btn-dc-up-reveal" type="button" class="btn btn-primary btn-block">' + (dc.upRevealed ? 'Hide 3 great upgrades' : 'Reveal 3 great upgrades') + '</button>',
+      dc.upRevealed
+        ? '<div class="callout callout-ok mt-3">' +
+            '<div class="micro-label text-ok mb-2">3 great upgrades</div>' +
+            '<ol class="clean-ol" style="color:var(--ink);">' +
+              item.upgrades.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join('') +
+            '</ol>' +
+          '</div>'
+        : ''
+    ].join('') + '</div>';
 
     const inp = document.getElementById('dc-up-input');
     inp.addEventListener('input', function () {
@@ -4449,47 +5193,53 @@ function renderDrillC(body) {
     const pool = getFilteredList(CG_DATA.DRILL_C_TRAPS, UIState.gym.category);
     dc.trapIndex = dc.trapIndex % pool.length;
     const item = pool[dc.trapIndex];
-    const traps = ['Boomerasking', 'Candidate Answer', 'Gotcha Question', 'ZQ'];
+    const traps = [
+      { id: 'Boomerasking', hint: 'Ask just to talk about you' },
+      { id: 'Candidate Answer', hint: 'Closing with “or…” choices' },
+      { id: 'Gotcha Question', hint: 'Blame disguised as a question' },
+      { id: 'ZQ', hint: 'Zero questions asked' }
+    ];
     const isRight = dc.trapGuess === item.trap;
 
-    body.innerHTML = switcher + [
-      '<div class="card">',
-        '<div class="row-between mb-2">',
-          '<span class="chip mono">' + String(dc.trapIndex + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(item.category) + '</span>',
-          '<span class="chip mono">Score ' + dc.trapRight + '/' + dc.trapTotal + '</span>',
-        '</div>',
-        '<div class="subcard mb-3">',
-          item.dialogue.map(function (turn) {
-            return '<div style="margin-bottom:8px;font-size:14px;line-height:1.45;">' +
-              '<strong style="font-weight:600;color:' + (turn.speaker === 'You' ? 'var(--accent-text)' : 'var(--ok-text)') + ';">' + escapeHtml(turn.speaker) + ':</strong> ' +
-              '<span style="color:var(--ink);">“' + escapeHtml(turn.line) + '”</span>' +
-            '</div>';
-          }).join(''),
-        '</div>',
-        '<div class="section-label" style="margin-bottom:7px;">Identify the question trap</div>',
-        '<div class="grid-2 mb-3">',
-          traps.map(function (t) {
-            let cls = 'seg-pill';
-            if (dc.trapChecked) {
-              if (t === item.trap) cls += ' ok-fill active';
-              else if (t === dc.trapGuess) cls += ' err-fill active';
-            } else if (t === dc.trapGuess) cls += ' active';
-            return '<button type="button" class="' + cls + '" data-dc-trap="' + t + '">' + t + '</button>';
-          }).join(''),
-        '</div>',
-        !dc.trapChecked
-          ? '<button id="btn-dc-trap-check" type="button" class="btn btn-primary btn-block"' + (!dc.trapGuess ? ' disabled' : '') + '>Check trap</button>'
-          : '<div class="callout ' + (isRight ? 'callout-ok' : 'callout-err') + ' mb-2">' +
-              '<div class="micro-label ' + (isRight ? 'text-ok' : 'text-err') + ' mb-1">' + (isRight ? 'Correct: ' : 'Actual trap: ') + escapeHtml(item.trap) + '</div>' +
-              '<div class="text-sm" style="color:var(--ink);">' + escapeHtml(item.why) + '</div>' +
-            '</div>' +
-            '<div class="callout callout-ok mb-3">' +
-              '<div class="micro-label text-ok mb-1">Clean open rewrite</div>' +
-              '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(item.fix) + '”</div>' +
-            '</div>' +
-            '<button id="btn-dc-trap-next" type="button" class="btn btn-primary btn-block"><span>Next dialogue</span>' + Icons.arrowRight(15) + '</button>',
-      '</div>'
-    ].join('');
+    body.innerHTML = '<div class="card">' + header + switcher + [
+      '<div class="row-between mb-2">',
+        '<span class="chip mono">' + String(dc.trapIndex + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(item.category) + '</span>',
+        '<span class="chip mono">Score ' + dc.trapRight + '/' + dc.trapTotal + '</span>',
+      '</div>',
+      '<div class="subcard mb-3">',
+        item.dialogue.map(function (turn) {
+          return '<div style="margin-bottom:8px;font-size:14px;line-height:1.45;">' +
+            '<strong style="font-weight:600;color:' + (turn.speaker === 'You' ? 'var(--accent-text)' : 'var(--ok-text)') + ';">' + escapeHtml(turn.speaker) + ':</strong> ' +
+            '<span style="color:var(--ink);">“' + escapeHtml(turn.line) + '”</span>' +
+          '</div>';
+        }).join(''),
+      '</div>',
+      '<div class="section-label" style="margin-bottom:7px;">Which mistake happened?</div>',
+      '<div class="grid-2 mb-3">',
+        traps.map(function (t) {
+          let cls = 'seg-pill';
+          if (dc.trapChecked) {
+            if (t.id === item.trap) cls += ' ok-fill active';
+            else if (t.id === dc.trapGuess) cls += ' err-fill active';
+          } else if (t.id === dc.trapGuess) cls += ' active';
+          return '<button type="button" class="' + cls + '" data-dc-trap="' + t.id + '" style="flex-direction:column;min-height:56px;gap:1px;padding:6px 8px;">' +
+            '<span style="font-size:12.5px;font-weight:600;">' + t.id + '</span>' +
+            '<span style="font-size:10.5px;color:var(--ink-muted);">' + t.hint + '</span>' +
+          '</button>';
+        }).join(''),
+      '</div>',
+      !dc.trapChecked
+        ? '<button id="btn-dc-trap-check" type="button" class="btn btn-primary btn-block"' + (!dc.trapGuess ? ' disabled' : '') + '>Check trap</button>'
+        : '<div class="callout ' + (isRight ? 'callout-ok' : 'callout-err') + ' mb-2">' +
+            '<div class="micro-label ' + (isRight ? 'text-ok' : 'text-err') + ' mb-1">' + (isRight ? 'Correct: ' : 'Actual trap: ') + escapeHtml(item.trap) + '</div>' +
+            '<div class="text-sm" style="color:var(--ink);">' + escapeHtml(item.why) + '</div>' +
+          '</div>' +
+          '<div class="callout callout-ok mb-3">' +
+            '<div class="micro-label text-ok mb-1">Clean open rewrite</div>' +
+            '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(item.fix) + '”</div>' +
+          '</div>' +
+          '<button id="btn-dc-trap-next" type="button" class="btn btn-primary btn-block"><span>Next dialogue</span>' + Icons.arrowRight(15) + '</button>'
+    ].join('') + '</div>';
 
     body.querySelectorAll('[data-dc-trap]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -4522,6 +5272,7 @@ function renderDrillC(body) {
     }
   }
 
+  bindHowToDrawer(body);
   body.querySelectorAll('[data-dc-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       dc.submode = btn.getAttribute('data-dc-mode');
@@ -4531,7 +5282,7 @@ function renderDrillC(body) {
 }
 
 function renderOpennessPills(check) {
-  if (!check) return '<span class="text-xs text-muted">Type to get live openness feedback</span>';
+  if (!check) return '<span class="text-xs text-muted">Type to get live feedback</span>';
   const pills = [];
   check.wins.forEach(function (w) { pills.push('<span class="chip chip-ok">' + Icons.check(12) + '<span>' + escapeHtml(w) + '</span></span>'); });
   check.issues.forEach(function (iss) { pills.push('<span class="chip chip-err">' + Icons.alert(12) + '<span>' + escapeHtml(iss) + '</span></span>'); });
@@ -4539,7 +5290,7 @@ function renderOpennessPills(check) {
   return pills.join('');
 }
 
-/* ---------- Drill D: Conflict & Texting Receptiveness Scorer ---------- */
+/* ---------- Drill D: Disagree & Text Without Starting a Fight ---------- */
 function renderDrillD(body) {
   const cat = (UIState.gym.category === 'Conflict' || UIState.gym.category === 'Texting') ? UIState.gym.category : 'All';
   const pool = getFilteredList(CG_DATA.DRILL_D, cat);
@@ -4550,6 +5301,12 @@ function renderDrillD(body) {
 
   body.innerHTML = [
     '<div class="card">',
+      '<div class="mb-2">',
+        '<h2 style="font-size:17px;font-weight:600;margin:0 0 2px 0;color:var(--ink);">' + escapeHtml(DRILL_GUIDES.D.title) + '</h2>',
+        '<div class="text-xs text-muted">' + escapeHtml(DRILL_GUIDES.D.subtitle) + '</div>',
+      '</div>',
+      renderHowToDrawer('D', false),
+
       '<div class="row-between mb-2">',
         '<span class="chip mono' + (isTexting ? ' chip-accent' : ' chip-err') + '">' + escapeHtml(item.category) + ' · ' + (dd.index + 1) + '/' + pool.length + '</span>',
         '<button id="btn-dd-next" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Next</span></button>',
@@ -4560,7 +5317,7 @@ function renderDrillD(body) {
         '<div style="font-size:15px;font-weight:500;line-height:1.45;color:var(--ink);">' + escapeHtml(item.incoming) + '</div>',
       '</div>',
       '<div class="text-xs text-sec mb-2"><strong style="color:var(--ink);font-weight:600;">Avoid:</strong> ' + escapeHtml(item.trapsToAvoid) + '</div>',
-      '<textarea id="dd-draft-input" aria-label="Receptive reply draft" placeholder="' + (isTexting ? 'Draft a calm, warm reply' : 'Draft a calm, receptive response') + '">' + escapeHtml(dd.draft) + '</textarea>',
+      '<textarea id="dd-draft-input" aria-label="Calm reply draft" placeholder="' + (isTexting ? 'Write a calm, warm text reply' : 'Write a calm response that lowers tension') + '">' + escapeHtml(dd.draft) + '</textarea>',
 
       '<div id="dd-live-panel" class="subcard mt-3 mb-3"></div>',
 
@@ -4583,6 +5340,8 @@ function renderDrillD(body) {
     '</div>'
   ].join('');
 
+  bindHowToDrawer(body);
+
   function paintLive() {
     const res = analyzeReceptiveness(dd.draft, isTexting);
     const panel = document.getElementById('dd-live-panel');
@@ -4592,7 +5351,7 @@ function renderDrillD(body) {
 
     panel.innerHTML = [
       '<div class="row-between mb-2">',
-        '<span class="micro-label">Receptiveness score</span>',
+        '<span class="micro-label">Calm reply score</span>',
         '<span class="mono ' + scoreTextClass + '" style="font-size:18px;font-weight:600;">' + (res.text.length ? res.score + '/100' : '—') + '</span>',
       '</div>',
       '<div class="progress-track mb-3"><div class="progress-fill ' + scoreFill + '" style="width:' + res.score + '%;"></div></div>',
@@ -4601,21 +5360,21 @@ function renderDrillD(body) {
           return '<span class="chip' + (g.hit ? ' chip-ok' : '') + '">' + (g.hit ? Icons.check(11) : Icons.circle(11)) + '<span>' + escapeHtml(g.label) + '</span></span>';
         }).join(''),
         isTexting && res.text.length > 0
-          ? '<span class="chip ' + (res.digitalWarm ? 'chip-ok' : 'chip-warn') + '">' + (res.digitalWarm ? Icons.check(11) : Icons.alert(11)) + '<span>' + (res.digitalWarm ? 'Digital warmth' : 'Add greeting') + '</span></span>'
+          ? '<span class="chip ' + (res.digitalWarm ? 'chip-ok' : 'chip-warn') + '">' + (res.digitalWarm ? Icons.check(11) : Icons.alert(11)) + '<span>' + (res.digitalWarm ? 'Warm greeting' : 'Add greeting') + '</span></span>'
           : '',
       '</div>',
       res.flaggedWords.length > 0
         ? '<div class="callout callout-err mt-2" style="padding:9px 11px;font-size:12.5px;">' +
-            '<span class="text-err fw-600">Flagged: </span>' +
+            '<span class="text-err fw-600">Fighting words flagged: </span>' +
             res.flaggedWords.map(function (w) { return '<span class="word-flag" style="margin-right:4px;">' + escapeHtml(w) + '</span>'; }).join('') +
             '<div class="mt-2 text-sec">' + res.highlightedHtml + '</div>' +
           '</div>'
         : '',
       res.digitalIssues.length > 0
-        ? '<div class="callout callout-warn mt-2" style="padding:8px 11px;font-size:12.5px;"><strong>Digital tone:</strong> ' + escapeHtml(res.digitalIssues.join(' · ')) + '</div>'
+        ? '<div class="callout callout-warn mt-2" style="padding:8px 11px;font-size:12.5px;"><strong>Text tone:</strong> ' + escapeHtml(res.digitalIssues.join(' · ')) + '</div>'
         : '',
       res.text.length > 0 && res.flaggedWords.length === 0 && res.score >= 75
-        ? '<div class="text-xs text-ok mt-2">Clean receptive framing. Zero forbidden words.</div>'
+        ? '<div class="text-xs text-ok mt-2">Calm, non-defensive framing. Zero fighting words.</div>'
         : ''
     ].join('');
   }
@@ -4633,7 +5392,7 @@ function renderDrillD(body) {
   document.getElementById('btn-dd-done').addEventListener('click', function () {
     Store.recordDailyCheck('drill');
     SoundEngine.playComplete();
-    showToast('Receptiveness rep saved');
+    showToast('Calm conflict rep saved');
   });
   document.getElementById('btn-dd-next').addEventListener('click', function () {
     dd.index = (dd.index + 1) % pool.length;
@@ -4643,35 +5402,38 @@ function renderDrillD(body) {
   });
 }
 
-/* ---------- Drill E: Improv Warmups & Week 12 Gauntlet ---------- */
+/* ---------- Drill E: Quick-Thinking Improv Warmups ---------- */
 function renderDrillE(body) {
   const de = UIState.drillE;
+  const header = '<div class="mb-2">' +
+    '<h2 style="font-size:17px;font-weight:600;margin:0 0 2px 0;color:var(--ink);">' + escapeHtml(DRILL_GUIDES.E.title) + '</h2>' +
+    '<div class="text-xs text-muted">' + escapeHtml(DRILL_GUIDES.E.subtitle) + '</div>' +
+  '</div>' + renderHowToDrawer('E', false);
+
   const tabs = '<div class="grid-3 mb-3">' +
     '<button type="button" class="seg-pill' + (de.submode === 'wrongName' ? ' accent-fill active' : '') + '" data-de-mode="wrongName" style="padding:0 6px;font-size:12px;">Wrong name</button>' +
     '<button type="button" class="seg-pill' + (de.submode === 'newChoice' ? ' accent-fill active' : '') + '" data-de-mode="newChoice" style="padding:0 6px;font-size:12px;">New choice</button>' +
-    '<button type="button" class="seg-pill' + (de.submode === 'gauntlet' ? ' accent-fill active' : '') + '" data-de-mode="gauntlet" style="padding:0 6px;font-size:12px;">Gauntlet</button>' +
+    '<button type="button" class="seg-pill' + (de.submode === 'gauntlet' ? ' accent-fill active' : '') + '" data-de-mode="gauntlet" style="padding:0 6px;font-size:12px;">Full combo</button>' +
   '</div>';
 
   if (de.submode === 'wrongName') {
     const obj = CG_DATA.WRONG_NAME_OBJECTS[de.wnObjIndex % CG_DATA.WRONG_NAME_OBJECTS.length];
-    body.innerHTML = tabs + [
-      '<div class="card">',
-        '<div class="row-between mb-2">',
-          '<span class="chip mono">20s warmup</span>',
-          '<span class="chip mono">Called: ' + de.wnCount + '</span>',
-        '</div>',
-        '<p class="text-sm text-sec mb-3">Say the wrong name out loud immediately to break perfectionism before speaking.</p>',
-        '<div class="wrong-name-stage mb-3">',
-          '<div id="de-wn-emoji" class="wrong-name-emoji">' + obj.emoji + '</div>',
-          '<div id="de-wn-label" class="wrong-name-hint">Do not say “' + escapeHtml(obj.label) + '”</div>',
-          renderChronoSvg('de-wn-chrono', 20, de.wnRemaining, formatClock(de.wnRemaining), de.wnRemaining === 0 ? 'DONE' : (de.wnRunning ? 'LIVE' : 'READY'), de.wnRemaining === 0 ? 'done' : ''),
-        '</div>',
-        '<div class="grid-2">',
-          '<button id="btn-de-wn-start" type="button" class="btn ' + (de.wnRunning ? 'btn-danger' : 'btn-primary') + '">' + (de.wnRunning ? Icons.stop(14) + '<span>Stop</span>' : Icons.play(14) + '<span>Start 20s</span>') + '</button>',
-          '<button id="btn-de-wn-next" type="button" class="btn btn-secondary"><span>Next object</span>' + Icons.arrowRight(14) + '</button>',
-        '</div>',
+    body.innerHTML = '<div class="card">' + header + tabs + [
+      '<div class="row-between mb-2">',
+        '<span class="chip mono">20s warmup</span>',
+        '<span class="chip mono">Called: ' + de.wnCount + '</span>',
+      '</div>',
+      '<p class="text-sm text-sec mb-3">Say the wrong name out loud immediately to break perfectionism before speaking.</p>',
+      '<div class="wrong-name-stage mb-3">',
+        '<div id="de-wn-emoji" class="wrong-name-emoji">' + obj.emoji + '</div>',
+        '<div id="de-wn-label" class="wrong-name-hint">Do not say “' + escapeHtml(obj.label) + '”</div>',
+        renderChronoSvg('de-wn-chrono', 20, de.wnRemaining, formatClock(de.wnRemaining), de.wnRemaining === 0 ? 'DONE' : (de.wnRunning ? 'LIVE' : 'READY'), de.wnRemaining === 0 ? 'done' : ''),
+      '</div>',
+      '<div class="grid-2">',
+        '<button id="btn-de-wn-start" type="button" class="btn ' + (de.wnRunning ? 'btn-danger' : 'btn-primary') + '">' + (de.wnRunning ? Icons.stop(14) + '<span>Stop</span>' : Icons.play(14) + '<span>Start 20s</span>') + '</button>',
+        '<button id="btn-de-wn-next" type="button" class="btn btn-secondary"><span>Next object</span>' + Icons.arrowRight(14) + '</button>',
       '</div>'
-    ].join('');
+    ].join('') + '</div>';
 
     document.getElementById('btn-de-wn-start').addEventListener('click', function () {
       SoundEngine.unlock();
@@ -4730,22 +5492,20 @@ function renderDrillE(body) {
     de.ncIndex = de.ncIndex % pool.length;
     const item = pool[de.ncIndex];
 
-    body.innerHTML = tabs + [
-      '<div class="card">',
-        '<div class="row-between mb-2">',
-          '<span class="chip mono">45s pivot · ' + escapeHtml(item.category) + '</span>',
-          '<button id="btn-de-nc-swap" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Prompt</span></button>',
-        '</div>',
-        '<div style="font-size:16px;font-weight:600;line-height:1.4;margin-bottom:6px;color:var(--ink);">' + escapeHtml(item.prompt) + '</div>',
-        '<p class="text-xs text-muted mb-3">Every 8–12s a chime flashes <strong>NEW CHOICE</strong> — pivot your sentence immediately.</p>',
-        '<div id="de-nc-banner" class="new-choice-banner' + (de.ncFlashing ? ' visible' : '') + ' mb-3">NEW CHOICE</div>',
-        '<div class="subcard mb-3" style="text-align:center;">',
-          renderChronoSvg('de-nc-chrono', 45, de.ncRemaining, formatClock(de.ncRemaining), de.ncRemaining === 0 ? 'DONE' : (de.ncRunning ? 'LIVE' : 'READY'), de.ncRemaining === 0 ? 'done' : (de.ncRemaining <= 10 && de.ncRunning ? 'warning' : '')),
-          '<div id="de-nc-pivots" class="text-xs mono text-muted">Pivots hit: ' + de.ncPivots + '</div>',
-        '</div>',
-        '<button id="btn-de-nc-start" type="button" class="btn ' + (de.ncRunning ? 'btn-danger' : 'btn-primary') + ' btn-block">' + (de.ncRunning ? Icons.stop(14) + '<span>Stop 45s drill</span>' : Icons.play(14) + '<span>Start 45s drill</span>') + '</button>',
-      '</div>'
-    ].join('');
+    body.innerHTML = '<div class="card">' + header + tabs + [
+      '<div class="row-between mb-2">',
+        '<span class="chip mono">45s pivot · ' + escapeHtml(item.category) + '</span>',
+        '<button id="btn-de-nc-swap" type="button" class="btn btn-ghost" style="padding:0 10px;font-size:12px;">' + Icons.refresh(13) + '<span>Prompt</span></button>',
+      '</div>',
+      '<div style="font-size:16px;font-weight:600;line-height:1.4;margin-bottom:6px;color:var(--ink);">' + escapeHtml(item.prompt) + '</div>',
+      '<p class="text-xs text-muted mb-3">Every 8–12s a chime flashes <strong>NEW CHOICE</strong> — change your angle immediately.</p>',
+      '<div id="de-nc-banner" class="new-choice-banner' + (de.ncFlashing ? ' visible' : '') + ' mb-3">NEW CHOICE</div>',
+      '<div class="subcard mb-3" style="text-align:center;">',
+        renderChronoSvg('de-nc-chrono', 45, de.ncRemaining, formatClock(de.ncRemaining), de.ncRemaining === 0 ? 'DONE' : (de.ncRunning ? 'LIVE' : 'READY'), de.ncRemaining === 0 ? 'done' : (de.ncRemaining <= 10 && de.ncRunning ? 'warning' : '')),
+        '<div id="de-nc-pivots" class="text-xs mono text-muted">Pivots hit: ' + de.ncPivots + '</div>',
+      '</div>',
+      '<button id="btn-de-nc-start" type="button" class="btn ' + (de.ncRunning ? 'btn-danger' : 'btn-primary') + ' btn-block">' + (de.ncRunning ? Icons.stop(14) + '<span>Stop 45s drill</span>' : Icons.play(14) + '<span>Start 45s drill</span>') + '</button>'
+    ].join('') + '</div>';
 
     function scheduleNextChoice() {
       clearTimer('drillENewChoiceCue');
@@ -4821,7 +5581,6 @@ function renderDrillE(body) {
     });
 
   } else {
-    /* Week 12 Full-Stack Gauntlet */
     const pool = getFilteredList(CG_DATA.GAUNTLET_SCENARIOS, UIState.gym.category);
     de.gIndex = de.gIndex % pool.length;
     const g = pool[de.gIndex];
@@ -4831,7 +5590,7 @@ function renderDrillE(body) {
     if (de.gStage === 1) {
       const spotOk = de.gMode === g.mode && de.gMood === g.mood && de.gEnergy === g.energy;
       stageHtml = [
-        '<div class="micro-label text-accent mb-2">Stage 1 of 3 · Spot mode and Mood × Energy</div>',
+        '<div class="micro-label text-accent mb-2">Stage 1 of 3 · Read their need &amp; vibe</div>',
         '<div class="callout callout-accent mb-3">',
           '<div class="micro-label mb-1">' + escapeHtml(g.speaker) + '</div>',
           '<div style="font-size:15px;font-weight:500;color:var(--ink);">“' + escapeHtml(g.remark) + '”</div>',
@@ -4861,7 +5620,7 @@ function renderDrillE(body) {
       ].join('');
     } else if (de.gStage === 2) {
       stageHtml = [
-        '<div class="micro-label text-accent mb-2">Stage 2 of 3 · Open follow-up</div>',
+        '<div class="micro-label text-accent mb-2">Stage 2 of 3 · Ask 1 open follow-up</div>',
         '<div class="subcard mb-3 text-sm text-sec">' + escapeHtml(g.followUpCue) + '</div>',
         '<textarea id="g-follow-input" aria-label="Open follow-up draft" placeholder="Write or dictate 1 open follow-up">' + escapeHtml(de.gFollowDraft) + '</textarea>',
         '<div class="grid-2 mt-3">',
@@ -4874,7 +5633,7 @@ function renderDrillE(body) {
       ].join('');
     } else if (de.gStage === 3) {
       stageHtml = [
-        '<div class="micro-label text-accent mb-2">Stage 3 of 3 · 30s reply (' + escapeHtml(gStruct.code) + ')</div>',
+        '<div class="micro-label text-accent mb-2">Stage 3 of 3 · Clear 30s reply (' + escapeHtml(gStruct.code) + ')</div>',
         '<div class="subcard mb-3">',
           '<div class="text-sm fw-600 mb-2" style="color:var(--ink);">' + escapeHtml(g.replyPrompt) + '</div>',
           gStruct.steps.map(function (st, idx) {
@@ -4900,24 +5659,22 @@ function renderDrillE(body) {
       stageHtml = [
         '<div class="callout callout-ok mb-3" style="text-align:center;padding:24px 14px;">',
           '<div class="text-ok mb-2" style="display:flex;justify-content:center;">' + Icons.trophy(30) + '</div>',
-          '<div style="font-size:17px;font-weight:600;color:var(--ink);">Gauntlet complete</div>',
-          '<div class="text-xs mono text-sec mt-1">All 3 books chained · Fillers: ' + de.gFillers + '</div>',
+          '<div style="font-size:17px;font-weight:600;color:var(--ink);">Full combo complete</div>',
+          '<div class="text-xs mono text-sec mt-1">All 3 skills chained · Fillers: ' + de.gFillers + '</div>',
         '</div>',
         '<button id="btn-g-next-case" type="button" class="btn btn-primary btn-block"><span>Next case</span>' + Icons.arrowRight(15) + '</button>'
       ].join('');
     }
 
-    body.innerHTML = tabs + [
-      '<div class="card">',
-        '<div class="row-between mb-3">',
-          '<span class="chip mono">' + String(de.gIndex + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(g.category) + '</span>',
-          '<div class="row" style="gap:4px;">' + [1, 2, 3].map(function (n) {
-            return '<span style="width:20px;height:3px;border-radius:999px;background:' + (de.gStage >= n ? 'var(--accent)' : 'var(--surface-3)') + ';"></span>';
-          }).join('') + '</div>',
-        '</div>',
-        stageHtml,
-      '</div>'
-    ].join('');
+    body.innerHTML = '<div class="card">' + header + tabs + [
+      '<div class="row-between mb-3">',
+        '<span class="chip mono">' + String(de.gIndex + 1).padStart(2, '0') + '/' + String(pool.length).padStart(2, '0') + ' · ' + escapeHtml(g.category) + '</span>',
+        '<div class="row" style="gap:4px;">' + [1, 2, 3].map(function (n) {
+          return '<span style="width:20px;height:3px;border-radius:999px;background:' + (de.gStage >= n ? 'var(--accent)' : 'var(--surface-3)') + ';"></span>';
+        }).join('') + '</div>',
+      '</div>',
+      stageHtml
+    ].join('') + '</div>';
 
     body.querySelectorAll('[data-g-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -4988,6 +5745,7 @@ function renderDrillE(body) {
     }
   }
 
+  bindHowToDrawer(body);
   body.querySelectorAll('[data-de-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       cleanupActiveRunners();
@@ -4998,7 +5756,7 @@ function renderDrillE(body) {
 }
 
 /* =====================================================================
-   TAB 3: FIELD LOG + NOTEBOOKLM EXPORT
+   TAB 3: FIELD LOG + AI COACH EXPORT
    ===================================================================== */
 function buildNotebookLmMarkdown() {
   const st = Store.getState();
@@ -5048,15 +5806,15 @@ function renderFieldLog() {
   container.innerHTML = [
     '<div class="mb-3">',
       '<h1 class="page-title">Field Log</h1>',
-      '<p class="page-subtitle">Log within 5 min · export to NotebookLM</p>',
+      '<p class="page-subtitle">Save 1 real-life chat within 5 minutes</p>',
     '</div>',
 
-    '<button id="btn-copy-notebooklm" type="button" class="btn btn-secondary btn-block mb-3">' + Icons.clipboard(15) + '<span>Copy week for NotebookLM</span></button>',
+    '<button id="btn-copy-notebooklm" type="button" class="btn btn-secondary btn-block mb-3">' + Icons.clipboard(15) + '<span>Copy week for AI Coach (NotebookLM)</span></button>',
 
     '<div class="card">',
       '<div class="section-label">Quick log</div>',
 
-      '<div class="micro-label mb-1">Arena</div>',
+      '<div class="micro-label mb-1">Who was this with?</div>',
       '<div class="pill-scroll mb-3">',
         ARENAS.map(function (a) {
           return '<button type="button" class="seg-pill' + (lf.arena === a ? ' active' : '') + '" data-log-arena="' + a + '">' + a + '</button>';
@@ -5064,15 +5822,15 @@ function renderFieldLog() {
       '</div>',
 
       '<div class="mb-3">',
-        '<label class="micro-label" for="log-week-select" style="display:block;margin-bottom:5px;">Skill used</label>',
+        '<label class="micro-label" for="log-week-select" style="display:block;margin-bottom:5px;">Skill practiced</label>',
         '<select id="log-week-select">',
           CG_DATA.CURRICULUM.map(function (w) {
-            return '<option value="' + w.week + '"' + (Number(lf.week) === w.week ? ' selected' : '') + '>W' + w.week + ': ' + escapeHtml(w.title) + '</option>';
+            return '<option value="' + w.week + '"' + (Number(lf.week) === w.week ? ' selected' : '') + '>W' + w.week + ': ' + escapeHtml(getPlainWeek(w.week).plainTitle) + '</option>';
           }).join(''),
         '</select>',
       '</div>',
 
-      '<div class="micro-label mb-1">Trigger fired?</div>',
+      '<div class="micro-label mb-1">Did you catch the cue in real life?</div>',
       '<div class="grid-3 mb-3">',
         [
           { val: 'Yes', label: 'Yes', icon: Icons.target(14), activeCls: ' ok-fill active' },
@@ -5083,7 +5841,7 @@ function renderFieldLog() {
         }).join(''),
       '</div>',
 
-      '<div class="micro-label mb-1">Rating</div>',
+      '<div class="micro-label mb-1">How did it feel? (1–5)</div>',
       '<div class="grid-5 mb-3">',
         [1, 2, 3, 4, 5].map(function (n) {
           return '<button type="button" class="seg-pill mono' + (lf.rating === n ? ' accent-fill active' : '') + '" data-log-rating="' + n + '" style="padding:0;">' + n + '</button>';
@@ -5091,7 +5849,7 @@ function renderFieldLog() {
       '</div>',
 
       '<label class="micro-label" for="log-note-input" style="display:block;margin-bottom:5px;">One-line takeaway</label>',
-      '<textarea id="log-note-input" placeholder="e.g., Caught a boomerask impulse and asked an open follow-up">' + escapeHtml(lf.note) + '</textarea>',
+      '<textarea id="log-note-input" placeholder="e.g., Caught myself almost talking about me and asked a follow-up instead">' + escapeHtml(lf.note) + '</textarea>',
 
       '<button id="btn-log-save" type="button" class="btn btn-primary btn-block mt-3">Save field rep</button>',
     '</div>',
@@ -5194,13 +5952,13 @@ function renderFieldLog() {
 }
 
 /* =====================================================================
-   TAB 4: ROADMAP, AMP BUILDER & ANALYTICS
+   TAB 4: ROADMAP, PRE-CHAT CALM PLAN (AMP) & ANALYTICS
    ===================================================================== */
 function buildSparklineSvg(entries) {
   const w = 320;
   const h = 84;
   if (!entries || entries.length === 0) {
-    return '<div class="subcard text-xs text-muted" style="text-align:center;padding:18px;">Save a timed Drill A rep to plot filler counts.</div>';
+    return '<div class="subcard text-xs text-muted" style="text-align:center;padding:18px;">Save a timed “Speak Clearly” rep to chart your filler count.</div>';
   }
   const recent = entries.slice(-14);
   const maxVal = Math.max(4, Math.max.apply(null, recent.map(function (e) { return e.count; })));
@@ -5255,15 +6013,15 @@ function renderRoadmap() {
   const pThink = pillarPct([9, 10, 11, 12]);
 
   const months = [
-    { num: 1, title: 'Month 1: Mechanics, Asking & Levity', book: 'Talk — Alison Wood Brooks', weeks: [1, 2, 3, 4] },
-    { num: 2, title: 'Month 2: Depth, Matching & Conflict', book: 'Supercommunicators — Charles Duhigg', weeks: [5, 6, 7, 8] },
-    { num: 3, title: 'Month 3: Clarity & Live Stacking', book: 'Think Faster, Talk Smarter — Matt Abrahams', weeks: [9, 10, 11, 12] }
+    { num: 1, title: 'Month 1: Better questions & warmth', book: 'Based on Talk — Alison Wood Brooks', weeks: [1, 2, 3, 4] },
+    { num: 2, title: 'Month 2: Reading the room & calm conflict', book: 'Based on Supercommunicators — Charles Duhigg', weeks: [5, 6, 7, 8] },
+    { num: 3, title: 'Month 3: Speaking clearly on the spot', book: 'Based on Think Faster, Talk Smarter — Matt Abrahams', weeks: [9, 10, 11, 12] }
   ];
 
   container.innerHTML = [
     '<div class="mb-3">',
       '<h1 class="page-title">Roadmap</h1>',
-      '<p class="page-subtitle">Telemetry, 12-week plan, AMP & backups</p>',
+      '<p class="page-subtitle">Your progress, 12-week plan &amp; calm plan</p>',
     '</div>',
 
     '<div class="card">',
@@ -5275,12 +6033,12 @@ function renderRoadmap() {
       '</div>',
 
       '<div class="stack mb-3" style="gap:9px;">',
-        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Talk (W1–W4)</span><span class="mono text-ink">' + pTalk + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pTalk + '%;"></div></div></div>',
-        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Supercommunicators (W5–W8)</span><span class="mono text-ink">' + pSuper + '%</span></div><div class="progress-track"><div class="progress-fill ok" style="width:' + pSuper + '%;"></div></div></div>',
-        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Think Faster (W9–W12)</span><span class="mono text-ink">' + pThink + '%</span></div><div class="progress-track"><div class="progress-fill neutral" style="width:' + pThink + '%;"></div></div></div>',
+        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Questions &amp; warmth (W1–W4)</span><span class="mono">' + pTalk + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pTalk + '%;"></div></div></div>',
+        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Reading the room &amp; conflict (W5–W8)</span><span class="mono">' + pSuper + '%</span></div><div class="progress-track"><div class="progress-fill ok" style="width:' + pSuper + '%;"></div></div></div>',
+        '<div><div class="row-between text-xs mb-1"><span class="text-sec">Clarity under pressure (W9–W12)</span><span class="mono">' + pThink + '%</span></div><div class="progress-track"><div class="progress-fill neutral" style="width:' + pThink + '%;"></div></div></div>',
       '</div>',
 
-      '<div class="micro-label mb-1">Filler-word trend</div>',
+      '<div class="micro-label mb-1">Filler-word trend (“um/like” per timed rep)</div>',
       buildSparklineSvg(st.fillerHistory),
     '</div>',
 
@@ -5296,6 +6054,7 @@ function renderRoadmap() {
           '<div class="stack" style="gap:8px;">' +
             m.weeks.map(function (wkNum) {
               const wk = getWeekInfo(wkNum);
+              const plain = getPlainWeek(wkNum);
               const act = st.currentWeek === wkNum;
               const mastery = st.skillMastery[String(wkNum)] || 1;
               const reps = countRepsForWeek(wkNum);
@@ -5304,7 +6063,8 @@ function renderRoadmap() {
                   '<span class="chip mono' + (act ? ' chip-accent' : '') + '">W' + String(wkNum).padStart(2, '0') + '</span>' +
                   '<div class="row" style="gap:6px;">' + renderMasteryDots(mastery) + '<span class="text-xs mono text-muted">' + reps + '</span></div>' +
                 '</div>' +
-                '<div style="font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:8px;">' + escapeHtml(wk.title) + '</div>' +
+                '<div style="font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px;">' + escapeHtml(plain.plainTitle) + '</div>' +
+                '<div class="text-xs text-muted mb-2">' + escapeHtml(wk.title) + '</div>' +
                 '<button type="button" class="btn ' + (act ? 'btn-secondary' : 'btn-primary') + ' btn-block" data-rm-setweek="' + wkNum + '" style="font-size:13px;">' + (act ? 'Active week' : 'Set active') + '</button>' +
               '</div>';
             }).join('') +
@@ -5313,14 +6073,14 @@ function renderRoadmap() {
       '</div>';
     }).join(''),
 
-    /* Custom AMP Builder */
+    /* Pre-Chat Calm Plan (AMP Builder) */
     '<div id="amp-builder-card" class="card mt-3">',
-      '<div class="row-between mb-2">',
-        '<div class="section-label" style="margin:0;">Custom AMP builder</div>',
+      '<div class="row-between mb-1">',
+        '<div class="section-label" style="margin:0;">Pre-Chat Calm Plan (AMP)</div>',
         '<span class="chip mono ' + (st.ampPlan.tactics.length >= 3 && st.ampPlan.tactics.length <= 5 ? 'chip-ok' : 'chip-warn') + '">' + st.ampPlan.tactics.length + ' / 3–5</span>',
       '</div>',
-      '<p class="text-xs text-muted mb-2">Pick 3–5 tactics from Abrahams’s 9 ABCs. Syncs to Pocket Prep.</p>',
-      '<label class="micro-label" for="amp-acronym-input" style="display:block;margin-bottom:5px;">Acronym</label>',
+      '<p class="text-xs text-muted mb-2">Your 3-step anti-nerves routine when put on the spot. Pick 3–5 favorites — syncs straight to Pocket Prep.</p>',
+      '<label class="micro-label" for="amp-acronym-input" style="display:block;margin-bottom:5px;">Short memory word</label>',
       '<input id="amp-acronym-input" type="text" maxlength="8" value="' + escapeHtml(st.ampPlan.acronym) + '" placeholder="BOOM" class="mono mb-3" style="font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">',
       '<div class="stack" style="gap:6px;">',
         CG_DATA.ABRAHAMS_AMP_TACTICS.map(function (t, i) {
@@ -5339,7 +6099,7 @@ function renderRoadmap() {
     /* Data Safety */
     '<div class="card">',
       '<div class="section-label">Data safety</div>',
-      '<p class="text-xs text-muted mb-3">Stored locally under <code>conversation_gym_v2</code>. Export backups to guard against iOS Safari eviction.</p>',
+      '<p class="text-xs text-muted mb-3">Saved privately on your device (<code>conversation_gym_v2</code>). Export a backup occasionally so Safari never clears your streak.</p>',
       '<div class="grid-2 mb-2">',
         '<button id="btn-export-json" type="button" class="btn btn-secondary">Export .json</button>',
         '<button id="btn-copy-json" type="button" class="btn btn-secondary">Copy JSON</button>',
@@ -5366,17 +6126,17 @@ function renderRoadmap() {
             '</div>'),
     '</div>',
 
-    /* NotebookLM Quick-Start */
+    /* Optional AI Coach Guide */
     '<div class="accordion-item' + (rm.notebookOpen ? ' open' : '') + '">',
       '<button id="btn-rm-notebook" type="button" class="accordion-trigger">',
-        '<div><div>NotebookLM quick-start</div><div class="text-xs text-muted fw-500">Audio Overviews and Sunday review</div></div>' +
+        '<div><div>Optional: Weekly AI Coach (NotebookLM)</div><div class="text-xs text-muted fw-500">10-minute Sunday review with your logs</div></div>' +
         '<span class="accordion-chevron">' + Icons.chevronDown(15) + '</span>' +
       '</button>',
       '<div class="accordion-content">',
         '<ol class="clean-ol mb-3">',
-          '<li>Create a notebook titled <strong>The Conversation Gym (12-Week Mastery)</strong> and upload your spec plus 3 book PDFs.</li>',
-          '<li>Before each month, generate an Audio Overview focused on that month’s book.</li>',
-          '<li>On Sunday, tap <strong>Copy week for NotebookLM</strong> in Field Log and run the prompt below.</li>',
+          '<li>Create a free NotebookLM notebook and upload your spec plus the 3 book PDFs (optional).</li>',
+          '<li>On Sunday, tap <strong>Copy week for AI Coach</strong> in Field Log.</li>',
+          '<li>Paste it in to get personalized feedback and a 3-turn practice chat.</li>',
         '</ol>',
         '<button id="btn-rm-copy-prompt" type="button" class="btn btn-secondary btn-block">Copy Sunday review prompt</button>',
       '</div>',
@@ -5395,6 +6155,7 @@ function renderRoadmap() {
     btn.addEventListener('click', function () {
       const wk = Number(btn.getAttribute('data-rm-setweek'));
       Store.setWeek(wk);
+      UIState.workout.step = 1;
       UIState.warmup.current = LeitnerEngine.pickCard(wk);
       UIState.warmup.revealed = false;
       showToast('Active week: Week ' + wk);
@@ -5415,7 +6176,7 @@ function renderRoadmap() {
       const idx = st.ampPlan.tactics.indexOf(tactic.name);
       if (idx !== -1) {
         if (st.ampPlan.tactics.length <= 3) {
-          showToast('Keep at least 3 AMP tactics selected', 'warn');
+          showToast('Keep at least 3 tactics selected', 'warn');
           return;
         }
         st.ampPlan.tactics.splice(idx, 1);
@@ -5481,6 +6242,9 @@ function renderRoadmap() {
     rConf.addEventListener('click', function () {
       Store.resetAll();
       rm.resetStep = 0;
+      UIState.workout.active = false;
+      UIState.workout.step = 1;
+      UIState.workout.fromGuidedGym = false;
       UIState.warmup.current = LeitnerEngine.pickCard(1);
       UIState.warmup.revealed = false;
       showToast('Progress reset', 'warn');
@@ -5509,6 +6273,14 @@ function initApp() {
   });
   document.getElementById('week-switcher-modal').addEventListener('click', function (e) {
     if (e.target === this) this.classList.remove('open');
+  });
+
+  document.getElementById('btn-help-open').addEventListener('click', function () {
+    openHelpModal('welcome', 1);
+  });
+  document.getElementById('btn-close-help').addEventListener('click', closeHelpModal);
+  document.getElementById('help-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeHelpModal();
   });
 
   document.getElementById('btn-sound-toggle').addEventListener('click', function () {
@@ -5540,6 +6312,11 @@ function initApp() {
   });
 
   renderToday();
+
+  // Auto-open 3-screen welcome walkthrough on first visit only
+  if (!Store.getState().onboardingSeen) {
+    openHelpModal('welcome', 1);
+  }
 }
 
 if (document.readyState === 'loading') {
