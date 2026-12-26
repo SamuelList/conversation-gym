@@ -1442,6 +1442,237 @@
     }
     .glossary-item.open .accordion-chevron { transform: rotate(180deg); }
 
+
+    /* 4-Step Learn -> Recall -> Practice -> Real Life Path */
+    .path-card {
+      background: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--inset-top);
+    }
+    .path-card.path-focus {
+      border-color: var(--accent-hairline);
+    }
+    .path-card.path-done {
+      border-color: var(--ok-hairline);
+      background: rgba(56, 184, 129, 0.03);
+    }
+    .path-card.path-locked {
+      border-style: dashed;
+      border-color: var(--hairline-strong);
+      background: rgba(20, 22, 27, 0.65);
+    }
+    .path-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .path-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .path-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .path-num.focus {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .path-num.done {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: var(--ok-ink);
+    }
+    .path-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .path-card.path-focus .path-kicker { color: var(--accent-text); }
+    .path-card.path-done .path-kicker { color: var(--ok-text); }
+    .path-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    /* Compact 30-second Daily Cheat Sheet */
+    .cheat-list {
+      list-style: none;
+      margin: 8px 0 12px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .cheat-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .cheat-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 1.5px;
+      background: var(--ok);
+      border-radius: 1px;
+    }
+
+    /* Locked Warmup Box */
+    .locked-box {
+      border: 1px dashed var(--hairline-strong);
+      border-radius: var(--r-inner);
+      background: var(--bg);
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .forgot-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-text);
+      margin-top: 6px;
+    }
+    .forgot-link:hover { color: var(--ink); }
+
+    /* 5-Card Lesson Reader Sheet */
+    .ios-sheet.tall {
+      height: 93dvh;
+      max-height: 93dvh;
+    }
+    .lesson-progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .lesson-prog-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      transition: background-color 180ms var(--ease);
+    }
+    .lesson-prog-seg.done { background: var(--ok); }
+    .lesson-prog-seg.active { background: var(--accent); }
+    .lesson-card-surface {
+      background: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 18px 16px;
+      box-shadow: var(--inset-top);
+    }
+    .lesson-term-row {
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-inner);
+      padding: 11px 12px;
+    }
+    .lesson-term-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+    .lesson-story-box {
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-strong);
+      border-left: 2px solid var(--accent);
+      border-radius: var(--r-inner);
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .sheet-footer {
+      padding: 12px 16px calc(14px + var(--safe-bottom)) 16px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-1);
+      flex-shrink: 0;
+    }
+
+    /* Browse My Deck Modal */
+    .deck-bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 8px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .deck-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-inner);
+      background: var(--surface-1);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .deck-card.locked-preview {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .deck-card-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      min-height: 50px;
+      text-align: left;
+      color: var(--ink);
+    }
+    .deck-card-btn:hover { background: var(--surface-2); }
+    .deck-card-body {
+      display: none;
+      padding: 12px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-2);
+    }
+    .deck-card.open .deck-card-body { display: block; }
+    .deck-card.open .accordion-chevron { transform: rotate(180deg); }
+    .week-read-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--ok);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
     /* Respect reduced motion preferences strictly */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1618,6 +1849,47 @@
     </div>
   </div>
 
+  <!-- iOS Slide-Up Bottom Sheet: Weekly 5-Card Lesson Reader -->
+  <div id="lesson-modal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Weekly Lesson Reader">
+    <div class="ios-sheet tall">
+      <div class="sheet-grabber-wrap" aria-hidden="true"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <div style="min-width:0;">
+          <div id="lesson-modal-title" style="font-size:15.5px;font-weight:600;letter-spacing:-0.01em;">Week 1 Lesson</div>
+          <div id="lesson-modal-meta" class="text-xs text-muted">~4 min read · 5 short cards</div>
+        </div>
+        <button id="btn-close-lesson" type="button" class="icon-btn" aria-label="Close lesson reader">
+          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="lesson-modal-body" class="sheet-body"></div>
+      <div id="lesson-modal-footer" class="sheet-footer"></div>
+    </div>
+  </div>
+
+  <!-- iOS Slide-Up Bottom Sheet: Browse My Flashcard Deck -->
+  <div id="deck-modal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Browse My Flashcard Deck">
+    <div class="ios-sheet tall">
+      <div class="sheet-grabber-wrap" aria-hidden="true"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <div style="min-width:0;">
+          <div style="font-size:15.5px;font-weight:600;letter-spacing:-0.01em;">My Flashcard Deck</div>
+          <div id="deck-modal-meta" class="text-xs text-muted">0 / 24 cards unlocked</div>
+        </div>
+        <button id="btn-close-deck" type="button" class="icon-btn" aria-label="Close deck browser">
+          <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="deck-modal-body" class="sheet-body"></div>
+    </div>
+  </div>
+
   <!-- Toast Notifications -->
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -1634,7 +1906,7 @@ window.CG_DATA = (function () {
       name: 'What / So What / Now What',
       tagline: 'The Swiss Army Knife for updates, opinions & small talk',
       steps: [
-        { label: 'WHAT', cue: 'Lead with your clear point or observation (BLUF).' },
+        { label: 'WHAT', cue: 'Lead with your clear point or observation (Bottom Line Up Front).' },
         { label: 'SO WHAT', cue: 'Explain why it matters to the listener right now.' },
         { label: 'NOW WHAT', cue: 'End with a concrete next step or open question.' }
       ]
@@ -1716,7 +1988,7 @@ window.CG_DATA = (function () {
       id: 'Advance',
       label: 'Advance',
       emoji: '🎯',
-      cue: 'Move things forward cleanly. Lead with BLUF, map What → So What → Now What.'
+      cue: 'Move things forward cleanly. Get to your main point quickly, explain why it matters, and suggest a clear next step.'
     }
   ];
 
@@ -2021,35 +2293,35 @@ window.CG_DATA = (function () {
 
   // 24 Leitner Spaced Repetition Flashcards (2 per week)
   const WARMUP_CARDS = [
-    { week: 1, mechanic: 'Switch-Topic Radar', scenario: 'A dinner chat stalls into two-word replies, chuckles after flat jokes, and repeating the same point.', question: 'Name the 3 stagnation signals telling you to switch topics right now.', answer: '(1) Longer mutual silences, (2) Frequent polite laughter, and (3) Redundancies. Pivot smoothly with a pre-loaded Pocket topic or Brooks opener.' },
-    { week: 1, mechanic: 'Conversational Compass', scenario: 'You are walking into a 1:1 with a manager who is stressed about a slipping launch.', question: 'What are the 4 Compass quadrants, and which one keeps this chat sharp?', answer: 'Connect, Savor, Protect, Advance. Here pick Advance (solve cleanly with BLUF) — or Protect if boundaries/blame arise.' },
+    { week: 1, mechanic: 'Switch-Topic Radar', scenario: 'A dinner chat stalls into two-word replies, chuckles after flat jokes, and repeating the same point.', question: 'Name the 3 stagnation signals telling you to switch topics right now.', answer: '(1) Longer mutual silences, (2) Frequent polite laughter, and (3) Redundancies. Pivot smoothly with a pre-loaded Pocket topic or a curious open starter (like “What are you excited about lately?”).' },
+    { week: 1, mechanic: 'Conversational Compass', scenario: 'You are walking into a 1:1 with a manager who is stressed about a slipping launch.', question: 'What are the 4 Compass quadrants, and which one keeps this chat sharp?', answer: 'Connect, Savor, Protect, Advance. Here pick Advance (get to the point quickly and move the problem forward) — or Protect if boundaries or blame arise.' },
     { week: 2, mechanic: 'Bad Question Traps', scenario: 'Your friend mentions a trip to Lisbon. You almost say: "Oh nice! Did you love the food or the architecture? I went last year and…"', question: 'Which TWO Bad Question Traps did you just commit?', answer: 'Candidate Answer (tacking on "or…" choices) AND Boomerasking (asking just to talk about your own trip). Fix: "What surprised you most about Lisbon?"' },
     { week: 2, mechanic: 'Open Follow-Up', scenario: 'A coworker says: "Honestly, this week has been a blur."', question: 'Give 1 open follow-up that earns rapport without pivoting to yourself.', answer: '"What ended up eating most of your week?" or "Which part of it threw you off the most?"' },
-    { week: 3, mechanic: 'Finding the Fun', scenario: 'A group hangout feels flat and sleepy around 9:30 PM.', question: 'Name 2 "Talk" tools that lift energy without telling a canned joke.', answer: 'A Call-Back (referencing an earlier funny detail), the Seinfeld Strategy (playfully zooming into a tiny mundane quirk), or an effusive, specific compliment.' },
+    { week: 3, mechanic: 'Finding the Fun', scenario: 'A group hangout feels flat and sleepy around 9:30 PM.', question: 'Name 2 playful tools that lift energy without telling a canned joke.', answer: 'A Call-Back (referencing an earlier funny detail), the Seinfeld Strategy (playfully zooming into a tiny mundane quirk), or an effusive, specific compliment.' },
     { week: 3, mechanic: 'Voiced Laughter', scenario: 'Someone cracks a clever, understated observation.', question: 'How should your laugh sound to maximize warmth and connection?', answer: 'Voiced and songlike — open pitch rather than a flat nasal grunt or polite exhale.' },
-    { week: 4, mechanic: 'White Flag Exit', scenario: 'You have had a great 10-minute chat at a party and need to leave warmly.', question: 'Deliver Rachel Greenwald’s White Flag Exit verbatim style.', answer: '"I’m heading over to grab food in a minute, but one last question about that woodworking class — what are you building next?"' },
+    { week: 4, mechanic: 'White Flag Exit', scenario: 'You have had a great 10-minute chat at a party and need to leave warmly.', question: 'Deliver a warm White Flag Exit.', answer: '"I’m heading over to grab food in a minute, but one last question about that woodworking class — what are you building next?"' },
     { week: 4, mechanic: 'Responsive Listening', scenario: 'A friend is telling a detailed story about a rough move.', question: 'What 3 feelings does respectful, responsive language create?', answer: 'Makes them feel (1) Seen & Known, (2) Good to be With, and (3) Worthy of Care. Use verbal back-channeling ("No way!", "Oh really?") instead of silent nodding.' },
     { week: 5, mechanic: '3 Modes (Helped / Hugged / Heard)', scenario: 'Your partner sighs: "Everyone at work dumps extra projects on me and ignores my capacity."', question: 'What mistake loses the room, and what should you check first?', answer: 'Mistake: jumping straight into Practical advice ("Just say no!"). Check first: Emotional (Hugged) or Social (Heard) — validate how exhausting it feels before fixing.' },
     { week: 5, mechanic: '2 Logics of Persuasion', scenario: 'A teammate ignores your spreadsheet numbers and keeps talking about how stressed customers felt last quarter.', question: 'Which persuasion logic are they speaking?', answer: 'Logic of Similarities (stories & compassion), not Costs & Benefits (data/reasoning). Match with a concrete human story first.' },
     { week: 6, mechanic: '3-Step Loop for Understanding', scenario: 'Your sibling just laid out a tangled family complaint.', question: 'Recite the exact 3 steps of Looping for Understanding.', answer: '(1) Ask clarifying questions → (2) Summarize their point in your own words → (3) Ask "Did I get that right?"' },
     { week: 6, mechanic: 'Mood × Energy Matching', scenario: 'A friend walks in grinning, talking fast about landing an apartment.', question: 'How do you match Mood × Energy?', answer: 'Positive + High Energy! Lean in, brighten your voice, celebrate enthusiastically ("NO WAY — tell me the exact second they called you!").' },
-    { week: 7, mechanic: 'Shallow → Deep', scenario: 'You just met someone at a neighborhood mixer and almost asked "Do you have any hobbies?"', question: 'Upgrade it using Duhigg’s verbatim deck.', answer: '"If you could learn anything, what would it be?"' },
+    { week: 7, mechanic: 'Shallow → Deep', scenario: 'You just met someone at a neighborhood mixer and almost asked "Do you have any hobbies?"', question: 'Upgrade it into a Deep Question about learning or values.', answer: '"If you could learn anything, what would it be?"' },
     { week: 7, mechanic: 'Reciprocal Vulnerability', scenario: 'A colleague admits they secretly feel imposter syndrome leading a new team.', question: 'How do you respond without stealing the spotlight?', answer: 'Share a matching 1-sentence truth of your own ("I felt the exact same way my first month running reviews") then hand the mic back with an open question.' },
     { week: 8, mechanic: 'Receptiveness Recipe', scenario: 'You are about to text: "You ALWAYS miss the Friday cutoff because you never check Slack."', question: 'Which words poison the message, and what replaces them?', answer: 'Cut "ALWAYS", "because", "never". Replace with acknowledgment, shared goal, hedge ("maybe"), and neutral request: "Hey — thanks for juggling a lot. We both want clean Friday handoffs; maybe I didn’t flag the cutoff clearly enough. Could we check in by 3pm?"' },
     { week: 8, mechanic: 'Love Shrinks Control Rule', scenario: 'An argument starts snowballing into grievances from 6 months ago.', question: 'Name the 3 things you can control (and what trap to stop).', answer: 'Control ONLY (1) yourself, (2) your environment, and (3) conflict boundaries. Stop "kitchen-sinking" (dragging old unrelated issues in).' },
     { week: 9, mechanic: '2:1 Exhale Breathing', scenario: 'Your heart jumps right before you are asked to give an unscripted update.', question: 'What exact breath ratio + reappraisal phrase resets your nervous system?', answer: '3-second inhale / 6-second exhale (2:1 ratio) + say out loud "I am excited." Then start 10% slower.' },
-    { week: 9, mechanic: 'Maximize Mediocrity', scenario: 'You freeze mid-sentence hunting for the "perfect" opening line.', question: 'What two Abrahams mantras break perfectionism?', answer: '"Dare to be Dull" and "Missed-Takes" — aim to be present and clear, not dazzling.' },
+    { week: 9, mechanic: 'Maximize Mediocrity', scenario: 'You freeze mid-sentence hunting for the "perfect" opening line.', question: 'What two Maximize Mediocrity mantras break perfectionism?', answer: '"Dare to be Dull" and "Missed-Takes" — aim to be present and clear, not dazzling.' },
     { week: 10, mechanic: 'BLUF + WSN', scenario: 'An executive interrupts: "Give me the quick version on the Q3 vendor switch."', question: 'Order your reply using WSN + BLUF.', answer: 'What (lead with the bottom-line recommendation) → So What (why it saves time/risk) → Now What (decision or next step needed today).' },
     { week: 10, mechanic: 'Know / Feel / Do', scenario: 'You have 2 minutes to prep for a high-stakes team check-in.', question: 'What 3 audience targets sharpen your focus before speaking?', answer: 'What do I want them to KNOW, FEEL, and DO when I finish?' },
     { week: 11, mechanic: 'Unified Apology', scenario: 'You forgot to send a promised document and it delayed a teammate’s client call.', question: 'What are the 2 STRICT prohibitions in a Unified Apology?', answer: 'No excuses (no "because I was slammed") and NO asking for forgiveness ("hope you can forgive me"). Use AAA + Promise to Change.' },
-    { week: 11, mechanic: 'Kill Filler Words', scenario: 'You keep dropping "um" and "uh" between sentences under pressure.', question: 'Explain the physical trick Abrahams uses to eliminate fillers.', answer: 'Land phrases out of breath — drop your pitch and exhale completely at periods so your lungs force an inhale instead of an "um."' },
+    { week: 11, mechanic: 'Kill Filler Words', scenario: 'You keep dropping "um" and "uh" between sentences under pressure.', question: 'Explain the physical breathing trick that eliminates fillers.', answer: 'Land phrases out of breath — drop your pitch and exhale completely at periods so your lungs force an inhale instead of an "um."' },
     { week: 12, mechanic: 'Full-Stack Sequence', scenario: 'You are about to have a tough, high-stakes chat with someone you care about.', question: 'Chain the 3-book sequence from start to reply.', answer: '1. Talk: Compass + Pocket Topics + Open Follow-Up. 2. Supercommunicators: Spot Mode, Match Mood×Energy & Loop. 3. Think Faster: AMP reset + structured, breathless-landed reply.' },
     { week: 12, mechanic: 'Interleaving', scenario: 'You want today’s coffee chat to build real depth without sounding rehearsed.', question: 'How many skills should you stack at once?', answer: 'At most 1 light cue per book (Month 1 + Month 2 + Month 3) — anchored to a single If–Then cue so you stay human.' }
   ];
 
   // Drill A: 18 Impromptu Speaking Prompts across all 6 structures
   const DRILL_A = [
-    { id: 'A1', category: 'Work', structure: 'WSN', prompt: 'Your manager asks on Slack huddles: "What’s the real status of the mobile redesign right now?"', context: 'Unscripted standup check-in — 60 seconds, lead with BLUF.', modelOutline: 'WHAT: We’re 80% through core flows and on track for Friday QA. SO WHAT: Only the checkout animation needs final copy, so there’s no blocker to engineering. NOW WHAT: I’ll drop the final Figma link by 2pm — any edge cases you want prioritized?' },
+    { id: 'A1', category: 'Work', structure: 'WSN', prompt: 'Your manager asks on Slack huddles: "What’s the real status of the mobile redesign right now?"', context: 'Unscripted standup check-in — 60 seconds, put your bottom line up front.', modelOutline: 'WHAT: We’re 80% through core flows and on track for Friday QA. SO WHAT: Only the checkout animation needs final copy, so there’s no blocker to engineering. NOW WHAT: I’ll drop the final Figma link by 2pm — any edge cases you want prioritized?' },
     { id: 'A2', category: 'Work', structure: 'WSN', prompt: 'Someone in a cross-functional meeting asks: "Why do you think we should pause the newsletter experiment for a month?"', context: 'Keep it crisp and non-defensive.', modelOutline: 'WHAT: I’d recommend pausing for four weeks. SO WHAT: Open rates dropped 18% while the team spent 12 hours a week writing it — freeing that time lets us finish onboarding emails that drive real retention. NOW WHAT: Let’s archive the test Friday and revisit with fresh benchmarks next month.' },
     { id: 'A3', category: 'Everyday', structure: 'WSN', prompt: 'At dinner, a friend turns to you: "You’ve been unusually calm lately — what changed?"', context: 'Turn a casual compliment into a grounded, memorable share.', modelOutline: 'WHAT: I started doing a five-minute walk right after work without my phone. SO WHAT: It stopped work stress from spilling into my whole evening, so I actually feel present at dinner. NOW WHAT: Ever tried a hard shutdown ritual at the end of your day?' },
     { id: 'A4', category: 'New People', structure: 'WSN', prompt: 'At a networking event, someone asks: "So, what kind of stuff have you been excited to work on lately?"', context: 'Avoid a boring job-title recitation; climb the Topic Pyramid.', modelOutline: 'WHAT: I’ve been digging into making confusing tools feel effortless for regular people. SO WHAT: It’s weirdly fun watching someone finish a task in 20 seconds instead of cursing at a screen. NOW WHAT: What’s the last project that kept you genuinely curious?' },
@@ -2541,6 +2813,888 @@ window.CG_DATA = (function () {
     }
   ];
 
+  const WEEKLY_LESSONS = {
+  "1": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Pick 1 Compass goal before walking in: Connect, Savor, Protect, or Advance.",
+      "Load 2–3 concrete backup topics (your 3-Topic Pocket) to climb the Topic Pyramid.",
+      "Switch topics early on 3 signals: longer silences, polite laughs, or repeating points."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Most of us walk into dinners, coffee chats, and work meetings completely on autopilot. We think being prepared sounds fake or rehearsed, so we \"wing it\" — and then five minutes later we are staring at our glass talking about traffic or the weather.",
+          "The truth is the opposite: great conversationalists are rarely faster thinkers in the moment. They just spend 30 quiet seconds beforehand picking a clear goal and bringing 2 or 3 interesting topics in their pocket. That tiny bit of prep turns awkward silence into easy momentum."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Here are the 4 plain tools behind Week 1 — no prior reading needed:",
+        "terms": [
+          {
+            "term": "Conversational Compass (4 Goals)",
+            "explanation": "Before you speak, pick 1 of 4 goals: Connect (bond and share warmth), Savor (have fun and enjoy the moment), Protect (guard boundaries or calm a tense chat), or Advance (get to the point quickly and move a task forward)."
+          },
+          {
+            "term": "30-Second Topic Prep (Slow Thinking)",
+            "explanation": "Before walking in, take 30 seconds of deliberate thought — instead of autopilot — to pick one Compass goal and recall a couple of stories or questions."
+          },
+          {
+            "term": "3-Topic Pocket",
+            "explanation": "Load 2–3 concrete, portable topics into your Pocket Prep (like a weekend hike, a surprising podcast, or a recent win) so you always have a fresh thread ready."
+          },
+          {
+            "term": "Topic Pyramid",
+            "explanation": "Good chats climb three levels: Small Talk (weather, logistics) → Tailored Talk (shared interests, opinions) → Deep Talk (values, stories, feelings). You only need one good topic to move up."
+          },
+          {
+            "term": "Switch-Topic Radar (3 Warning Signals)",
+            "explanation": "Switch topics early when you spot: (1) Longer mutual silences, (2) Frequent polite laughter after flat lines, or (3) Redundancies (both people repeating the same point)."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Harvard Talk Lab · Josie & Hugo Speed-Date Prep",
+        "body": [
+          "At Harvard Business School’s Talk Lab, researchers studied strangers meeting in \"Chat Circle\" exercises and speed dates — including a famous pairing, Josie and Hugo, who thought they had nothing in common at first. Before starting, one group took 30 seconds to jot down 2 or 3 specific topics they were genuinely curious about, while the other group simply winged it.",
+          "The prepared group did not sound robotic at all. Instead, they spent far less time trapped in awkward pauses, felt noticeably warmer toward each other, and climbed higher up the Topic Pyramid faster. Even more surprising: when people spotted a dying topic and switched early, both sides actually rated the conversation as deeper and more enjoyable than when they politely dragged the dead topic out."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "At a dinner when small talk stalls (Switch-Topic Radar)",
+            "bad": "Them: “Yeah, commute’s been brutal this week.”\nYou: “Yeah, mine too. Always traffic on 101.” (polite chuckle, long silence)",
+            "good": "Them: “Yeah, commute’s been brutal this week.”\nYou: “Switching gears — what’s something you’ve been excited about outside work lately?”"
+          },
+          {
+            "context": "Walking into a 1:1 with a stressed manager (Advance quadrant)",
+            "bad": "You wing it and open with casual small talk while they are visibly anxious about a slipping launch.",
+            "good": "You pick Advance on your Compass before walking in: “Quick goal check — let’s nail the launch blocker first, then leave two minutes for next week.”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Do not wing it. Thirty seconds of calm forethought buys you an entire conversation of ease.",
+        "trigger": "Before I walk into any social or work setting, I will pick 1 Compass quadrant and load 2 concrete topics into my Pocket Prep.",
+        "starterNote": "Open Pocket Prep (the orange button in the top right) before your next meeting, coffee, or dinner and drop 2 quick topics inside."
+      }
+    ]
+  },
+  "2": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "After someone speaks, ask 1 open follow-up about what THEY just said.",
+      "Avoid the 4 traps: ZQs (no questions), Boomerasking (pivoting to you), Gotchas, and Candidate Answers (\"or...\").",
+      "Curiosity beats cleverness — great follow-ups also switch topics smoothly."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "When someone tells a story, our brains get excited to relate. We immediately think, \"Oh! That happened to me too!\" — and the second they pause for air, we hijack the conversation to talk about ourselves. We think we are bonding, when really we just dropped their story on the floor.",
+          "The fastest way to become the person everyone loves talking to is surprisingly simple: stay on their story for one more beat by asking one genuine, open follow-up question."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Keep follow-ups curious and open — and watch out for these 4 Bad Question Traps:",
+        "terms": [
+          {
+            "term": "Open Follow-Up Question",
+            "explanation": "A question that builds directly on what they just said and usually starts with \"What\", \"How\", or \"Tell me\" so they cannot answer in just one word."
+          },
+          {
+            "term": "ZQs (Zero Questions)",
+            "explanation": "Dropping statements and reactions without asking a single question back, forcing the other person to carry the entire conversation alone."
+          },
+          {
+            "term": "Boomerasking",
+            "explanation": "Asking someone a question only as an excuse to answer it yourself (\"How was your weekend? Cool! Anyway, mine was crazy...\")."
+          },
+          {
+            "term": "Gotcha Questions",
+            "explanation": "Blame or sarcasm disguised as a question (\"Didn’t you promise that wouldn’t slip?\") designed to corner someone instead of learning."
+          },
+          {
+            "term": "Candidate Answers",
+            "explanation": "Accidentally shutting down an open question by tacking on preset \"or...\" choices (\"Did you love the food or the architecture?\")."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Harvard Speed-Dating & Boomerasking Studies",
+        "body": [
+          "In a landmark series of Harvard speed-dating and online chat experiments, researchers counted every single question participants asked. The #1 predictor of whether someone got asked out for a second date was not bragging, looks, or clever jokes — it was follow-up questions.",
+          "Follow-up study results on Boomerasking were even sharper: people who asked \"How was your trip?\" only to pivot straight into their own vacation story were liked even LESS than people who simply started talking about themselves right away, because listeners felt baited and unheard. Staying on their side of the net earns immediate trust."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Friend shares big news (Avoid Boomerasking & Candidate Answers)",
+            "bad": "Friend: “I adopted a senior rescue dog on Saturday!”\nYou: “Did you pick a calm one or a playful one? Anyway, I spent all Saturday organizing my garage.”",
+            "good": "Friend: “I adopted a senior rescue dog on Saturday!”\nYou: “No way! What made you fall for that exact dog right away?”"
+          },
+          {
+            "context": "Project slipped at work (Avoid Gotcha Questions)",
+            "bad": "You: “If you really checked the schedule Tuesday, wouldn’t you have caught this?”",
+            "good": "You: “What shifted between Tuesday and today that slowed this piece down?”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Ask one more question about their story before you even think about sharing yours.",
+        "trigger": "When someone finishes a story or gives a short answer, I will resist pivoting to myself (no Boomerasking) and ask 1 open follow-up about what they just said.",
+        "starterNote": "Notice how calm and effortless it feels when you stop rehearsing your own reply while they talk."
+      }
+    ]
+  },
+  "3": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Aim to \"find the fun,\" never force stand-up jokes.",
+      "Use Call-Backs, tiny everyday observations (Seinfeld Strategy), Compare & Contrast, or specific compliments.",
+      "Let your laugh be voiced and songlike — not a flat nasal grunt."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "When a chat feels dry or tense, most people freeze because they think, \"I’m not funny.\" They picture stand-up comedians delivering punchlines — so they say nothing at all and let the mood sink further.",
+          "Real warmth does not come from telling jokes. It comes from noticing tiny playful details that are already sitting right in front of both of you, and reacting with genuine energy when something makes you smile."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Five simple tools to lift the mood without ever memorizing a joke:",
+        "terms": [
+          {
+            "term": "Find the Fun (vs. Be Funny)",
+            "explanation": "Lightly spotlight a playful detail already happening in the room instead of trying to perform scripted comedy."
+          },
+          {
+            "term": "Call-Backs",
+            "explanation": "Referencing a funny or memorable detail from earlier in the conversation (or last time you met) — instant inside-joke warmth."
+          },
+          {
+            "term": "Seinfeld Strategy & Compare/Contrast",
+            "explanation": "Zooming in on tiny mundane specifics with playful exaggeration (\"Why is peeling a brand-new sticker an Olympic sport?\") or comparing two unexpected things."
+          },
+          {
+            "term": "Stable of Stories & Specific Compliments",
+            "explanation": "Keep 2–3 short, lighthearted personal stories handy, and give effusive, concrete compliments (\"You always spot the detail everyone else misses\") instead of generic \"nice job.\""
+          },
+          {
+            "term": "Voiced, Songlike Laughter",
+            "explanation": "A real laugh with open vowel tone and melody signals warmth and safety — unlike a flat, closed-mouth grunt or polite nose exhale."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Provine’s Laughter Field Notes & Acoustic Studies",
+        "body": [
+          "Neuroscientist Robert Provine eavesdropped on more than 1,200 natural conversations in cafés, offices, and sidewalks and made a wild discovery: less than 20% of everyday laughter followed an actual joke. Over 80% followed totally ordinary remarks like \"I’ll see you guys later!\" or \"Look who finally showed up!\"",
+          "Acoustic studies of laughter add a second twist: listeners across dozens of cultures can immediately tell a genuine voiced, songlike laugh from a dull nasal puff — and voiced laughter makes brains sync up and trust grow faster. You do not need better punchlines; you just need more openness to the small moments already happening."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Mid-afternoon work chat feels drained (Seinfeld Strategy + Call-Back)",
+            "bad": "You sit silently staring at your coffee while the room drags.",
+            "good": "You grin: “Tiny mystery: why does every printer sense fear right before a deadline? Feels like a sequel to your Tuesday Wi-Fi saga.”"
+          },
+          {
+            "context": "Reacting to a friend’s minor mishap (Specific Compliment + Voiced Laugh)",
+            "bad": "You give a flat “heh” exhale and change the subject immediately.",
+            "good": "You let out a real, warm laugh: “I love how you turned a flat tire into a three-character movie. Seriously, nobody tells a story like you.”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Never try to be a comedian — just notice the small fun thing and warm the room up one notch.",
+        "trigger": "When energy dips into boredom, I will drop 1 call-back, 1 specific compliment, or 1 playful observation to lift the mood elevator.",
+        "starterNote": "Pick one tiny everyday detail today — an overconfident squirrel, a dramatic coffee machine, a wild typo — and enjoy it out loud."
+      }
+    ]
+  },
+  "4": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Make people feel Seen & Known, Good to be With, and Worthy of Care.",
+      "Use verbal back-channeling (\"Oh really?\", \"No way!\") instead of silent nodding.",
+      "Exit warmly with a White Flag Exit: signal you are leaving + ask 1 last question."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Two quiet mistakes undo a great conversation: (1) listening silently with a blank poker face while thinking you are being \"polite,\" and (2) ending the chat awkwardly — either lingering ten minutes too long or abruptly bolting with \"Okay gotta run, bye!\"",
+          "Kindness in conversation is not mushy — it is active signals that show the other person they truly matter, right through the final sentence before you walk away."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Three clear mechanics that make every ending as warm as the middle:",
+        "terms": [
+          {
+            "term": "3 Feelings of Respectful Language",
+            "explanation": "Words land best when they help the other person feel: (1) Seen & Known (you caught their specifics), (2) Good to be With (you enjoy their company), and (3) Worthy of Care (you actually wish them well)."
+          },
+          {
+            "term": "Responsive Listening & Back-Channeling",
+            "explanation": "Tiny verbal cues like \"Oh really?\", \"No way!\", \"Oof\", or a quick 5-word paraphrase prove your brain is tuned in — far stronger than silent nodding."
+          },
+          {
+            "term": "White Flag Exit",
+            "explanation": "A warm exit move: gently announce you are heading off in a moment, then ask one last curious question about something they mentioned (\"I’m heading to grab water in a minute, but one last question about...\")."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Adam Mastroianni’s Conversation-Endings Study",
+        "body": [
+          "Psychologist Adam Mastroianni surveyed nearly 1,000 real conversations between friends, coworkers, and strangers and uncovered a striking mismatch: only about 2% of conversations ended at the moment both people actually wanted. Nearly everyone stayed too long out of politeness — or worried leaving would look rude.",
+          "Meanwhile, relationship researcher Harry Reis showed that perceived \"responsiveness\" (feeling understood, validated, and cared for) is the glue behind lasting trust. A clean White Flag Exit solves both problems at once: it stops awkward dragging while leaving the other person feeling appreciated."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Friend describing a stressful apartment move (Responsive Listening)",
+            "bad": "You nod quietly for two minutes without saying a word, making them wonder if you zoned out.",
+            "good": "You chime in naturally: “Wait — the elevator broke?! Oh no way… how did you even get the couch up?”"
+          },
+          {
+            "context": "Leaving a great chat at a party (White Flag Exit)",
+            "bad": "You slowly edge backward looking over their shoulder, then blurt out “Welp, nice meeting you!”",
+            "good": "You smile warmly: “I’m heading over to grab food in a minute, but one last question about that woodworking class — what are you building next?”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "React out loud while you listen, and end chats while the energy is still warm.",
+        "trigger": "When a conversation hits a natural peak, I will use a White Flag Exit that leaves the other person feeling appreciated.",
+        "starterNote": "People remember how a conversation made them feel at the very end more than almost anything in the middle."
+      }
+    ]
+  },
+  "5": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Spot the 3 Modes: Practical (Helped), Emotional (Hugged), or Social (Heard).",
+      "Inside Practical persuasion, notice whether they use data (Costs & Benefits) or stories (Similarities).",
+      "Ask before fixing: \"Do you want ideas or mostly to vent right now?\""
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Have you ever tried to help someone by giving them a smart solution — only for them to get quieter, annoyed, or say \"You’re not listening\"? That happens because two smart people were accidentally having two completely different kinds of conversations at the exact same time.",
+          "You cannot connect with someone if you are trying to solve a spreadsheet problem while they are hurting emotionally. Once you learn to spot which conversation is actually happening, everything clicks."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Every conversation falls into one of 3 hidden modes — plus 2 ways people make decisions:",
+        "terms": [
+          {
+            "term": "Practical Mode (\"What’s this really about?\" — Helped)",
+            "explanation": "They want facts, plans, options, or action steps to fix a concrete problem."
+          },
+          {
+            "term": "Emotional Mode (\"How do we feel?\" — Hugged)",
+            "explanation": "They want empathy, validation, and to feel less alone — NOT unsolicited fixes."
+          },
+          {
+            "term": "Social Mode (\"Who are we?\" — Heard)",
+            "explanation": "They want belonging, identity, shared jokes, or understanding how people relate in a group."
+          },
+          {
+            "term": "Logic of Costs & Benefits",
+            "explanation": "A decision style rooted in numbers, trade-offs, pros/cons, and efficiency."
+          },
+          {
+            "term": "Logic of Similarities",
+            "explanation": "A decision style rooted in vivid human stories, empathy, and how others felt in a similar spot."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "NASA Astronaut Screening & The Cancer-Surgeon Mismatch",
+        "body": [
+          "When NASA psychiatrist Terry McGuire screened astronaut candidates for long-term space missions, he noticed that technically brilliant flyers often struggled to connect with teammates under pressure. The \"supercommunicators\" stood out immediately: when someone told an emotional story, they laughed or softened to match — instead of retreating into cold logic.",
+          "In another classic case, cancer surgeon Felix realized he kept rushing panicked patients straight into treatment spreadsheets (Practical mode) while they were terrified and desperate to be heard (Emotional mode). The moment he paused to match their feeling first, patients stopped arguing and actually trusted his medical plan."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Partner sighs about work overload (Emotional vs. Practical mismatch)",
+            "bad": "Partner: “Everyone dumps extra work on me and ignores my bandwidth.”\nYou: “Just block your calendar and push back tomorrow morning!”",
+            "good": "Partner: “Everyone dumps extra work on me and ignores my bandwidth.”\nYou: “That sounds exhausting. Before I jump into ideas, do you want to vent or brainstorm pushback together?”"
+          },
+          {
+            "context": "Coworker ignoring your spreadsheet (2 Logics of Persuasion)",
+            "bad": "You read three more percentages louder while they keep talking about a stressed customer.",
+            "good": "You match their Logic of Similarities first: “Hearing how panicked that nurse looked on Zoom changes the picture — let’s start there.”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Never jump into advice mode until you confirm that advice is what they actually want.",
+        "trigger": "When someone brings up an issue, I will pause and ask myself: \"Do they want to be Helped (Practical), Hugged (Emotional), or Heard (Social)?\"",
+        "starterNote": "Matching the right mode for the first 30 seconds saves 20 minutes of talking past each other."
+      }
+    ]
+  },
+  "6": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Match their Mood (positive/negative) × Energy (high/low) intensity.",
+      "Use the 3-Step Loop: (1) Ask questions → (2) Summarize in your own words → (3) Ask \"Did I get that right?\"",
+      "Checking your summary drops defensiveness immediately."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Two things break alignment even when we care deeply. First, mismatched energy: responding with a calm shrug to huge exciting news feels cold, and responding with chirpy pep-talk energy to someone grieving feels tone-deaf.",
+          "Second, assuming we understood someone just because we heard their words. In heated or important chats, people stay guarded until they hear proof that you actually caught what they meant."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Two precision skills to lock onto someone’s wavelength:",
+        "terms": [
+          {
+            "term": "Mood × Energy Matching (2×2 Grid)",
+            "explanation": "Notice two dials: Mood (Positive vs. Negative) and Energy (High vs. Low). Match their tone and pace — excited & loud for Positive/High, calm & steady for Negative/Low, urgent & crisp for Negative/High, warm & relaxed for Positive/Low."
+          },
+          {
+            "term": "3-Step Loop for Understanding",
+            "explanation": "Prove you genuinely listened in 3 steps: (1) Ask a clarifying question → (2) Summarize their main point in your own words (not parroting word-for-word) → (3) Ask: \"Did I get that right?\""
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Princeton Brain-Sync Lab & The Looping Experiment",
+        "body": [
+          "Princeton neuroscientist Uri Hasson placed people inside fMRI brain scanners while they shared stories and listened. When two people truly connected, their brain activity literally began firing in sync — a phenomenon called neural entrainment. One huge trigger? Matching emotional energy and proving comprehension.",
+          "In real-world political experiments where fierce opponents discussed gun laws, organizers taught participants just one rule: use the 3-Step Loop before giving your own opinion. The result was dramatic — people stopped shouting over each other, felt visibly respected, and discovered shared goals neither side noticed five minutes earlier."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Friend bursting in with exciting news (Positive · High Energy)",
+            "bad": "Friend: “I literally just got accepted into the fellowship!”\nYou: “Oh cool, congrats. Make sure you check the tax forms.”",
+            "good": "Friend: “I literally just got accepted into the fellowship!”\nYou: “NO WAY! Stop everything and tell me the exact second you opened that email!”"
+          },
+          {
+            "context": "Tense conversation with a sibling (3-Step Loop)",
+            "bad": "You jump straight into defending your side as soon as they pause.",
+            "good": "You slow down: “So if I’m hearing you right, it’s not about the date — it’s feeling left out of planning. Did I get that right?”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Match their emotional volume first, then earn the floor with one sentence ending in “Did I get that right?”",
+        "trigger": "When someone shares something important or emotional, I will match their energy, summarize their core point in 1 sentence, and ask, \"Did I get that right?\"",
+        "starterNote": "Watch people’s shoulders physically drop the moment they hear you summarize their point accurately."
+      }
+    ]
+  },
+  "7": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Upgrade factual questions into Deep Questions about values, beliefs, judgments, or memories.",
+      "Example: \"Where do you live?\" → \"What do you like about your neighborhood?\"",
+      "Reciprocate vulnerability with a brief 1-sentence truth — never steal the spotlight."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Most of us get stuck trading résumé facts — \"Where are you from?\", \"What do you do?\", \"Do you have hobbies?\" Those questions feel safe, yet they trigger boring autopilot answers that vanish in five seconds.",
+          "People actually crave deeper conversations way more than we assume. You do not need to ask overly intense therapy questions — just shift one factual question slightly toward what someone values, loves, or learned."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Two moves turn forgettable small talk into genuine connection:",
+        "terms": [
+          {
+            "term": "Deep Questions (Shallow → Deep Upgrade)",
+            "explanation": "Instead of asking for cold facts (\"Where do you work?\", \"Where did you go to college?\"), ask about values, beliefs, judgments, or experiences (\"What was your favorite job?\", \"What was the best part of college?\")."
+          },
+          {
+            "term": "Reciprocal Vulnerability",
+            "explanation": "When someone opens up with something real, match their honesty with a brief 1-sentence truth of your own (\"I felt that exact same way my first month too\") — then immediately hand the mic back with an open question."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "CIA Recruiter Jim Lawler & Chicago Stranger Study",
+        "body": [
+          "Veteran CIA recruiter Jim Lawler had one of the hardest conversation jobs on earth: turning wary strangers like a foreign diplomat named Yasmin into genuine friends. He did not bribe or interrogate her. He asked simple Deep Questions about her dreams, family pride, and fears — and matched her honesty with quiet truths of his own.",
+          "Psychologist Nicholas Epley proved the exact same pattern with everyday Chicago commuters and strangers. People consistently predicted that deep questions would feel awkward, yet after trying them, strangers felt dramatically closer, happier, and LESS awkward than after plain small talk."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Meeting someone new at a mixer (Shallow → Deep)",
+            "bad": "You: “Where are you from?”\nThem: “Ohio.” (silence)",
+            "good": "You: “What’s the best thing about where you grew up?”\nThem: “Honestly, the tiny lake town energy — everyone knew each other’s dogs!”"
+          },
+          {
+            "context": "Coworker admits feeling anxious leading a team (Reciprocal Vulnerability)",
+            "bad": "You launch into a 5-minute speech about how hard YOUR job was three years ago.",
+            "good": "You share 1 honest line: “I felt total imposter syndrome my first month running reviews too — what part has felt trickiest so far?”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Ask about the feeling behind the fact — then share one brief honest line back.",
+        "trigger": "After 2 minutes of small talk, I will upgrade 1 factual question into a feeling/value question (e.g., \"What’s the best part of...?\" or \"How did you get into...?\").",
+        "starterNote": "Open Practice Gym → Better Questions to drill the exact 8 classic Shallow → Deep upgrades."
+      }
+    ]
+  },
+  "8": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Receptiveness Recipe: Acknowledge, Affirm, Flag Agreement, Hedge (\"maybe\"), Positive Framing, cut \"because/always/never\".",
+      "Love Shrinks Control Rule: control only yourself, environment, and boundaries — no \"kitchen-sinking\".",
+      "Texting rule: cut sarcasm, add warm greetings/gratitude, never criticize publicly."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "When we disagree, our instinct is to debate like a courtroom lawyer — piling on \"because,\" \"obviously,\" \"always,\" and \"never\" until the other person slams the mental door shut. Even worse, over text message, missing vocal tone makes brief blunt lines sound twice as angry as we meant.",
+          "You do not have to surrender your opinion to keep peace. You just have to prove you heard their side before you share yours."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Three rules for staying calm, firm, and respected during tough disagreements:",
+        "terms": [
+          {
+            "term": "Receptiveness Recipe",
+            "explanation": "Acknowledge their view, Affirm what makes sense, Flag 1 point of Agreement, Hedge softly (\"maybe\", \"possibly\", \"from my perspective\"), use Positive Framing and Personal Stories — and CUT fighting/explanation words like \"because\", \"therefore\", \"always\", and \"never\"."
+          },
+          {
+            "term": "Love Shrinks Control Rule",
+            "explanation": "During conflict you can ONLY control 3 things: yourself, your environment, and your boundaries — never the other person. Avoid \"kitchen-sinking\" (dragging old unrelated grievances from six months ago into today’s fight)."
+          },
+          {
+            "term": "Digital / Texting Rules",
+            "explanation": "Over text or Slack, overemphasize politeness: open with warmth/gratitude, cut sarcasm completely, add soft hedges, move tense threads to a 1:1 call, and NEVER criticize publicly."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Harvard Receptiveness Lab & Gottman’s Love Lab",
+        "body": [
+          "Harvard researcher Julia Minson analyzed thousands of heated debates and found a tiny linguistic recipe that consistently made opposing sides actually listen: phrases that show curiosity, hedging (\"maybe\"), and shared ground. Even on fierce political issues, people who used those phrases were rated far smarter and more trustworthy.",
+          "In John Gottman’s famous \"Love Lab,\" couples who stayed happy long-term were not conflict-free. They simply avoided \"kitchen-sinking\" and harsh opening attacks — proving that HOW you frame one single issue matters more than winning the argument."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Coworker blames you for a slipping deadline (Receptiveness Recipe)",
+            "bad": "“You ALWAYS wait until the last second because you never check Slack!”",
+            "good": "“I hear how frustrating this is, and we both want smooth launches. Maybe the handoff window wasn’t clear — could we align on a quick Friday checklist?”"
+          },
+          {
+            "context": "Tense Slack DM or public channel note (Digital Rules)",
+            "bad": "In public channel: “Why is this chart still old? Everyone’s confused.”",
+            "good": "“Hey! Good catch flagging that — appreciate the eyes. Updating it now and DMing you directly to check the rest together.”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Keep your backbone strong and your words soft — tackle one issue at a time.",
+        "trigger": "When a conversation gets tense, I will drop all \"because/always/never\" words, flag 1 point of agreement, and hedge my own view.",
+        "starterNote": "Try Practice Gym → Calm Conflict to watch your live score jump as you strip fighting words out."
+      }
+    ]
+  },
+  "9": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Build a personal 3–5 step Pre-Chat Calm Plan (AMP) acronym before high-stakes chats.",
+      "Use 2:1 Exhale Breathing (3s in / 6s out) + say out loud: \"I am excited.\"",
+      "Break perfectionism with \"Dare to be Dull\", \"Missed-Takes\", and Pace, Space, Grace."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "When someone puts you on the spot, your nervous system hits the panic button. Heart races, mouth goes dry, brain goes blank — and then you try to force yourself to say something brilliant, which makes you freeze even harder.",
+          "The best spontaneous speakers do not eliminate nerves. They run a quick physical reset, drop the impossible pressure to sound impressive, and aim simply to be present and clear."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Five tools to steady your nerves and speak smoothly right when caught off guard:",
+        "terms": [
+          {
+            "term": "Pre-Chat Calm Plan (AMP)",
+            "explanation": "Your personal 3–5 step anti-nerves acronym built from proven calming tactics (like breathing, slowing movements, holding something cool, sipping water, or a positive mantra) saved inside Pocket Prep."
+          },
+          {
+            "term": "2:1 Exhale Breathing",
+            "explanation": "Inhale slowly for 3 seconds, then exhale for 6 seconds (twice as long). Long exhales flip your body’s physical calm switch."
+          },
+          {
+            "term": "Cognitive Reappraisal (\"I am excited\")",
+            "explanation": "Saying \"I am excited\" out loud re-labels racing adrenaline as fuel instead of fighting it with \"calm down.\""
+          },
+          {
+            "term": "Maximize Mediocrity (\"Dare to be Dull\" & \"Missed-Takes\")",
+            "explanation": "Drop perfectionism. Aim to be clear and human instead of dazzling, and treat slips as harmless \"missed-takes\" you keep moving past."
+          },
+          {
+            "term": "Pace, Space, Grace",
+            "explanation": "Slow your speech 10% (Pace), pause briefly before answering (Space), and drop self-criticism (Grace)."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "“I Am Excited” Lab Test & Stanford Improv Warmups",
+        "body": [
+          "When researchers tested nervous speakers giving high-stakes speeches and karaoke performances, telling them to say \"I am calm\" barely helped — their hearts were still pounding too fast for the lie to work. Switching to just three words, \"I am excited,\" measurably raised performance scores and confidence because excitement shares the exact same physical adrenaline as anxiety.",
+          "At Stanford’s Graduate School of Business, Matt Abrahams opens spontaneous-speaking workshops with a goofy 20-second game: point at everyday objects and shout the WRONG name (\"Mug!\" → \"Toaster!\"). Within seconds, rigid perfectionism collapses and students start speaking faster and freer."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Surprised with a question during a team meeting (AMP + 2:1 Breath)",
+            "bad": "You rush immediately: “Um, sorry, I wasn’t ready, let me try to explain this really well…”",
+            "good": "You exhale slowly for 6s, tell yourself “I am excited,” and open calmly: “Great question — let me take a beat and give you the short answer first.”"
+          },
+          {
+            "context": "Blanking for a second mid-sentence (Missed-Takes & Pace, Space, Grace)",
+            "bad": "You cringe, apologize twice, and lose your entire train of thought.",
+            "good": "You smile, pause one beat, and keep going cleanly: “Let me put that more simply — the main thing to watch is Friday’s deadline.”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Calm the body first, dare to be dull, and let the first 10 seconds run slow.",
+        "trigger": "When put on the spot, I will fire my AMP, exhale twice as long as I inhale, and start speaking 10% slower.",
+        "starterNote": "Customize your personal AMP acronym in Roadmap, then test the 20-second Wrong Name game in Practice Gym."
+      }
+    ]
+  },
+  "10": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Lead with BLUF (Bottom Line Up Front) — answer first, details second.",
+      "Use WSN: What (the point) → So What (why it matters) → Now What (next step/question).",
+      "Pick Know / Feel / Do goals and practice compressing 50 → 25 → 12 words."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "Without a roadmap in your head, spontaneous answers turn into wandering stories. You tell five minutes of background, bury your real conclusion at the very end, and watch listeners’ eyes glaze over.",
+          "Think of structure as freeing, not rigid. Just like a tight jazz chord progression, knowing your 3 simple beats lets your brain relax because you always know where you are going next."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Your everyday blueprint for crisp, zero-ramble answers:",
+        "terms": [
+          {
+            "term": "WSN (What → So What → Now What)",
+            "explanation": "The Swiss Army Knife of speaking: What (your main point or fact) → So What (why it matters to THIS listener right now) → Now What (a concrete next step, ask, or open question)."
+          },
+          {
+            "term": "BLUF (Bottom Line Up Front)",
+            "explanation": "Say your conclusion or recommendation in your VERY FIRST sentence — never save the punchline for the end."
+          },
+          {
+            "term": "Know / Feel / Do Focus",
+            "explanation": "Before answering, clarify 3 targets for your listener: what do you want them to KNOW, FEEL, and DO when you finish?"
+          },
+          {
+            "term": "Brevity Challenge (50 → 25 → 12 words)",
+            "explanation": "Say the same idea in 50 words, cut it to 25, then distill it to 12 sharp words — instant clarity under pressure."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Stanford Executive Workshops & “Peeling the Onion”",
+        "body": [
+          "In Matt Abrahams’s Stanford workshops, executives were asked to explain a messy project update on the spot with zero prep. Most rambled past two minutes, stacking detail after detail while hiding the actual takeaway deep inside.",
+          "Then Abrahams had them \"peel the onion\" using What → So What → Now What and a Bottom Line Up Front opener. On the very next attempt — less than five minutes later — their answers shrank by half, listeners nodded along effortlessly, and speakers reported feeling way less anxious because they stopped wondering what to say next."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Executive asks for status on a redesign (BLUF + WSN)",
+            "bad": "“Well, Monday we talked to design, Tuesday there were three Figma comments, and there was an email about copy…”",
+            "good": "“WHAT: We’re on track for Friday. SO WHAT: Only final copy remains, so engineering isn’t blocked. NOW WHAT: I’ll drop the link by 2pm — any priority tweaks?”"
+          },
+          {
+            "context": "Friend asks how your new routine is going (WSN casual)",
+            "bad": "Long 2-minute detour into shoe brands and sleep apps.",
+            "good": "“I started a 5-minute phone-free walk after work (What). It keeps work stress out of my evening (So What). Ever tried a hard shutdown ritual (Now What)?”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Say the answer first, explain why it matters, and end with one clear next step.",
+        "trigger": "When asked for an opinion, update, or recommendation, I will lead with the Bottom Line Up Front and map What → So What → Now What.",
+        "starterNote": "Open Practice Gym → Speak Clearly and toggle Shorten mode ON to drill 50 → 25 → 12 word compression."
+      }
+    ]
+  },
+  "11": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "4 high-stakes templates: PSB (pitches), ADD (Q&A), The 4 I’s (feedback), AAA + Promise to Change (apologies).",
+      "Unified Apology rule: ZERO excuses (\"because...\") and ZERO asking for forgiveness.",
+      "Kill \"um/uh/like\" by Landing Phrases Out of Breath — drop pitch and run out of air."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "High-stakes moments — pitching an idea, answering tough Q&A, giving awkward feedback, or owning a mistake — tempt us to pad answers with filler words (\"um\", \"uh\", \"like\") or sneaky excuses (\"I’m sorry, I was just slammed!\").",
+          "Using one trusted template per high-stakes moment removes guesswork, while one physical breath trick permanently quiets filler words."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Four high-stakes recipes plus the #1 physical filler-word killer:",
+        "terms": [
+          {
+            "term": "PSB (Problem → Solution → Benefit)",
+            "explanation": "For pitching ideas: name the Problem they already feel → offer your clean Solution → prove the tangible Benefit."
+          },
+          {
+            "term": "ADD (Answer → Detail → Describe Relevance)",
+            "explanation": "For Q&A & interviews: 1-sentence direct Answer → 1 vivid Detail or example → Describe Relevance to their goal."
+          },
+          {
+            "term": "The 4 I’s (Feedback)",
+            "explanation": "Information (neutral facts, no blame) → Impact (concrete effect) → Invitation (\"How did it look from your side?\") → Implications (shared next step)."
+          },
+          {
+            "term": "AAA + Promise to Change (Unified Apology)",
+            "explanation": "Acknowledge the mistake plainly → Appreciate the impact on them → Amends + concrete Promise to Change. STRICT RULE: NO excuses (\"because...\") and NO asking for forgiveness."
+          },
+          {
+            "term": "Landing Phrases Out of Breath",
+            "explanation": "End every sentence with downward pitch and completely empty lungs. You physically cannot say \"um\" or \"uh\" while your body is forced to silently inhale."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Vocal Mechanics Breakthrough & Apology Research",
+        "body": [
+          "When speakers try to quit saying \"um\" through pure willpower, they freeze and say \"um\" even more. Vocal coaching breakthrough: filler words happen on leftover exhaled air while your brain searches for the next word. Landing sentences firmly out of breath forces an automatic quiet inhale — instantly turning nervous noise into confident pauses.",
+          "Research on apologies reveals a similar trap: tacking on \"because I had a crazy week\" or asking \"Can you forgive me?\" shifts emotional labor back onto the hurt person. Pure AAA + Promise to Change restores trust dramatically faster."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "You missed a shared report section (Unified Apology)",
+            "bad": "“I’m so sorry — it’s just because I was slammed with three other decks. Hope you can forgive me!”",
+            "good": "“I missed my section completely, and I know that kept you up late covering my gap. I’m taking the follow-up solo today and setting a 48-hour draft reminder.”"
+          },
+          {
+            "context": "Tough interview Q&A (ADD)",
+            "bad": "“Um, so like, back in 2023 we started noticing… um…” (2-minute ramble)",
+            "good": "“I cut scope inside 24 hours around the core launch goal (Answer). When budget tightened, I trimmed two dashboards and shipped billing two days early (Detail). So when priorities shift here, I protect the key milestone (Relevance).”"
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Own mistakes cleanly, lean on your 4 recipes, and let silence do the breathing.",
+        "trigger": "At the end of every sentence, I will land my tone down and run out of breath so I must inhale instead of saying \"um.\"",
+        "starterNote": "Use Practice Gym → Speak Clearly with Breath cue ON and tap Record voice to hear how clean pauses sound."
+      }
+    ]
+  },
+  "12": {
+    "readTime": "~4 min read",
+    "cheatSheet": [
+      "Stack just 1 light cue per month: Talk → Supercommunicators → Think Faster.",
+      "Full-Stack flow: Open Follow-Up → Spot Mode & Loop → Calm, Structured Reply.",
+      "Keep it human — interleaving light cues beats memorizing 12 rigid rules."
+    ],
+    "cards": [
+      {
+        "badge": "1 · The Big Idea",
+        "title": "Why Most People Mess This Up",
+        "body": [
+          "After learning 11 great skills, it is tempting to cram all of them into a single dinner chat. That instantly overloads your working memory and makes you feel stiff and unnatural.",
+          "Mastery works like a skilled athlete in a live game: you stop thinking about every separate drill and chain just one light cue from each phase naturally."
+        ]
+      },
+      {
+        "badge": "2 · The Framework",
+        "title": "The Framework Explained Simply",
+        "intro": "Your complete 3-month toolkit woven into one smooth flow:",
+        "terms": [
+          {
+            "term": "Month 1 Cue (Connection & Asking)",
+            "explanation": "Start prepared with your Compass & 2 backup topics, ask open follow-ups, keep energy warm, and leave cleanly with a White Flag Exit."
+          },
+          {
+            "term": "Month 2 Cue (Alignment & Depth)",
+            "explanation": "Spot Practical / Emotional / Social mode, match Mood × Energy, run the 3-Step Loop (\"Did I get that right?\"), and drop fighting words when tense."
+          },
+          {
+            "term": "Month 3 Cue (Clarity Under Pressure)",
+            "explanation": "Fire your AMP + 3s/6s breath, lead with your point (What → So What → Now What), and land sentences cleanly out of breath."
+          },
+          {
+            "term": "Live Interleaving",
+            "explanation": "Mixing one random cue from Month 1, one from Month 2, and one from Month 3 during the same real-world conversation instead of isolating one drill forever."
+          }
+        ]
+      },
+      {
+        "badge": "3 · The Real Story",
+        "title": "The Science Behind It",
+        "studyLabel": "Bjork & Kornell’s Interleaving Learning Research",
+        "body": [
+          "Cognitive scientists Robert Bjork and Nate Kornell discovered something surprising across sports, music, and communication: practicing one isolated skill repeatedly (\"blocked practice\") feels smoother during training, yet people forget it faster in real life.",
+          "Mixing different skills together (\"interleaving\") feels slightly messier in the moment — just like real conversations — yet builds far stronger long-term reflexes because your brain learns WHEN to pick each tool automatically."
+        ]
+      },
+      {
+        "badge": "4 · In Real Life",
+        "title": "Bad vs. Good in Real Life",
+        "examples": [
+          {
+            "context": "Panicking coworker before a big demo (Full-Stack Sequence)",
+            "bad": "You interrupt with rigid advice while ignoring their panic, then ramble through five disjointed ideas.",
+            "good": "1. Calm breath (AMP). 2. Spot Emotional/Urgent mode + Loop: “Sounds like the story feels stitched together — did I get that right?” 3. Open follow-up: “Which part feels clunkiest?” 4. Crisp 3-beat plan (WSN)."
+          },
+          {
+            "context": "Preparing for a tough coffee chat (Interleaving)",
+            "bad": "Opening your notes app trying to track all 12 weeks at once.",
+            "good": "Picking just 3 light reminders: (1) Open follow-up, (2) “Did I get that right?”, (3) Land out of breath."
+          }
+        ]
+      },
+      {
+        "badge": "5 · Your Rule This Week",
+        "title": "Your One Rule & Trigger This Week",
+        "takeaway": "Stay curious, match their room, and speak in clean short beats — you are now running the full stack.",
+        "trigger": "Before 1 key conversation each day, stack 1 random skill from Month 1, 1 from Month 2, and 1 from Month 3.",
+        "starterNote": "Jump to Practice Gym → Quick Thinking → Full combo to run live 3-stage scenarios across all 3 books!"
+      }
+    ]
+  }
+};
+  CURRICULUM.forEach(function (wk) {
+    wk.lesson = WEEKLY_LESSONS[wk.week] || null;
+  });
+
   return {
     STRUCTURES,
     COMPASS_QUADRANTS,
@@ -2676,7 +3830,8 @@ function createDefaultState() {
     fillerHistory: [],
     fieldLogs: [],
     warmupLastSeen: {},
-    onboardingSeen: false
+    onboardingSeen: false,
+    lessonReadWeeks: []
   };
 }
 
@@ -2746,6 +3901,17 @@ function normalizeState(raw) {
     def.onboardingSeen = raw.onboardingSeen;
   } else {
     def.onboardingSeen = (def.fieldLogs.length > 0 || def.streak.best > 0);
+  }
+
+  if (Array.isArray(raw.lessonReadWeeks)) {
+    const seen = {};
+    def.lessonReadWeeks = raw.lessonReadWeeks
+      .map(function (n) { return Math.floor(Number(n)); })
+      .filter(function (n) {
+        if (n >= 1 && n <= 12 && !seen[n]) { seen[n] = true; return true; }
+        return false;
+      })
+      .sort(function (a, b) { return a - b; });
   }
 
   return def;
@@ -2905,6 +4071,22 @@ const Store = (function () {
     save();
   }
 
+  function isLessonRead(weekNum) {
+    const w = Math.floor(Number(weekNum) || 1);
+    return Array.isArray(state.lessonReadWeeks) && state.lessonReadWeeks.indexOf(w) !== -1;
+  }
+
+  function markLessonRead(weekNum) {
+    const w = Math.floor(Number(weekNum) || 1);
+    if (w < 1 || w > 12) return;
+    if (!Array.isArray(state.lessonReadWeeks)) state.lessonReadWeeks = [];
+    if (state.lessonReadWeeks.indexOf(w) === -1) {
+      state.lessonReadWeeks.push(w);
+      state.lessonReadWeeks.sort(function (a, b) { return a - b; });
+      save();
+    }
+  }
+
   return {
     getState,
     save,
@@ -2919,7 +4101,9 @@ const Store = (function () {
     exportJson,
     importJson,
     resetAll,
-    markOnboardingSeen
+    markOnboardingSeen,
+    isLessonRead,
+    markLessonRead
   };
 })();
 
@@ -3223,36 +4407,57 @@ function analyzeQuestionOpenness(rawText) {
   return { openStart, closedStart, hasCandidate, deepSignal, issues, wins };
 }
 
-/* ---------- Leitner Spaced Repetition Engine ---------- */
+/* ---------- Leitner Spaced Repetition Engine (Strict Learn-First Gating) ---------- */
 const LeitnerEngine = (function () {
+  function getUnlockedCards(maxWeek) {
+    const state = Store.getState();
+    const read = Array.isArray(state.lessonReadWeeks) ? state.lessonReadWeeks : [];
+    const cap = maxWeek !== undefined ? Number(maxWeek) : 12;
+    return CG_DATA.WARMUP_CARDS
+      .filter(function (c) { return c.week <= cap && read.indexOf(c.week) !== -1; })
+      .map(function (card) {
+        return {
+          card: card,
+          key: card.week + '-' + card.mechanic,
+          mastery: state.skillMastery[String(card.week)] || 1
+        };
+      });
+  }
+
   function pickCard(currentWeek, excludeKey) {
     const state = Store.getState();
-    const maxWeek = currentWeek > 1 ? currentWeek - 1 : 1;
-    const pool = CG_DATA.WARMUP_CARDS.filter(function (c) {
-      return c.week >= 1 && c.week <= maxWeek;
-    });
-    const weighted = pool.map(function (card, idx) {
-      const cardKey = card.week + '-' + card.mechanic;
-      const mastery = state.skillMastery[String(card.week)] || 1;
-      let weight = Math.pow(6 - mastery, 2); // 1->25, 2->16, 3->9, 4->4, 5->1
-      if (excludeKey && cardKey === excludeKey && pool.length > 1) weight = 0.05;
-      // Slightly prefer cards seen longest ago
-      const lastSeen = state.warmupLastSeen && state.warmupLastSeen[cardKey];
+    const pool = getUnlockedCards(currentWeek);
+    if (!pool.length) return null;
+
+    const weighted = pool.map(function (entry) {
+      let weight = Math.pow(6 - entry.mastery, 2); // 1->25, 2->16, 3->9, 4->4, 5->1
+      if (excludeKey && entry.key === excludeKey && pool.length > 1) weight = 0.05;
+      const lastSeen = state.warmupLastSeen && state.warmupLastSeen[entry.key];
       if (!lastSeen) weight *= 1.3;
-      return { card, key: cardKey, weight, idx };
+      return { card: entry.card, key: entry.key, weight: weight };
     });
 
     const total = weighted.reduce(function (acc, item) { return acc + item.weight; }, 0);
     let r = Math.random() * total;
     for (let i = 0; i < weighted.length; i++) {
       r -= weighted[i].weight;
-      if (r <= 0) return { card: weighted[i].card, key: weighted[i].key, fromPrevWeeks: currentWeek > 1 };
+      if (r <= 0) {
+        return {
+          card: weighted[i].card,
+          key: weighted[i].key,
+          fromPrevWeeks: weighted[i].card.week < currentWeek
+        };
+      }
     }
     const fallback = weighted[0];
-    return { card: fallback.card, key: fallback.key, fromPrevWeeks: currentWeek > 1 };
+    return {
+      card: fallback.card,
+      key: fallback.key,
+      fromPrevWeeks: fallback.card.week < currentWeek
+    };
   }
 
-  return { pickCard };
+  return { pickCard, getUnlockedCards };
 })();
 
 /* ---------- Global Active Runner Cleanup ---------- */
@@ -3332,7 +4537,9 @@ const Icons = (function () {
     compassConnect: function (s) { return svg('<circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle>', s); },
     compassSavor: function (s) { return svg('<circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line>', s); },
     compassProtect: function (s) { return svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>', s); },
-    compassAdvance: function (s) { return svg('<circle cx="12" cy="12" r="9"></circle><polyline points="10 8 16 12 10 16"></polyline>', s); }
+    compassAdvance: function (s) { return svg('<circle cx="12" cy="12" r="9"></circle><polyline points="10 8 16 12 10 16"></polyline>', s); },
+    lock: function (s) { return svg('<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>', s); },
+    layers: function (s) { return svg('<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>', s); }
   };
 })();
 
@@ -3653,6 +4860,8 @@ const UIState = {
     step: 1, // 1=Rule | 2=Warmup | 3=Drill | 4=Mission
     fromGuidedGym: false
   },
+  lesson: { week: 1, cardIndex: 0 },
+  deck: { mode: 'list', practiceIdx: 0, practiceRevealed: false, peekLocked: false, openCards: {} },
   warmup: { current: null, revealed: false, lastRatedMsg: '' },
   pocket: {
     compass: 'Connect',
@@ -3929,7 +5138,7 @@ function renderHelpModal() {
             '<div class="subcard"><div class="text-sm fw-600">Plug-and-play scripts</div><div class="text-xs text-muted">Quick outlines for small talk, toasts, pitches, feedback, and apologies.</div></div>',
           '</div>',
         '</div>',
-        '<button id="btn-help-start-workout" type="button" class="btn btn-primary btn-block mb-2"><span>Start Today’s 10-Min Workout</span>' + Icons.arrowRight(15) + '</button>',
+        '<button id="btn-help-start-workout" type="button" class="btn btn-primary btn-block mb-2"><span>Start Week ' + Store.getState().currentWeek + ' Lesson (~4 min)</span>' + Icons.arrowRight(15) + '</button>',
         '<div class="grid-2">',
           '<button id="btn-help-back" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
           '<button id="btn-help-open-glossary" type="button" class="btn btn-ghost">Open glossary</button>',
@@ -3951,10 +5160,8 @@ function renderHelpModal() {
     if (startWo) {
       startWo.addEventListener('click', function () {
         closeHelpModal();
-        UIState.workout.active = true;
-        UIState.workout.step = 1;
-        UIState.workout.fromGuidedGym = false;
         switchTab('today');
+        openLessonModal(Store.getState().currentWeek, 0);
       });
     }
   } else {
@@ -4001,11 +5208,327 @@ function renderHelpModal() {
 }
 
 /* =====================================================================
-   TAB 1: TODAY (GUIDED 10-MIN WORKOUT + BROWSEABLE VIEW)
+   WEEKLY 5-CARD LESSON READER (#lesson-modal)
+   ===================================================================== */
+function openLessonModal(weekNum, startCardIndex) {
+  const w = Math.max(1, Math.min(12, Number(weekNum) || Store.getState().currentWeek));
+  UIState.lesson.week = w;
+  UIState.lesson.cardIndex = (startCardIndex >= 0 && startCardIndex <= 4) ? startCardIndex : 0;
+  document.getElementById('lesson-modal').classList.add('open');
+  renderLessonModal();
+}
+
+function closeLessonModal() {
+  document.getElementById('lesson-modal').classList.remove('open');
+}
+
+function renderLessonModal() {
+  const week = getWeekInfo(UIState.lesson.week);
+  const plain = getPlainWeek(week.week);
+  const lesson = week.lesson;
+  if (!lesson || !Array.isArray(lesson.cards) || !lesson.cards.length) return;
+
+  const idx = Math.max(0, Math.min(lesson.cards.length - 1, UIState.lesson.cardIndex));
+  UIState.lesson.cardIndex = idx;
+  const card = lesson.cards[idx];
+  const isLast = idx === lesson.cards.length - 1;
+  const alreadyRead = Store.isLessonRead(week.week);
+
+  document.getElementById('lesson-modal-title').textContent = 'Week ' + week.week + ' Lesson · ' + plain.plainTitle;
+  document.getElementById('lesson-modal-meta').textContent = lesson.readTime + ' · Card ' + (idx + 1) + ' of ' + lesson.cards.length + ' · ' + week.book;
+
+  const progress = '<div class="lesson-progress" aria-label="Card ' + (idx + 1) + ' of 5">' +
+    lesson.cards.map(function (_, i) {
+      return '<div class="lesson-prog-seg' + (i === idx ? ' active' : (i < idx ? ' done' : '')) + '"></div>';
+    }).join('') +
+  '</div>';
+
+  let cardInner = '';
+  if (idx === 0) {
+    cardInner = (card.body || []).map(function (p) {
+      return '<p class="text-sm text-sec mb-3" style="line-height:1.6;">' + escapeHtml(p) + '</p>';
+    }).join('');
+  } else if (idx === 1) {
+    cardInner = '<p class="text-sm text-sec mb-3">' + escapeHtml(card.intro || '') + '</p>' +
+      '<div class="stack" style="gap:8px;">' +
+      (card.terms || []).map(function (t) {
+        return '<div class="lesson-term-row">' +
+          '<div class="lesson-term-title">' + escapeHtml(t.term) + '</div>' +
+          '<div class="text-sm" style="color:var(--ink);line-height:1.48;">' + escapeHtml(t.explanation) + '</div>' +
+        '</div>';
+      }).join('') +
+      '</div>';
+  } else if (idx === 2) {
+    cardInner = '<div class="lesson-story-box">' +
+        '<div class="micro-label text-accent mb-1">' + escapeHtml(card.studyLabel || 'Research story') + '</div>' +
+        '<div class="text-xs text-muted">Real evidence behind why this habit works</div>' +
+      '</div>' +
+      (card.body || []).map(function (p) {
+        return '<p class="text-sm text-sec mb-3" style="line-height:1.6;">' + escapeHtml(p) + '</p>';
+      }).join('');
+  } else if (idx === 3) {
+    cardInner = (card.examples || []).map(function (ex, exIdx) {
+      return '<div class="' + (exIdx > 0 ? 'mt-3' : '') + '">' +
+        '<div class="micro-label mb-2">' + escapeHtml(ex.context) + '</div>' +
+        renderBadGoodBlock(ex.bad, ex.good) +
+      '</div>';
+    }).join('');
+  } else {
+    cardInner = [
+      '<div class="subcard mb-3">',
+        '<div class="micro-label mb-1">Core takeaway</div>',
+        '<div style="font-size:15px;font-weight:600;color:var(--ink);line-height:1.45;">' + escapeHtml(card.takeaway) + '</div>',
+      '</div>',
+      '<div class="callout callout-accent mb-3">',
+        '<div class="micro-label text-accent mb-1">Your If–Then Trigger this week</div>',
+        '<div style="font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.45;">“' + escapeHtml(card.trigger) + '”</div>',
+      '</div>',
+      '<p class="text-sm text-sec">' + escapeHtml(card.starterNote || '') + '</p>'
+    ].join('');
+  }
+
+  const body = document.getElementById('lesson-modal-body');
+  body.innerHTML = progress +
+    '<div class="lesson-card-surface">' +
+      '<div class="row-between mb-2">' +
+        '<span class="chip chip-accent mono">' + escapeHtml(card.badge) + '</span>' +
+        '<span class="text-xs mono text-muted">' + (idx + 1) + ' of ' + lesson.cards.length + '</span>' +
+      '</div>' +
+      '<h2 style="font-size:20px;font-weight:600;letter-spacing:-0.02em;margin:0 0 12px 0;color:var(--ink);line-height:1.25;">' + escapeHtml(card.title) + '</h2>' +
+      cardInner +
+    '</div>';
+  body.scrollTop = 0;
+
+  const footer = document.getElementById('lesson-modal-footer');
+  if (isLast) {
+    footer.innerHTML = '<button id="btn-lesson-complete" type="button" class="btn btn-primary btn-block mb-2">' + Icons.check(15) + '<span>' + (alreadyRead ? 'Back to Today' : 'Got It — Unlock This Week’s Warmup & Drill') + '</span></button>' +
+      '<button id="btn-lesson-prev" type="button" class="btn btn-secondary btn-block">' + Icons.arrowLeft(14) + '<span>Back to Card 4</span></button>';
+  } else {
+    footer.innerHTML = '<div class="grid-2">' +
+      '<button id="btn-lesson-prev" type="button" class="btn btn-secondary"' + (idx === 0 ? ' disabled' : '') + '>' + Icons.arrowLeft(14) + '<span>Back</span></button>' +
+      '<button id="btn-lesson-next" type="button" class="btn btn-primary"><span>Next card</span>' + Icons.arrowRight(14) + '</button>' +
+    '</div>';
+  }
+
+  const prevBtn = document.getElementById('btn-lesson-prev');
+  if (prevBtn) prevBtn.addEventListener('click', function () { UIState.lesson.cardIndex = Math.max(0, idx - 1); renderLessonModal(); });
+  const nextBtn = document.getElementById('btn-lesson-next');
+  if (nextBtn) nextBtn.addEventListener('click', function () { UIState.lesson.cardIndex = Math.min(4, idx + 1); SoundEngine.playTick(); renderLessonModal(); });
+  const doneBtn = document.getElementById('btn-lesson-complete');
+  if (doneBtn) {
+    doneBtn.addEventListener('click', function () {
+      const wasRead = Store.isLessonRead(week.week);
+      Store.markLessonRead(week.week);
+      if (!wasRead) {
+        SoundEngine.playComplete();
+        showToast('Week ' + week.week + ' unlocked — Warmup & Drill ready!');
+      }
+      UIState.warmup.current = LeitnerEngine.pickCard(Store.getState().currentWeek);
+      UIState.warmup.revealed = false;
+      closeLessonModal();
+      if (UIState.activeTab === 'today') renderToday();
+      else if (UIState.activeTab === 'roadmap') renderRoadmap();
+    });
+  }
+}
+
+/* =====================================================================
+   FLASHCARD DECK BROWSER & PRACTICE ANYTIME MODAL (#deck-modal)
+   ===================================================================== */
+function openDeckModal() {
+  UIState.deck.mode = 'list';
+  UIState.deck.practiceIdx = 0;
+  UIState.deck.practiceRevealed = false;
+  document.getElementById('deck-modal').classList.add('open');
+  renderDeckModal();
+}
+
+function closeDeckModal() {
+  document.getElementById('deck-modal').classList.remove('open');
+}
+
+function renderDeckModal() {
+  const body = document.getElementById('deck-modal-body');
+  const meta = document.getElementById('deck-modal-meta');
+  if (!body) return;
+  const st = Store.getState();
+  const dk = UIState.deck;
+  const unlocked = LeitnerEngine.getUnlockedCards(12);
+  const unlockedKeys = {};
+  unlocked.forEach(function (u) { unlockedKeys[u.key] = true; });
+  const lockedCards = CG_DATA.WARMUP_CARDS.filter(function (c) {
+    return !unlockedKeys[c.week + '-' + c.mechanic];
+  });
+
+  if (meta) meta.textContent = unlocked.length + ' / ' + CG_DATA.WARMUP_CARDS.length + ' flashcards unlocked';
+
+  if (dk.mode === 'practice' && unlocked.length > 0) {
+    dk.practiceIdx = dk.practiceIdx % unlocked.length;
+    const entry = unlocked[dk.practiceIdx];
+    const c = entry.card;
+    body.innerHTML = [
+      '<div class="row-between mb-3">',
+        '<button id="btn-deck-back" type="button" class="btn btn-secondary" style="padding:0 12px;font-size:12.5px;">' + Icons.arrowLeft(14) + '<span>Back to deck</span></button>',
+        '<span class="chip mono">' + (dk.practiceIdx + 1) + ' / ' + unlocked.length + '</span>',
+      '</div>',
+      '<div class="card">',
+        '<div class="row-between mb-2">',
+          '<span class="chip mono">W' + c.week + ' · ' + escapeHtml(c.mechanic) + '</span>',
+          '<span class="text-xs mono text-muted">Level ' + (st.skillMastery[String(c.week)] || 1) + '/5</span>',
+        '</div>',
+        '<div class="text-xs text-sec mb-2">' + escapeHtml(c.scenario) + '</div>',
+        '<div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:14px;line-height:1.45;">' + escapeHtml(c.question) + '</div>',
+        dk.practiceRevealed
+          ? '<div class="callout callout-ok mb-3">' +
+              '<div class="micro-label text-ok mb-1">Recommended move</div>' +
+              '<div class="text-sm" style="color:var(--ink);line-height:1.48;">' + escapeHtml(c.answer) + '</div>' +
+              '<div style="text-align:center;">' +
+                '<button type="button" class="forgot-link" data-deck-open-lesson="' + c.week + '">' + Icons.bookOpen(13) + '<span>Forgot this? View Week ' + c.week + ' Lesson</span></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-3">' +
+              '<button type="button" class="btn btn-secondary" data-deck-rate="hard" style="border-color:var(--err-hairline);color:var(--err-text);padding:0 6px;">Hard <span class="mono">-1</span></button>' +
+              '<button type="button" class="btn btn-secondary" data-deck-rate="good" style="border-color:var(--accent-hairline);color:var(--accent-text);padding:0 6px;">Good <span class="mono">+1</span></button>' +
+              '<button type="button" class="btn btn-ok" data-deck-rate="easy" style="padding:0 6px;">Easy <span class="mono">+2</span></button>' +
+            '</div>'
+          : '<button id="btn-deck-reveal" type="button" class="btn btn-primary btn-block">Reveal answer</button>',
+      '</div>'
+    ].join('');
+
+    document.getElementById('btn-deck-back').addEventListener('click', function () { dk.mode = 'list'; renderDeckModal(); });
+    const rev = document.getElementById('btn-deck-reveal');
+    if (rev) rev.addEventListener('click', function () { dk.practiceRevealed = true; renderDeckModal(); });
+    body.querySelectorAll('[data-deck-open-lesson]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const wk = Number(btn.getAttribute('data-deck-open-lesson'));
+        closeDeckModal();
+        openLessonModal(wk, 1);
+      });
+    });
+    body.querySelectorAll('[data-deck-rate]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const r = btn.getAttribute('data-deck-rate');
+        const delta = r === 'hard' ? -1 : (r === 'easy' ? 2 : 1);
+        Store.adjustMastery(c.week, delta);
+        st.warmupLastSeen[entry.key] = Date.now();
+        Store.recordDailyCheck('warmup');
+        SoundEngine.playTick();
+        dk.practiceIdx = (dk.practiceIdx + 1) % unlocked.length;
+        dk.practiceRevealed = false;
+        renderDeckModal();
+        if (UIState.activeTab === 'today') renderToday();
+      });
+    });
+    return;
+  }
+
+  // Group unlocked cards by mastery level
+  const needsWork = unlocked.filter(function (u) { return u.mastery <= 2; });
+  const gettingIt = unlocked.filter(function (u) { return u.mastery === 3; });
+  const lockedIn = unlocked.filter(function (u) { return u.mastery >= 4; });
+
+  function renderBucket(title, badgeCls, items) {
+    if (!items.length) return '';
+    return '<div class="deck-bucket-head"><span>' + escapeHtml(title) + '</span><span class="chip ' + badgeCls + ' mono">' + items.length + '</span></div>' +
+      items.map(function (u) {
+        const c = u.card;
+        const open = !!dk.openCards[u.key];
+        return '<div class="deck-card' + (open ? ' open' : '') + '">' +
+          '<button type="button" class="deck-card-btn" data-deck-toggle="' + escapeHtml(u.key) + '">' +
+            '<div style="min-width:0;">' +
+              '<div class="row" style="gap:6px;margin-bottom:2px;"><span class="chip mono" style="padding:1px 6px;font-size:10.5px;">W' + c.week + '</span><span style="font-size:13.5px;font-weight:600;">' + escapeHtml(c.mechanic) + '</span></div>' +
+              '<div class="text-xs text-muted">' + escapeHtml(c.question) + '</div>' +
+            '</div>' +
+            '<span class="accordion-chevron">' + Icons.chevronDown(14) + '</span>' +
+          '</button>' +
+          '<div class="deck-card-body">' +
+            '<div class="text-xs text-sec mb-2">' + escapeHtml(c.scenario) + '</div>' +
+            '<div class="text-sm" style="color:var(--ink);line-height:1.48;margin-bottom:6px;">' + escapeHtml(c.answer) + '</div>' +
+            '<button type="button" class="forgot-link" data-deck-open-lesson="' + c.week + '" style="padding-left:0;">' + Icons.bookOpen(13) + '<span>Forgot this? View Week ' + c.week + ' Lesson</span></button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+  }
+
+  body.innerHTML = [
+    unlocked.length > 0
+      ? '<button id="btn-deck-practice" type="button" class="btn btn-primary btn-block mb-3">' + Icons.play(14) + '<span>Practice Unlocked Deck Anytime</span></button>'
+      : '<div class="locked-box mb-3">' +
+          '<div class="text-muted mb-2" style="display:flex;justify-content:center;">' + Icons.lock(22) + '</div>' +
+          '<div class="text-sm fw-600 mb-1" style="color:var(--ink);">No flashcards unlocked yet</div>' +
+          '<div class="text-xs text-muted mb-3">Read a weekly lesson first so every card makes instant sense.</div>' +
+          '<button id="btn-deck-read-current" type="button" class="btn btn-primary">Read Week ' + st.currentWeek + ' Lesson (~4 min)</button>' +
+        '</div>',
+
+    renderBucket('Needs Work (Level 1–2)', 'chip-err', needsWork),
+    renderBucket('Getting It (Level 3)', 'chip-warn', gettingIt),
+    renderBucket('Locked In (Level 4–5)', 'chip-ok', lockedIn),
+
+    '<div class="divider"></div>',
+    '<div class="row-between">',
+      '<button id="btn-deck-peek" type="button" class="toggle-switch' + (dk.peekLocked ? ' on' : '') + '" style="width:100%;justify-content:space-between;">' +
+        '<span>Peek at locked future weeks (' + lockedCards.length + ')</span>' +
+        '<span class="toggle-knob"></span>' +
+      '</button>',
+    '</div>',
+
+    dk.peekLocked
+      ? '<div class="mt-2">' +
+          lockedCards.map(function (c) {
+            return '<div class="deck-card locked-preview">' +
+              '<div class="deck-card-btn" style="cursor:default;">' +
+                '<div style="min-width:0;">' +
+                  '<div class="row" style="gap:6px;margin-bottom:2px;"><span class="chip mono" style="padding:1px 6px;font-size:10.5px;">W' + c.week + '</span><span style="font-size:13px;font-weight:600;">' + escapeHtml(c.mechanic) + '</span></div>' +
+                  '<div class="text-xs text-muted">Read Week ' + c.week + ' Lesson to unlock this card</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-secondary" data-deck-open-lesson-start="' + c.week + '" style="padding:0 10px;font-size:11.5px;flex-shrink:0;">Lesson</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>'
+      : ''
+  ].join('');
+
+  const pracBtn = document.getElementById('btn-deck-practice');
+  if (pracBtn) pracBtn.addEventListener('click', function () { dk.mode = 'practice'; dk.practiceIdx = 0; dk.practiceRevealed = false; renderDeckModal(); });
+  const readCur = document.getElementById('btn-deck-read-current');
+  if (readCur) readCur.addEventListener('click', function () { closeDeckModal(); openLessonModal(st.currentWeek, 0); });
+  const peekBtn = document.getElementById('btn-deck-peek');
+  if (peekBtn) peekBtn.addEventListener('click', function () { dk.peekLocked = !dk.peekLocked; renderDeckModal(); });
+
+  body.querySelectorAll('[data-deck-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const k = btn.getAttribute('data-deck-toggle');
+      dk.openCards[k] = !dk.openCards[k];
+      btn.parentElement.classList.toggle('open', dk.openCards[k]);
+    });
+  });
+  body.querySelectorAll('[data-deck-open-lesson]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const wk = Number(btn.getAttribute('data-deck-open-lesson'));
+      closeDeckModal();
+      openLessonModal(wk, 1);
+    });
+  });
+  body.querySelectorAll('[data-deck-open-lesson-start]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const wk = Number(btn.getAttribute('data-deck-open-lesson-start'));
+      closeDeckModal();
+      openLessonModal(wk, 0);
+    });
+  });
+}
+
+/* =====================================================================
+   TAB 1: TODAY — UNIFIED 4-STEP PROGRESSION
+   (1. Learn -> 2. Recall -> 3. Practice -> 4. Real Life)
    ===================================================================== */
 function ensureWarmupCard() {
-  if (!UIState.warmup.current) {
-    UIState.warmup.current = LeitnerEngine.pickCard(Store.getState().currentWeek);
+  const st = Store.getState();
+  const cur = UIState.warmup.current;
+  // Never keep a card whose week is unread or above currentWeek
+  if (!cur || cur.card.week > st.currentWeek || !Store.isLessonRead(cur.card.week)) {
+    UIState.warmup.current = LeitnerEngine.pickCard(st.currentWeek);
     UIState.warmup.revealed = false;
   }
 }
@@ -4017,8 +5540,9 @@ function formatRecDrillLabel(rec) {
 }
 
 function renderWarmupCardInner(wCard, st) {
+  if (!wCard) return '';
   return [
-    '<div class="card" style="margin:8px 0 0 0;padding:12px;background:var(--surface-1);box-shadow:none;">',
+    '<div class="card" style="margin:8px 0 0 0;padding:12px;background:var(--surface-2);box-shadow:none;">',
       '<div class="row-between mb-2">',
         '<span class="chip mono">W' + wCard.card.week + ' · ' + escapeHtml(wCard.card.mechanic) + '</span>',
         '<span class="text-xs mono text-muted">' + (st.skillMastery[String(wCard.card.week)] || 1) + '/5</span>',
@@ -4027,9 +5551,12 @@ function renderWarmupCardInner(wCard, st) {
       '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.4;">' + escapeHtml(wCard.card.question) + '</div>',
       UIState.warmup.revealed
         ? (
-          '<div class="callout callout-ok mb-3" style="padding:10px 12px;">' +
+          '<div class="callout callout-ok mb-2" style="padding:10px 12px;">' +
             '<div class="micro-label text-ok mb-1">Recommended move</div>' +
             '<div style="font-size:13.5px;color:var(--ink);line-height:1.45;">' + escapeHtml(wCard.card.answer) + '</div>' +
+            '<div style="text-align:center;">' +
+              '<button type="button" class="forgot-link" data-forgot-week="' + wCard.card.week + '">' + Icons.bookOpen(13) + '<span>Forgot this? View Lesson</span></button>' +
+            '</div>' +
           '</div>' +
           '<div class="text-xs text-muted mb-2" style="text-align:center;">Rate how well you remembered it — Hard cards come back sooner.</div>' +
           '<div class="grid-3">' +
@@ -4044,136 +5571,122 @@ function renderWarmupCardInner(wCard, st) {
   ].join('');
 }
 
-function renderGuidedWorkoutCard(week, plain, wCard, st) {
-  const step = UIState.workout.step;
-  const dots = '<div class="step-dots" aria-label="Step ' + step + ' of 4">' +
-    [1, 2, 3, 4].map(function (n) {
-      return '<span class="step-dot' + (n === step ? ' active' : (n < step ? ' done' : '')) + '"></span>';
-    }).join('') +
-  '</div>';
-
-  let stepContent = '';
-  if (step === 1) {
-    stepContent = [
-      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 1: Learn Today’s 1 Rule</h2>',
-      '<div class="text-sm fw-600 text-accent mb-1">' + escapeHtml(plain.plainTitle) + '</div>',
-      '<p class="text-sm text-sec mb-2" style="line-height:1.5;">' + escapeHtml(plain.plainRule) + '</p>',
-      '<div class="subcard mb-3"><span class="text-xs mono text-muted">Why it works: </span><span class="text-sm" style="color:var(--ink);">' + escapeHtml(plain.whyItWorks) + '</span></div>',
-      renderBadGoodBlock(plain.badExample, plain.goodExample),
-      '<button id="btn-wo-next-2" type="button" class="btn btn-primary btn-block mt-3"><span>Next: 2-Min Memory Warmup</span>' + Icons.arrowRight(14) + '</button>'
-    ].join('');
-  } else if (step === 2) {
-    stepContent = [
-      '<div class="row-between mb-1">',
-        '<h2 style="font-size:18px;font-weight:600;margin:0;color:var(--ink);">Step 2: 2-Min Memory Warmup</h2>',
-        '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="padding:0 9px;font-size:12px;">' + Icons.refresh(13) + '<span>New</span></button>',
-      '</div>',
-      '<p class="text-xs text-muted mb-2">Rate how well you remembered it — Hard cards come back sooner.</p>',
-      renderWarmupCardInner(wCard, st),
-      '<div class="grid-2 mt-3">',
-        '<button id="btn-wo-prev" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
-        '<button id="btn-wo-next-3" type="button" class="btn btn-primary"><span>Next: 5-Min Drill</span>' + Icons.arrowRight(14) + '</button>',
-      '</div>'
-    ].join('');
-  } else if (step === 3) {
-    const dg = DRILL_GUIDES[week.recommendedDrill.drill] || DRILL_GUIDES.A;
-    stepContent = [
-      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 3: 5-Min Practice Drill</h2>',
-      '<div class="subcard mb-3">',
-        '<div class="chip chip-accent mono mb-2">Recommended for Week ' + week.week + '</div>',
-        '<div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:4px;">' + escapeHtml(dg.title) + '</div>',
-        '<div class="text-xs text-sec">' + escapeHtml(dg.subtitle) + '</div>',
-      '</div>',
-      '<p class="text-xs text-muted mb-3">A <strong>Back to Today</strong> pill will stay at the top of the Gym so you can return straight to Step 4 when finished.</p>',
-      '<button id="btn-wo-launch-drill" type="button" class="btn btn-primary btn-block mb-2"><span>Launch Practice Drill</span>' + Icons.arrowRight(14) + '</button>',
-      '<div class="grid-2">',
-        '<button id="btn-wo-prev" type="button" class="btn btn-secondary">' + Icons.arrowLeft(14) + '<span>Back</span></button>',
-        '<button id="btn-wo-skip-4" type="button" class="btn btn-ghost">Skip to Step 4</button>',
-      '</div>'
-    ].join('');
-  } else {
-    stepContent = [
-      '<h2 style="font-size:18px;font-weight:600;margin:4px 0 8px 0;color:var(--ink);">Step 4: Today’s Real-Life Mission</h2>',
-      '<p class="text-xs text-muted mb-2">Watch for this exact moment once in real life today:</p>',
-      '<div class="callout callout-accent mb-3">',
-        '<div class="micro-label text-accent mb-1">Your cue (If–Then Trigger)</div>',
-        '<div style="font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.45;">“' + escapeHtml(week.ifThenTrigger) + '”</div>',
-      '</div>',
-      '<div class="subcard mb-3">',
-        '<div class="micro-label mb-1">Phrase to keep handy</div>',
-        '<div class="text-sm" style="color:var(--ink);">“' + escapeHtml(week.phrases[0]) + '”</div>',
-      '</div>',
-      '<button id="btn-wo-log-rep" type="button" class="btn btn-primary btn-block mb-2"><span>Log Real-Life Rep (30s)</span>' + Icons.arrowRight(14) + '</button>',
-      '<button id="btn-wo-finish" type="button" class="btn btn-secondary btn-block">Finish workout</button>'
-    ].join('');
-  }
-
-  return '<div class="workout-cta-card">' +
-    '<div class="row-between mb-2">' +
-      '<div class="row" style="gap:8px;">' +
-        '<span class="chip chip-accent mono">Step ' + step + '/4</span>' +
-        dots +
-      '</div>' +
-      '<button id="btn-wo-exit" type="button" class="text-xs text-muted" style="min-height:44px;padding:0 6px;">Exit guide</button>' +
-    '</div>' +
-    stepContent +
-  '</div>';
-}
-
 function renderToday() {
   const container = document.getElementById('tab-today');
   const st = Store.getState();
   const week = getWeekInfo(st.currentWeek);
   const plain = getPlainWeek(st.currentWeek);
-  const mastery = st.skillMastery[String(week.week)] || 1;
+  const lesson = week.lesson;
+  const lessonRead = Store.isLessonRead(week.week);
   const checks = Store.getTodayChecks();
-  const doneCount = (checks.drill ? 1 : 0) + (checks.warmup ? 1 : 0) + (checks.fieldRep ? 1 : 0);
-  const pct = Math.round((doneCount / 3) * 100);
+  const doneCount = (lessonRead ? 1 : 0) + (checks.warmup ? 1 : 0) + (checks.drill ? 1 : 0) + (checks.fieldRep ? 1 : 0);
+  const pct = Math.round((doneCount / 4) * 100);
 
   ensureWarmupCard();
   const wCard = UIState.warmup.current;
+  const recGuide = DRILL_GUIDES[week.recommendedDrill.drill] || DRILL_GUIDES.A;
 
-  const guidedSection = UIState.workout.active
-    ? renderGuidedWorkoutCard(week, plain, wCard, st)
-    : '<div class="workout-cta-card">' +
-        '<div style="font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">Guided 10-minute workout</div>' +
-        '<div class="text-xs text-sec mb-3">1-min rule · 2-min memory warmup · 5-min drill · real-life mission</div>' +
-        '<button id="btn-start-workout" type="button" class="btn btn-primary btn-block">' + Icons.play(14) + '<span>' + (UIState.workout.step > 1 ? 'Resume Today’s Workout (Step ' + UIState.workout.step + '/4)' : 'Start Today’s 10-Min Workout') + '</span></button>' +
-      '</div>';
+  // One primary orange CTA pointing to the single next step
+  const nextFocus = !lessonRead ? 1 : (!checks.warmup ? 2 : (!checks.drill ? 3 : (!checks.fieldRep ? 4 : 0)));
 
   container.innerHTML = [
     '<div class="row-between mb-3">',
       '<div>',
         '<h1 class="page-title">Today</h1>',
-        '<p class="page-subtitle">Week ' + week.week + ' of 12 · No books required</p>',
+        '<p class="page-subtitle">Week ' + week.week + ' of 12 · ' + escapeHtml(week.book) + '</p>',
       '</div>',
-      '<span class="chip mono' + (doneCount === 3 ? ' chip-ok' : '') + '">' + doneCount + '/3 done</span>',
+      '<span class="chip mono' + (doneCount === 4 ? ' chip-ok' : '') + '">' + doneCount + '/4 steps</span>',
     '</div>',
 
-    '<div class="progress-track mb-4"><div class="progress-fill' + (doneCount === 3 ? ' ok' : '') + '" style="width:' + pct + '%;"></div></div>',
+    '<div class="progress-track mb-4"><div class="progress-fill' + (doneCount === 4 ? ' ok' : '') + '" style="width:' + pct + '%;"></div></div>',
 
-    guidedSection,
+    /* STEP 1: LEARN (4-Min Lesson on Day 1 -> 30-Sec Cheat Sheet on Days 2-7) */
+    '<div class="path-card' + (!lessonRead ? ' path-focus' : ' path-done') + '">',
+      '<div class="path-head">',
+        '<div class="path-title-group">',
+          '<span class="path-num' + (!lessonRead ? ' focus' : ' done') + '">' + (lessonRead ? Icons.check(13) : '1') + '</span>',
+          '<div style="min-width:0;">',
+            '<div class="path-kicker">Step 1 · Learn</div>',
+            '<div class="path-heading">' + (lessonRead ? '30-Second Daily Cheat Sheet' : 'Read Week ' + week.week + ' Lesson (~4 min)') + '</div>',
+          '</div>',
+        '</div>',
+        lessonRead
+          ? '<button id="btn-open-lesson" type="button" class="btn btn-secondary" style="padding:0 10px;font-size:12px;flex-shrink:0;">Re-read</button>'
+          : '<span class="chip chip-accent mono" style="flex-shrink:0;">5 cards</span>',
+      '</div>',
+      !lessonRead
+        ? '<div class="text-sm fw-600 mb-1" style="color:var(--ink);">' + escapeHtml(plain.plainTitle) + '</div>' +
+          '<p class="text-xs text-sec mb-3" style="line-height:1.5;">' + escapeHtml(plain.plainRule) + '</p>' +
+          '<button id="btn-open-lesson" type="button" class="btn btn-primary btn-block">' + Icons.bookOpen(15) + '<span>Read Week ' + week.week + ' Lesson (~4 min)</span>' + Icons.arrowRight(14) + '</button>'
+        : '<ul class="cheat-list">' +
+            lesson.cheatSheet.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('') +
+          '</ul>' +
+          '<button id="btn-reread-lesson" type="button" class="btn btn-ghost btn-block" style="font-size:12.5px;">' + Icons.bookOpen(13) + '<span>Re-read Full 4-Min Lesson</span></button>',
+    '</div>',
 
-    /* Active Weekly Skill Card (always browsable) */
-    '<div class="card">',
-      '<div class="row-between mb-2" style="flex-wrap:wrap;">',
-        '<span class="chip mono">Week ' + week.week + ' · ' + escapeHtml(week.book) + '</span>',
-        '<div class="row" style="gap:7px;">',
-          renderMasteryDots(mastery),
-          '<span class="text-xs mono text-ok">' + mastery + '/5</span>',
+    /* STEP 2: RECALL (2-Min Memory Warmup — Gated Behind Lesson) */
+    '<div class="path-card' + (!lessonRead ? ' path-locked' : (checks.warmup ? ' path-done' : (nextFocus === 2 ? ' path-focus' : ''))) + '">',
+      '<div class="path-head">',
+        '<div class="path-title-group">',
+          '<span class="path-num' + (checks.warmup ? ' done' : (nextFocus === 2 ? ' focus' : '')) + '">' + (checks.warmup ? Icons.check(13) : '2') + '</span>',
+          '<div style="min-width:0;">',
+            '<div class="path-kicker">Step 2 · Recall</div>',
+            '<div class="path-heading">2-Min Quick Memory Warmup</div>',
+          '</div>',
+        '</div>',
+        '<button id="btn-browse-deck" type="button" class="btn btn-secondary" style="padding:0 10px;font-size:12px;flex-shrink:0;">' + Icons.layers(13) + '<span>Browse My Deck</span></button>',
+      '</div>',
+      !lessonRead
+        ? '<div class="locked-box">' +
+            '<div class="text-muted mb-2" style="display:flex;justify-content:center;">' + Icons.lock(20) + '</div>' +
+            '<div class="text-sm" style="color:var(--ink);margin-bottom:4px;">Read Week ' + week.week + '’s 4-minute lesson first so none of these terms feel alien.</div>' +
+            '<div class="text-xs text-muted mb-3">Flashcards only test concepts you have already learned.</div>' +
+            '<button id="btn-locked-read-lesson" type="button" class="btn btn-secondary" style="margin-bottom:6px;">Read Week ' + week.week + ' Lesson</button>' +
+            '<div><button id="btn-skip-unlock-lesson" type="button" class="text-xs text-muted" style="min-height:44px;padding:0 10px;text-decoration:underline;">Skip &amp; unlock anyway</button></div>' +
+          '</div>'
+        : (wCard
+            ? '<div class="row-between mb-1">' +
+                '<span class="text-xs text-sec">Only unlocked concepts from weeks you have read.</span>' +
+                '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="padding:0 9px;font-size:12px;flex-shrink:0;">' + Icons.refresh(13) + '<span>New</span></button>' +
+              '</div>' +
+              renderWarmupCardInner(wCard, st)
+            : '<div class="subcard text-xs text-muted">No flashcards unlocked yet. Tap Browse My Deck to review.</div>'),
+    '</div>',
+
+    /* STEP 3: PRACTICE (5-Min Out-Loud Drill) */
+    '<div class="path-card' + (checks.drill ? ' path-done' : (nextFocus === 3 ? ' path-focus' : '')) + '">',
+      '<div class="path-head">',
+        '<div class="path-title-group">',
+          '<span class="path-num' + (checks.drill ? ' done' : (nextFocus === 3 ? ' focus' : '')) + '">' + (checks.drill ? Icons.check(13) : '3') + '</span>',
+          '<div style="min-width:0;">',
+            '<div class="path-kicker">Step 3 · Practice</div>',
+            '<div class="path-heading">5-Min Out-Loud Drill</div>',
+          '</div>',
+        '</div>',
+        '<span class="chip mono" style="flex-shrink:0;">Drill ' + week.recommendedDrill.drill + '</span>',
+      '</div>',
+      '<div class="text-sm fw-600 mb-1" style="color:var(--ink);">' + escapeHtml(recGuide.title) + '</div>',
+      '<p class="text-xs text-sec mb-3">' + escapeHtml(recGuide.subtitle) + '</p>',
+      '<button id="btn-today-start-drill" type="button" class="btn ' + (nextFocus === 3 ? 'btn-primary' : 'btn-secondary') + ' btn-block"><span>' + (checks.drill ? 'Practice Again' : 'Open Practice Drill') + '</span>' + Icons.arrowRight(14) + '</button>',
+    '</div>',
+
+    /* STEP 4: REAL LIFE (If-Then Trigger + Phrases + 30s Log Rep) */
+    '<div class="path-card' + (checks.fieldRep ? ' path-done' : (nextFocus === 4 ? ' path-focus' : '')) + '">',
+      '<div class="path-head">',
+        '<div class="path-title-group">',
+          '<span class="path-num' + (checks.fieldRep ? ' done' : (nextFocus === 4 ? ' focus' : '')) + '">' + (checks.fieldRep ? Icons.check(13) : '4') + '</span>',
+          '<div style="min-width:0;">',
+            '<div class="path-kicker">Step 4 · Real Life</div>',
+            '<div class="path-heading">Today’s Mission (30s Log)</div>',
+          '</div>',
         '</div>',
       '</div>',
-      '<h2 style="font-size:18.5px;font-weight:600;margin:6px 0 3px 0;line-height:1.25;letter-spacing:-0.015em;color:var(--ink);">' + escapeHtml(plain.plainTitle) + '</h2>',
-      '<div class="text-xs text-muted mb-3">Book label: ' + escapeHtml(week.title) + '</div>',
-      '<ul class="mech-list">',
-        week.mechanics.map(function (m) { return '<li>' + escapeHtml(m) + '</li>'; }).join(''),
-      '</ul>',
       '<div class="callout callout-accent mb-3">',
-        '<div class="micro-label text-accent mb-1">Your real-life cue (If–Then trigger)</div>',
+        '<div class="micro-label text-accent mb-1">Watch for this moment (If–Then Trigger)</div>',
         '<div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.45;">“' + escapeHtml(week.ifThenTrigger) + '”</div>',
       '</div>',
       '<div class="micro-label mb-2">Tap a phrase to copy</div>',
-      '<div class="stack" style="gap:6px;">',
+      '<div class="stack mb-3" style="gap:6px;">',
         week.phrases.map(function (p, i) {
           return '<button type="button" class="phrase-chip" data-copy-phrase="' + i + '">' +
             '<span>“' + escapeHtml(p) + '”</span>' +
@@ -4181,58 +5694,8 @@ function renderToday() {
           '</button>';
         }).join(''),
       '</div>',
+      '<button id="btn-today-log-rep" type="button" class="btn ' + (nextFocus === 4 ? 'btn-primary' : 'btn-secondary') + ' btn-block"><span>' + (checks.fieldRep ? 'Log Another Real-Life Rep' : 'Log Real-Life Rep (30s)') + '</span>' + Icons.arrowRight(14) + '</button>',
     '</div>',
-
-    /* Daily Checklist (shown when not duplicating Step 2 inside Guided Workout) */
-    !UIState.workout.active
-      ? '<div class="card">' +
-          '<div class="row-between mb-3">' +
-            '<div class="section-label" style="margin:0;">Daily checklist</div>' +
-            '<span class="text-xs mono text-muted">~10 min</span>' +
-          '</div>' +
-          '<div class="stack" style="gap:8px;">' +
-            '<div class="checklist-item' + (checks.drill ? ' done' : '') + '">' +
-              '<div class="row-between">' +
-                '<div class="row" style="gap:10px;min-width:0;">' +
-                  '<span class="check-circle' + (checks.drill ? ' done' : '') + '">' + (checks.drill ? Icons.check(13) : '1') + '</span>' +
-                  '<div style="min-width:0;">' +
-                    '<div style="font-weight:600;font-size:14px;">Out-loud practice drill <span class="mono text-xs text-muted">5m</span></div>' +
-                    '<div class="text-xs text-sec">' + escapeHtml(formatRecDrillLabel(week.recommendedDrill)) + '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<button id="btn-today-start-drill" type="button" class="btn btn-secondary" style="flex-shrink:0;padding:0 13px;font-size:13px;">' + (checks.drill ? 'Again' : 'Open') + '</button>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="checklist-item' + (checks.warmup ? ' done' : '') + '">' +
-              '<div class="row-between mb-1">' +
-                '<div class="row" style="gap:10px;min-width:0;">' +
-                  '<span class="check-circle' + (checks.warmup ? ' done' : '') + '">' + (checks.warmup ? Icons.check(13) : '2') + '</span>' +
-                  '<div style="min-width:0;">' +
-                    '<div style="font-weight:600;font-size:14px;">Quick Memory Warmup <span class="mono text-xs text-muted">2m</span></div>' +
-                    '<div class="text-xs text-sec">Rate how well you remembered it — Hard cards come back sooner.</div>' +
-                  '</div>' +
-                '</div>' +
-                '<button id="btn-warmup-next" type="button" class="btn btn-ghost" style="flex-shrink:0;padding:0 9px;font-size:12px;">' + Icons.refresh(13) + '<span>New</span></button>' +
-              '</div>' +
-              renderWarmupCardInner(wCard, st) +
-            '</div>' +
-
-            '<div class="checklist-item' + (checks.fieldRep ? ' done' : '') + '">' +
-              '<div class="row-between">' +
-                '<div class="row" style="gap:10px;min-width:0;">' +
-                  '<span class="check-circle' + (checks.fieldRep ? ' done' : '') + '">' + (checks.fieldRep ? Icons.check(13) : '3') + '</span>' +
-                  '<div style="min-width:0;">' +
-                    '<div style="font-weight:600;font-size:14px;">Real-life conversation log <span class="mono text-xs text-muted">30s</span></div>' +
-                    '<div class="text-xs text-sec">Try today’s cue once, then jot a 1-line note</div>' +
-                  '</div>' +
-                '</div>' +
-                '<button id="btn-today-log-rep" type="button" class="btn btn-secondary" style="flex-shrink:0;padding:0 13px;font-size:13px;">' + (checks.fieldRep ? 'Log +' : 'Log') + '</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      : '',
 
     /* Quick Week Strip */
     '<div class="card">',
@@ -4243,43 +5706,36 @@ function renderToday() {
       '<div class="pill-scroll">',
         CG_DATA.CURRICULUM.map(function (w) {
           const act = w.week === st.currentWeek;
-          return '<button type="button" class="seg-pill mono' + (act ? ' accent-fill active' : '') + '" data-quick-week="' + w.week + '" style="padding:0 12px;font-size:12px;">W' + String(w.week).padStart(2, '0') + '</button>';
+          const isRd = Store.isLessonRead(w.week);
+          return '<button type="button" class="seg-pill mono' + (act ? ' accent-fill active' : '') + '" data-quick-week="' + w.week + '" style="padding:0 11px;font-size:12px;">W' + String(w.week).padStart(2, '0') + (isRd && !act ? '<span class="week-read-dot" aria-label="Read"></span>' : '') + '</button>';
         }).join(''),
       '</div>',
     '</div>'
   ].join('');
 
-  // Bind Guided Workout buttons
-  const startWo = document.getElementById('btn-start-workout');
-  if (startWo) startWo.addEventListener('click', function () { UIState.workout.active = true; renderToday(); });
-  const exitWo = document.getElementById('btn-wo-exit');
-  if (exitWo) exitWo.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.fromGuidedGym = false; renderToday(); });
-  const woPrev = document.getElementById('btn-wo-prev');
-  if (woPrev) woPrev.addEventListener('click', function () { UIState.workout.step = Math.max(1, UIState.workout.step - 1); renderToday(); });
-  const wo2 = document.getElementById('btn-wo-next-2');
-  if (wo2) wo2.addEventListener('click', function () { UIState.workout.step = 2; renderToday(); });
-  const wo3 = document.getElementById('btn-wo-next-3');
-  if (wo3) wo3.addEventListener('click', function () { UIState.workout.step = 3; renderToday(); });
-  const woSkip4 = document.getElementById('btn-wo-skip-4');
-  if (woSkip4) woSkip4.addEventListener('click', function () { UIState.workout.step = 4; renderToday(); });
-  const woLaunch = document.getElementById('btn-wo-launch-drill');
-  if (woLaunch) woLaunch.addEventListener('click', function () { openGymDrill(week.recommendedDrill, true); });
-  const woLog = document.getElementById('btn-wo-log-rep');
-  if (woLog) woLog.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.step = 1; UIState.workout.fromGuidedGym = false; switchTab('log'); });
-  const woFin = document.getElementById('btn-wo-finish');
-  if (woFin) woFin.addEventListener('click', function () { UIState.workout.active = false; UIState.workout.step = 1; UIState.workout.fromGuidedGym = false; showToast('Workout done for today'); renderToday(); });
-
-  // Bind Copy Phrases, Warmup & Browse controls
-  container.querySelectorAll('[data-copy-phrase]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const idx = Number(btn.getAttribute('data-copy-phrase'));
-      copyToClipboard(week.phrases[idx], 'Phrase copied');
+  // Bind Step 1 Lesson buttons
+  const openLessonBtn = document.getElementById('btn-open-lesson');
+  if (openLessonBtn) openLessonBtn.addEventListener('click', function () { openLessonModal(week.week, 0); });
+  const rereadBtn = document.getElementById('btn-reread-lesson');
+  if (rereadBtn) rereadBtn.addEventListener('click', function () { openLessonModal(week.week, 0); });
+  const lockedReadBtn = document.getElementById('btn-locked-read-lesson');
+  if (lockedReadBtn) lockedReadBtn.addEventListener('click', function () { openLessonModal(week.week, 0); });
+  const skipUnlockBtn = document.getElementById('btn-skip-unlock-lesson');
+  if (skipUnlockBtn) {
+    skipUnlockBtn.addEventListener('click', function () {
+      Store.markLessonRead(week.week);
+      UIState.warmup.current = LeitnerEngine.pickCard(week.week);
+      UIState.warmup.revealed = false;
+      showToast('Week ' + week.week + ' unlocked');
+      renderToday();
     });
-  });
-  const startDrillBtn = document.getElementById('btn-today-start-drill');
-  if (startDrillBtn) startDrillBtn.addEventListener('click', function () { openGymDrill(week.recommendedDrill, false); });
-  const logBtn = document.getElementById('btn-today-log-rep');
-  if (logBtn) logBtn.addEventListener('click', function () { switchTab('log'); });
+  }
+
+  // Bind Browse My Deck
+  const browseDeckBtn = document.getElementById('btn-browse-deck');
+  if (browseDeckBtn) browseDeckBtn.addEventListener('click', openDeckModal);
+
+  // Bind Step 2 Warmup
   const revealBtn = document.getElementById('btn-warmup-reveal');
   if (revealBtn) {
     revealBtn.addEventListener('click', function () {
@@ -4289,7 +5745,7 @@ function renderToday() {
     });
   }
   const nextWarmBtn = document.getElementById('btn-warmup-next');
-  if (nextWarmBtn) {
+  if (nextWarmBtn && wCard) {
     nextWarmBtn.addEventListener('click', function () {
       UIState.warmup.current = LeitnerEngine.pickCard(st.currentWeek, wCard.key);
       UIState.warmup.revealed = false;
@@ -4297,6 +5753,12 @@ function renderToday() {
       renderToday();
     });
   }
+  container.querySelectorAll('[data-forgot-week]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const wk = Number(btn.getAttribute('data-forgot-week'));
+      openLessonModal(wk, 1); // Jump straight to Card 2: Framework Explained Simply!
+    });
+  });
   container.querySelectorAll('[data-rate-warmup]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const rating = btn.getAttribute('data-rate-warmup');
@@ -4312,11 +5774,22 @@ function renderToday() {
       renderToday();
     });
   });
+
+  // Bind Step 3 Drill & Step 4 Real-Life Log
+  const startDrillBtn = document.getElementById('btn-today-start-drill');
+  if (startDrillBtn) startDrillBtn.addEventListener('click', function () { openGymDrill(week.recommendedDrill, true); });
+  const logBtn = document.getElementById('btn-today-log-rep');
+  if (logBtn) logBtn.addEventListener('click', function () { switchTab('log'); });
+  container.querySelectorAll('[data-copy-phrase]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const idx = Number(btn.getAttribute('data-copy-phrase'));
+      copyToClipboard(week.phrases[idx], 'Phrase copied');
+    });
+  });
   container.querySelectorAll('[data-quick-week]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const w = Number(btn.getAttribute('data-quick-week'));
       Store.setWeek(w);
-      UIState.workout.step = 1;
       UIState.warmup.current = LeitnerEngine.pickCard(w);
       UIState.warmup.revealed = false;
       UIState.warmup.lastRatedMsg = '';
@@ -4663,8 +6136,6 @@ function renderGym() {
   const backBtn = document.getElementById('btn-gym-back-today');
   if (backBtn) {
     backBtn.addEventListener('click', function () {
-      UIState.workout.active = true;
-      UIState.workout.step = 4;
       UIState.workout.fromGuidedGym = false;
       switchTab('today');
     });
@@ -6281,6 +7752,16 @@ function initApp() {
   document.getElementById('btn-close-help').addEventListener('click', closeHelpModal);
   document.getElementById('help-modal').addEventListener('click', function (e) {
     if (e.target === this) closeHelpModal();
+  });
+
+  document.getElementById('btn-close-lesson').addEventListener('click', closeLessonModal);
+  document.getElementById('lesson-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeLessonModal();
+  });
+
+  document.getElementById('btn-close-deck').addEventListener('click', closeDeckModal);
+  document.getElementById('deck-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeDeckModal();
   });
 
   document.getElementById('btn-sound-toggle').addEventListener('click', function () {
